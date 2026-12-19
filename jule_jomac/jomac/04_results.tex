@@ -1,0 +1,232 @@
+\section{SIMULATION VALIDATIONS AND RESULTS}
+
+The experiments are conducted in Isaac Sim, as shown in \figref{Snapshots-showing-the}.
+A total of 100 target states are randomly sampled. The target horizontal
+position components are independently sampled from uniform distributions,
+$p^{x}_{d},p^{y}_{d}\sim\mathcal{U}(-1.5,1.5)\text{ m}$, while the
+target yaw angle is sampled from $\theta^{z}_{d}\sim\mathcal{U}(-\pi,\pi)\text{ rad}$.
+For each target, the prescribed completion time ($t_{f}$) is determined
+based on the VLP completion time ($t^{\mathrm{VLP}}_{f}$). Specifically,
+the VLP completion time is rounded up to the next multiple of the
+gait period:
+\begin{equation}
+t_{f}=\mathrm{ceil}\left(\frac{t^{\mathrm{VLP}}_{f}}{T_{\mathrm{gait}}}\right)T_{\mathrm{gait}}
+\end{equation}
+
+\begin{figure*}
+\centering
+\foreach \i in {0,...,1} {%
+    \resizebox{16cm}{!}{%
+        \foreach \j in {0,...,4} {%
+            \pgfmathtruncatemacro{\k}{\i*5+\j}
+            \ifnum\k<10
+                \includegraphics{../../Pictures/test/snapshot_nto_01/0\k.pdf}%
+            \else
+                \includegraphics{../../Pictures/test/snapshot_nto_01/\k.pdf}%
+            \fi
+        }%
+    }
+}%
+
+\caption{Snapshots of the robot moving in simulation.}\label{fig:Snapshots-showing-the}
+\end{figure*}
+
+The same target states and prescribed completion times are used across
+all three strategies, enabling a paired comparison of tracking performance
+while eliminating variations in target difficulty and prescribed completion
+time. The results across all trials are summarized using the mean
+and standard deviation ($\mu\pm\sigma$) for each evaluation metric.
+
+The NTO problems are solved concurrently on an AMD Ryzen 9 3900X processor
+running Ubuntu 24.04. The complete batch of 100 trials requires 28
+min and 23 s of wall-clock time. Since the trials are executed concurrently,
+this duration does not represent the sum of the individual solve times.
+The solve time for each trial ranges from 2 to 9 min, with longer
+solve times generally associated with greater target distances. This
+is primarily because greater target distances require more gait cycles,
+resulting in larger optimization problems.
+
+\figref{Horizontal-trajectory-of} shows the horizontal trajectories
+of the robot base together with the corresponding foothold locations,
+providing an overview of the robot's motion under each strategy. The
+quantitative tracking performance of the three motion-planning strategies
+is summarized in \tabref{Tracking-error-results}. \figref{Tracking-error-results}
+further illustrates the differences in mean tracking errors, with
+error bars representing one standard deviation. \tabref{Relative-Error-100}
+presents the relative tracking errors to facilitate a direct comparison
+between the strategies. Finally, \figref{Tracking-ssm,Tracking-vel-limited,Tracking-nto-1}
+show representative tracking results for SSMP, VLP, and NTO, respectively.
+
+\begin{figure}
+\begin{centering}
+\subfloat[SSMP]{\includegraphics[width=8cm]{../Pictures/xy_trajectory_ssmp}
+
+}
+\par\end{centering}
+\subfloat[VLP]{\includegraphics[width=8cm]{../Pictures/xy_trajectory_vlp}
+
+}
+
+\subfloat[NTO]{\includegraphics{../Pictures/xy_trajectory_nto}
+
+}
+
+\caption{Horizontal trajectory of the robot base and corresponding foothold
+locations.}\label{fig:Horizontal-trajectory-of}
+\end{figure}
+
+\begin{table*}
+\caption{Mean and standard deviation of tracking errors over 100 trials ($\mu\pm\sigma$)}\label{tab:Tracking-error-results}
+\renewcommand{\hhtopn}{\hhtop{====}}
+\renewcommand{\hhmidn}{\hhmid{----}}
+\renewcommand{\hhbotn}{\hhbot{====}}
+\centering
+\begin{tabularx}{16cm}{||C|C|C|C||}
+\hhtopn
+Metric & SSMP & VLP & NTO\\
+\hhmidn
+$\mathrm{RMSE_{r}}$ (m) & $0.214\pm0.104$ & $0.0608\pm0.0296$ & $0.0345\pm0.0263$\\
+\hhmidn
+$\lvert\mathrm{FSE}_{r}\rvert$ (m) & $0.301\pm0.160$ & $0.132\pm0.0756$ & $0.0601\pm0.0728$\\
+\hhmidn
+$\mathrm{RMSE_{\theta^{z}}}$ (deg) & $0.245\pm0.535$ & $0.383\pm0.318$ & $0.503\pm0.571$\\
+\hhmidn
+$\lvert\mathrm{FSE}_{\theta^{z}}\rvert$ (deg) & $0.00902\pm0.000019$ & $0.014\pm0.000004$ & $0.014\pm0$\\
+\hhbotn
+\end{tabularx}
+\end{table*}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[width=8cm]{../Pictures/rmse_fse_r_100}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=8cm]{../Pictures/rmse_fse_qz_100}
+\par\end{centering}
+\caption{Comparison of mean tracking errors across 100 trials (error bars indicate
+$\pm1$ standard deviation).}\label{fig:Tracking-error-results}
+\end{figure}
+
+\begin{table}
+\caption{Relative tracking errors over 100 trials}\label{tab:Relative-Error-100}
+\renewcommand{\hhtopn}{\hhtop{====}}
+\renewcommand{\hhmidn}{\hhmid{----}}
+\renewcommand{\hhbotn}{\hhbot{====}}
+\centering
+\begin{tabularx}{8cm}{||C|C|C|C||}
+\hhtopn
+\multirow{2}{*}{Metric} & \multicolumn{3}{c||}{Relative Error (\%)}\\
+\hhline{||~|---||} & VLP vs SSMP & NTO vs SSMP & NTO vs VLP\\
+\hhmidn
+$\mathrm{RMSE}_{r}$ & -71.54 & -83.87 & -43.30\\
+\hhmidn
+$\lvert\mathrm{FSE}_{r}\rvert$ & -56.22 & -80.04 & -54.40\\
+\hhmidn
+$\mathrm{RMSE_{\theta^{z}}}$ & 56.40 & 105.37 & 31.31\\
+\hhmidn
+$\lvert\mathrm{FSE}_{\theta^{z}}\rvert$ & 55.24 & 55.38 & 0.09\\
+\hhbotn
+\end{tabularx}
+\end{table}
+
+
+\subsection{STATIC-STABILITY-MARGIN-BASED PLANNING}
+
+SSMP exhibits relatively large horizontal position errors while maintaining
+accurate yaw tracking, as shown in \figref{Tracking-ssm}. The actual
+position visibly lags behind the reference trajectory, and the tracking
+error increases as the motion progresses. This observation is consistent
+with SSMP exhibiting the highest horizontal position RMSE ($\mathrm{RMSE}_{r}$)
+and absolute FSE ($\lvert\mathrm{FSE}_{r}\rvert$) among the three
+strategies, as reported in \tabref{Tracking-error-results} and shown
+in \figref{Tracking-error-results}.
+
+In contrast, the actual yaw angle closely follows the reference throughout
+the motion. This corresponds to the lowest yaw RMSE ($\mathrm{RMSE_{\theta^{z}}}$)
+and absolute FSE ($\lvert\mathrm{FSE}_{\theta^{z}}\rvert$) among
+the three strategies.
+
+\begin{figure*}
+\centering
+\foreach \i in {1,...,6} {%
+	\scriptsize\text{Trial \i}\\
+	\resizebox{16cm}{!}{%
+		\includegraphics{../../Pictures/test/ssm_100/r_00\i}%
+		\includegraphics{../../Pictures/test/ssm_100/v_00\i}%
+		\includegraphics{../../Pictures/test/ssm_100/qz_00\i}%
+		\includegraphics{../../Pictures/test/ssm_100/wz_00\i}%
+	}\\
+}\caption{Representative tracking results of SSMP.}\label{fig:Tracking-ssm}
+\end{figure*}
+
+
+\subsection{VELOCITY-LIMITED PLANNING}
+
+VLP achieves substantially improved horizontal position tracking compared
+with SSMP, as shown in \figref{Tracking-vel-limited}. In most trials,
+the actual trajectory closely follows the reference. Quantitatively,
+VLP reduces $\mathrm{RMSE}_{r}$ by 71.54\% and $\lvert\mathrm{FSE}_{r}\rvert$
+by 56.22\% relative to SSMP.
+
+Although yaw tracking remains visually close to the reference, the
+yaw errors increase relative to SSMP. Specifically, $\mathrm{RMSE_{\theta^{z}}}$
+increases by 56.40\%, while $\lvert\mathrm{FSE}_{\theta^{z}}\rvert$
+increases by 55.24\%. These results indicate a trade-off between horizontal
+position tracking accuracy and yaw tracking accuracy.
+
+\begin{figure*}
+\centering
+\foreach \i in {1,...,6} {%
+	\scriptsize\text{Trial \i}\\
+	\resizebox{16cm}{!}{%
+		\includegraphics{../../Pictures/test/vlp_100/r_00\i}%
+		\includegraphics{../../Pictures/test/vlp_100/v_00\i}%
+		\includegraphics{../../Pictures/test/vlp_100/qz_00\i}%
+		\includegraphics{../../Pictures/test/vlp_100/wz_00\i}%
+	}\\
+}\caption{Representative tracking results of VLP.}\label{fig:Tracking-vel-limited}
+\end{figure*}
+
+
+\subsection{NONLINEAR TRAJECTORY OPTIMIZATION}
+
+The velocity profile generated by NTO differs qualitatively from those
+of the other two strategies, as shown in \figref{Tracking-nto-1}.
+Rather than following a trapezoidal-like velocity profile, NTO produces
+a smoother profile in which velocity increases and decreases gradually,
+resembling a quintic-spline trajectory.
+
+NTO achieves the best horizontal position tracking performance among
+the three strategies, with the actual trajectory nearly coinciding
+with the reference. Relative to SSMP, NTO reduces $\mathrm{RMSE}_{r}$
+by 83.87\% and $\lvert\mathrm{FSE}_{r}\rvert$ by 80.04\%. Compared
+with VLP, the corresponding reductions are 43.30\% and 54.40\%, respectively.
+
+Although yaw tracking remains close to the reference, NTO exhibits
+the highest yaw RMSE, while its absolute yaw FSE remains comparable
+to those of the other strategies. One possible explanation for the
+increased yaw RMSE is the coupling between the rotational DoF in the
+robot dynamics. This coupling arises from the inertia tensor and the
+gyroscopic term ($\omega\times I\omega$). Consequently, roll and
+pitch deviations, which are permitted within $\pm10^{\circ}$ by the
+constraints in \eqref{bound_roll,bound_pitch}, may contribute to
+yaw tracking errors. This is particularly relevant because the controller
+regulates the base orientation as a whole, as described in \eqref{st_ctrl_tau}.
+
+Overall, NTO provides the best horizontal position tracking performance
+while maintaining comparable final yaw angle accuracy. The relative
+tracking error comparisons across all 100 trials are summarized in
+\tabref{Relative-Error-100}.
+
+\begin{figure*}
+\centering
+\foreach \i in {1,...,6} {%
+	\scriptsize\text{Trial \i}\\
+	\resizebox{\textwidth}{!}{%
+		\includegraphics{../../Pictures/test/nto_100/r_00\i}%
+		\includegraphics{../../Pictures/test/nto_100/v_00\i}%
+		\includegraphics{../../Pictures/test/nto_100/qz_00\i}%
+		\includegraphics{../../Pictures/test/nto_100/wz_00\i}%
+	}\\
+}\caption{Representative tracking results of NTO.}\label{fig:Tracking-nto-1}
+\end{figure*}

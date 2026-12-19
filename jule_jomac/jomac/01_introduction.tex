@@ -1,0 +1,61 @@
+\section{INTRODUCTION}
+
+Legged robots offer several advantages over wheeled and tracked robots
+for locomotion over rough terrain. In particular, their discrete contact
+points allow them to traverse obstacles and discontinuous terrain
+while providing versatile locomotion capabilities. Furthermore, the
+apparent compliance of leg mechanisms can be regulated through impedance
+control, allowing the legs to function as an active suspension system
+that mitigates ground impacts \cite{Semini2015}.
+
+Among legged robots, quadruped robots offer a favorable balance between
+stability, agility, and system complexity. Compared with biped robots,
+quadrupeds generally provide greater passive stability, while requiring
+fewer components and degrees of freedom (DoF) than robots with a larger
+number of legs \cite{Zhong2019}. Quadruped robots have accordingly
+been applied to a wide range of demanding tasks, including locomotion
+over challenging terrain \cite{Lee2020}, operation in harsh environments
+\cite{Hutter2017}, and dynamic maneuvers in complex situations \cite{He2019}.
+Advances in actuation, sensing, computation, and control have further
+enabled highly dynamic behaviors, including jumping \cite{Nguyen2019}
+and backflipping \cite{Katz2019}. These results demonstrate the agility
+of modern quadruped platforms.
+
+Research on quadruped robot control has advanced significantly, resulting in increasingly sophisticated control architectures. However, point-to-point motion with a prescribed completion time remains a distinct and critical planning problem. Unlike standard velocity-tracking tasks, time-constrained point-to-point maneuvers require the robot to transition from an initial stationary state to a specified target pose within a strict deadline. Such capabilities are essential for time-critical applications, including robotic goalkeepers intercepting a moving ball, autonomous package catching, emergency obstacle evasion, and synchronized operations alongside industrial machinery. While executing fixed-time trajectories is relatively straightforward for fully actuated systems such as robotic manipulators, achieving accurate point-to-point motion within a prescribed time is considerably more challenging for underactuated legged robots. Under strict temporal constraints, the planner must generate highly dynamic center-of-mass accelerations while simultaneously guaranteeing feasible ground reaction forces, friction-cone limits, and kinematic leg configurations throughout the entire motion.
+
+Existing approaches to quadruped robot motion planning can be broadly
+categorized into heuristic and optimization-based methods. Heuristic
+approaches, such as Raibert's forward-velocity foothold heuristic
+combined with virtual-leg force distribution \cite{Havoutis2013},
+are computationally inexpensive but do not explicitly account for
+the coupling between body motion and foothold feasibility. Optimization-based
+approaches, in contrast, formulate the computation of ground reaction
+forces and/or footholds as constrained optimization problems, commonly
+solved online within a Model Predictive Control (MPC) framework. Carlo
+et al. \cite{Carlo2018} modeled the robot as a single rigid body
+with linearized rotational dynamics and solved a convex quadratic
+program over a receding horizon to obtain ground reaction forces for
+the MIT Cheetah 3, reproducing multiple gaits with a single set of
+weights. Bledt and Kim \cite{Bledt2019} extended this approach with
+a nonlinear Regularized Predictive Control formulation that jointly
+optimizes footholds and ground reaction forces, at the cost of requiring
+several auxiliary algorithms to maintain real-time feasibility. Neunert
+et al. \cite{Neunert2018} formulated a whole-body nonlinear MPC using
+full-body dynamics and explicit contact dynamics. However, the resulting
+computational cost limits the practical feasibility of the formulation,
+leading to the use of an unconstrained optimization problem.
+
+These online formulations must balance prediction horizon and optimization
+complexity against real-time computational requirements. For point-to-point
+tasks with a fixed target and a prescribed completion time, however,
+the entire trajectory can instead be computed offline prior to execution.
+This removes the requirement to solve the optimization problem within
+each control cycle, allowing longer planning horizons and more computationally
+demanding formulations. This paper adopts this approach by solving
+a nonlinear trajectory optimization problem once per motion to jointly
+generate a complete center-of-mass (CoM) trajectory and foothold sequence.
+The resulting trajectories serve as references for an online control
+framework that combines inverse-dynamics control for the swing legs
+and whole-body control for the stance legs.
+
+The main contribution of this paper is a hierarchical planning and control framework for short-distance, point-to-point quadruped locomotion within the domain of local sensor realization and a prescribed completion time on flat terrain. Specifically, we formulate an offline nonlinear trajectory optimization (NTO) problem that jointly plans dynamically consistent center-of-mass trajectories and foothold locations for precise local maneuvers, and integrate these references with a 500~Hz online quadratic-programming whole-body controller (QP-WBC) to ensure accurate tracking and stability. The remainder of this paper is organized as follows: Section~2 presents the quadruped robot model, state and contact estimation, and online control architecture; Section~3 details the baseline planners and the proposed NTO formulation; Section~4 evaluates the comparative tracking performance across 100 randomized local simulation trials; and Section~5 concludes the paper.

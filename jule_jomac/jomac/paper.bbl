@@ -1,0 +1,74 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+
+\bibitem{Semini2015}
+Semini C., Barasuol V., Boaventura T., Frigerio M., Focchi M., Caldwell D.G. and Buchli J., Towards versatile legged robots through active impedance control. \emph{The International Journal of Robotics Research}, volume~34, no.~7, pp. 1003--1020, may 2015.
+
+\bibitem{Zhong2019}
+Zhong Y., Wang R., Feng H. and Chen Y., Analysis and research of quadruped robot's legs: A comprehensive review. \emph{International Journal of Advanced Robotic Systems}, volume~16, no.~3, p. 172988141984414, may 2019.
+
+\bibitem{Lee2020}
+Lee J., Hwangbo J., Wellhausen L., Koltun V. and Hutter M., Learning quadrupedal locomotion over challenging terrain. volume~5, no.~47, oct 2020.
+
+\bibitem{Hutter2017}
+Hutter M., Gehring C., Lauber A., Günther F., Bellicoso C.D., Tsounis V., Fankhauser P., Diethelm R., Bachmann S., Blösch M., Kolvenbach H., Bjelonic M., Isler L. and Meyer K., Anymal - toward legged robots for harsh environments. 2017.
+
+\bibitem{He2019}
+He J., Shao J., Sun G. and Shao X., Survey of quadruped robots coping strategies in complex situations. \emph{Electronics}, volume~8, no.~12, p. 1414, nov 2019.
+
+\bibitem{Nguyen2019}
+Nguyen Q., Powell M.J., Katz B., Carlo J.D. and Kim S., Optimized jumping on the {MIT} cheetah 3 robot. \emph{2019 International Conference on Robotics and Automation ({ICRA})}, {IEEE}, may 2019.
+
+\bibitem{Katz2019}
+Katz B., Carlo J.D. and Kim S., Mini cheetah: A platform for pushing the limits of dynamic quadruped control. \emph{2019 International Conference on Robotics and Automation ({ICRA})}, {IEEE}, may 2019.
+
+\bibitem{Havoutis2013}
+Havoutis I., Semini C., Buchli J. and Caldwell D.G., Quadrupedal trotting with active compliance. \emph{2013 {IEEE} International Conference on Mechatronics ({ICM})}, {IEEE}, feb 2013.
+
+\bibitem{Carlo2018}
+Carlo J.D., Wensing P.M., Katz B., Bledt G. and Kim S., Dynamic locomotion in the {MIT} cheetah 3 through convex model-predictive control. \emph{2018 {IEEE}/{RSJ} International Conference on Intelligent Robots and Systems ({IROS})}, {IEEE}, oct 2018.
+
+\bibitem{Bledt2019}
+Bledt G. and Kim S., Implementing regularized predictive control for simultaneous real-time footstep and ground reaction force optimization. \emph{2019 {IEEE}/{RSJ} International Conference on Intelligent Robots and Systems ({IROS})}, {IEEE}, nov 2019.
+
+\bibitem{Neunert2018}
+Neunert M., Stauble M., Giftthaler M., Bellicoso C.D., Carius J., Gehring C., Hutter M. and Buchli J., Whole-body nonlinear model predictive control through contacts for quadrupeds. \emph{{IEEE} Robotics and Automation Letters}, volume~3, no.~3, pp. 1458--1465, jul 2018.
+
+\bibitem{NVIDIA_Isaac_Sim}
+{NVIDIA}, {Isaac Sim}. \urlprefix\url{https://github.com/isaac-sim/IsaacSim}.
+
+\bibitem{Biagiotti2008}
+Biagiotti L., \emph{Trajectory Planning for Automatic Machines and Robots}. Springer Berlin Heidelberg, Berlin, Heidelberg, 2008.
+
+\bibitem{Featherstone2008}
+Featherstone R., \emph{Rigid Body Dynamics Algorithms}. Springer, Boston, MA, 2008.
+
+\bibitem{Gehring2013}
+Gehring C., Coros S., Hutter M., Bloesch M., Hoepflinger M.A. and Siegwart R., Control of dynamic gaits for a quadrupedal robot. \emph{2013 {IEEE} International Conference on Robotics and Automation}, {IEEE}, may 2013.
+
+\bibitem{Stellato2020}
+Stellato B., Banjac G., Goulart P., Bemporad A. and Boyd S., {OSQP}: an operator splitting solver for quadratic programs. \emph{Mathematical Programming Computation}, volume~12, no.~4, pp. 637--672, feb 2020.
+
+\bibitem{Madgwick2011}
+Madgwick S.O.H., Harrison A.J.L. and Vaidyanathan R., Estimation of {IMU} and {MARG} orientation using a gradient descent algorithm. \emph{2011 {IEEE} International Conference on Rehabilitation Robotics}, {IEEE}, jun 2011.
+
+\bibitem{Bledt2018}
+Bledt G., Powell M.J., Katz B., Carlo J.D., Wensing P.M. and Kim S., {MIT} cheetah 3: Design and control of a robust, dynamic quadruped robot. \emph{2018 {IEEE}/{RSJ} International Conference on Intelligent Robots and Systems ({IROS})}, {IEEE}, oct 2018.
+
+\bibitem{Bloesch2012}
+Bloesch M., Hutter M., Hoepflinger M., Leutenegger S., Gehring C., Remy C.D. and Siegwart R., State estimation for legged robots - consistent fusion of leg kinematics and. \emph{Robotics: Science and Systems {VIII}}, Robotics: Science and Systems Foundation, jul 2012.
+
+\bibitem{Camurri2017}
+Camurri M., Fallon M., Bazeille S., Radulescu A., Barasuol V., Caldwell D.G. and Semini C., Probabilistic contact estimation and impact detection for state estimation of quadruped robots. \emph{{IEEE} Robotics and Automation Letters}, volume~2, no.~2, pp. 1023--1030, apr 2017.
+
+\bibitem{Garcia2002}
+Garcia E., Estremera J. and de~Santos P.G., A comparative study of stability margins for walking machines. \emph{Robotica}, volume~20, no.~6, pp. 595--606, nov 2002.
+
+\bibitem{Pratt2006}
+Pratt J., Carff J., Drakunov S. and Goswami A., Capture point: A step toward humanoid push recovery. \emph{2006 6th {IEEE}-{RAS} International Conference on Humanoid Robots}, {IEEE}, dec 2006.
+
+\bibitem{berscheid2021jerk}
+Berscheid L. and Kr{\"o}ger T., Jerk-limited real-time trajectory generation with arbitrary target states. \emph{Robotics: Science and Systems XVII}, 2021.
+
+\end{thebibliography}

@@ -1,0 +1,381 @@
+\section{QUADRUPED ROBOT MODEL AND CONTROL ARCHITECTURE\vspace{10pt}}
+
+\subsection{QUADRUPED ROBOT MODEL}\label{subsec:QUADRUPED-ROBOT-MODEL}
+
+The quadruped robot is modeled in NVIDIA Isaac Sim (v5.1.0) \cite{NVIDIA_Isaac_Sim}.
+The robot (\figref{Quadruped-Robot}) is a custom design inspired
+by the MIT Mini Cheetah platform \cite{Katz2019}. It consists of
+four identical legs, each with 3-DoF actuated by quasi-direct drive
+actuators. The total robot mass is 11.272 kg, comprising a 5.104 kg
+base and four legs of 1.542 kg each. In each leg (\figref{Mechanical-Leg-1}),
+all three actuators are mounted near the hip, close to the base, resulting
+in low distal-link inertia. Consequently, the swinging-leg dynamics
+have a relatively small influence on the overall robot dynamics, supporting
+the use of the single rigid-body approximation in the planning and
+control framework presented in this paper. ???>>>The hip abduction/adduction
+(HAA), hip flexion/extension (HFE), and knee flexion/extension (KFE)
+joints have ranges of motion of $\pm90^{\circ}$, $\pm180^{\circ}$,
+and $\pm155^{\circ}$, respectively. The robot parameters are listed
+in \tabref{Quadruped-Robot-Params}.<<<???
+
+\begin{figure*}[!htp]
+\centering{}\includegraphics[width=12cm]{../Pictures/quad_robot_paper}\caption{Quadruped robot.}\label{fig:Quadruped-Robot}
+\end{figure*}
+
+\begin{figure}[!htp]
+\centering{}\includegraphics[width=7cm]{../Pictures/QuadRobot_Leg}\caption{Mechanical leg.}\label{fig:Mechanical-Leg-1}
+\end{figure}
+
+\begin{table}
+\caption{Quadruped robot parameters}\label{tab:Quadruped-Robot-Params}
+\renewcommand{\hhtopn}{\hhtop{====}}
+\renewcommand{\hhmidn}{\hhmid{----}}
+\renewcommand{\hhbotn}{\hhbot{====}}
+\centering
+\begin{tabularx}{8cm}{||C|C|C|c||}
+\hhtopn
+\multicolumn{2}{||c|}{Parameter} & Value & Unit\\
+\hhmidn
+\multicolumn{2}{||c|}{Base mass} & 5.104 & kg\\
+\hhmidn
+\multicolumn{2}{||c|}{Hip mass} & 0.617 & kg\\
+\hhmidn
+\multicolumn{2}{||c|}{HAA to HFE offset} & 7.135 & cm\\
+\hhmidn
+\multirow{2}{*}{Upper link} & Mass & 0.808 & kg\\
+		 \hhline{||~|---||} & Length & 20.85 & cm\\
+\hhmidn
+\multirow{2}{*}{Lower link} & Mass & 0.117 & kg\\
+		 \hhline{||~|---||} & Length & 20.85 & cm\\
+\hhmidn
+\multicolumn{2}{||c|}{Foot diameter} & 4 & cm\\
+\hhbotn
+\end{tabularx}
+\end{table}
+
+
+\subsection{MOTION CONTROL}\label{sec:Motion-Control}
+
+The motion control framework consists of two components: an inverse-dynamics swing-leg controller that tracks desired foot trajectories, and a quadratic-programming-based whole-body stance-leg controller that regulates base motion. The robot dynamics is approximated by the single rigid-body model
+expressed in inertial frame $\{I\}$:
+\begin{multline}
+\underset{\mathcal{M}}{\underbrace{\left[\begin{array}{cc}
+mI_{3} & 0\\
+0 & I
+\end{array}\right]}}\underset{\mathcal{A}}{\underbrace{\left[\begin{array}{c}
+\ddot{p}\\
+\dot{\omega}
+\end{array}\right]}}+\underset{C}{\underbrace{\left[\begin{array}{c}
+-mg\\
+\omega\times\left(I\omega\right)
+\end{array}\right]}}\\
+=\underset{S}{\underbrace{\left[\begin{array}{ccc}
+I_{3} & \cdots & I_{3}\\
+\left[r_{1}\times\right] & \cdots & \left[r_{4}\times\right]
+\end{array}\right]}}\underset{F}{\underbrace{\left[\begin{array}{c}
+f_{1}\\
+\vdots\\
+f_{4}
+\end{array}\right]}}
+\end{multline}
+where $m$ is the robot mass, $I\in\mathbb{R}^{3\times3}$ is the
+inertia matrix about the CoM, $g=[0;0;-9.81]\text{ m/s}^{2}$ is the
+gravitational acceleration vector, and $I_{3}\in\mathbb{R}^{3\times3}$
+is the identity matrix. The vector $p\in\mathbb{R}^{3}$ is the CoM
+linear position, $\omega\in\mathbb{R}^{3}$ is the angular velocity,
+$f_{i}\in\mathbb{R}^{3}$ is the GRF of leg $i$, $r_{i}\in\mathbb{R}^{3}$
+is the vector from the robot CoM to contact point $i$, and $\left[\cdotp\times\right]$
+denotes the skew-symmetric matrix operator.
+
+
+
+The motion generator receives the desired CoM pose $\mathcal{P}_{d}=[p_{d};\theta_{d}]$,
+twist $\mathcal{V}_{d}=[v_{d};\omega_{d}]$, spatial acceleration
+$\mathcal{A}_{d}=[a_{d};\alpha_{d}]$, and foothold position $p_{f,i,d}\in\mathbb{R}^{3}$
+for leg $i\in\{1,\ldots,4\}$ from a nonlinear trajectory optimization
+planner, and resamples the desired CoM motion to the same sampling
+rate as the simulator (500 Hz) using linear interpolation.
+
+\begin{figure*}
+\begin{centering}
+\includegraphics[width=16cm]{../Pictures/control_framework}
+\par\end{centering}
+\caption{Control architecture.}\label{fig:Control-Architecture}
+\end{figure*}
+
+The desired footholds are used to generate the swing leg trajectory:
+a cubic spline is used along the horizontal axes ($p^{x}_{i,d},p^{y}_{i,d}$),
+while a two-segment cubic spline is used for the vertical axis ($p^{z}_{i,d}$),
+as shown in \figref{Foot-position-trajectory}. The cubic spline was
+chosen because, among the trajectories considered, it produces the
+lowest peak velocity (Table 2.2 in \cite{Biagiotti2008}). These desired
+motion trajectories serve as the target states for the swing/stance
+leg controllers, which compute the corresponding joint torque commands
+$T_{d}=[\tau_{1,d};\ldots;\tau_{4,d}]$, where $\tau_{i,d}\in\mathbb{R}^{3}$
+is the vector of joint torque commands for leg $i$. The control framework
+also includes a state estimator for the base states and the binary
+contact state of each foot.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[width=6.5cm]{../Pictures/foot_traj}
+\par\end{centering}
+\caption{Foot position trajectory.}\label{fig:Foot-position-trajectory}
+\end{figure}
+
+
+\subsection{SWING LEG CONTROL}
+
+The swing leg control is a joint-level position controller formulated
+in task space, utilizing inverse dynamics control to achieve fast
+and precise tracking performance.
+
+The desired joint torque of leg $i\in\left\{ 1,\ldots,4\right\} $
+is computed by
+\begin{multline}
+\tau_{i,d}=M_{i}J^{-1}_{i}\left(\left.^{B}\ddot{p}_{i,d}\right.-\dot{J}_{i}\dot{q}_{i}+k_{v}\left(\left.^{B}\dot{p}_{i,d}\right.-\left.^{B}\dot{p}_{i}\right.\right)\right.\\
+\left.+k_{p}\left(\left.^{B}p_{i,d}\right.-\left.^{B}p_{i}\right.\right)\right)+C_{i}\dot{q}_{i}+G_{i}
+\end{multline}
+
+\noindent where $M_{i}\in\mathbb{R}^{3\times3}$ is the leg's inertia
+matrix, $C_{i}\in\mathbb{R}^{3\times3}$ is the Coriolis matrix, $G_{i}\in\mathbb{R}^{3}$
+is the gravity compensation term, $J_{i}\in\mathbb{R}^{3\times3}$
+is the Jacobian matrix that maps joint velocities to foot velocity,
+represented in the robot base frame $\{B\}$ (\figref{Quadruped-Robot}),
+$q_{i}\in\mathbb{R}^{3}$ is joint angle vector, while $^{B}p_{i}\in\mathbb{R}^{3}$
+represents the foot position in Cartesian coordinates expressed in
+$\{B\}$, $(\cdot)_{d}$ denotes the desired state. The dynamic terms
+of the leg model can be computed using a rigid-body dynamics algorithm
+\cite{Featherstone2008}.
+
+The leg must exhibit a fast dynamic response with low overshoot; therefore,
+the position gain $k_{p}$ and velocity gain $k_{v}$ are calculated
+from the desired natural frequency $\omega_{n,d}=12\pi$ and damping
+ratio $\zeta=1$ as follows:
+\begin{equation}
+k_{p}=\omega^{2}_{n,d},k_{v}=2\zeta\omega_{n,d}\label{eq:kp_kv_id_control}
+\end{equation}
+
+
+\subsection{STANCE LEG CONTROL}
+
+Stance leg control employs WBC to compute optimal GRFs that regulate
+the robot base motion. The WBC formulates a quadratic optimization
+problem based on the single rigid-body model \cite{Gehring2013},
+which is solved using OSQP \cite{Stellato2020}.
+
+The desired generalized wrench $\mathcal{F}_{d}=\left[f_{d};\tau_{d}\right]\in\mathbb{R}^{6}$
+is computed using inverse dynamics control to track the target base
+motion:
+\begin{multline}
+\mathcal{F}_{d}=\mathcal{M}\left(\mathcal{A}_{d}+k^{b}_{v}\left(\mathcal{V}_{d}-\mathcal{V}\right)\right.\\
+\left.+k^{b}_{p}\left[\begin{array}{c}
+p_{d}-p\\
+\log(\left.^{I}R_{B,d}\right.\left.^{I}R_{B}\right.^{T})
+\end{array}\right]\right)+C\label{eq:st_ctrl_tau}
+\end{multline}
+where $\left.^{I}R_{B}\right.\in\mathbb{R}^{3\times3}$ is the rotation
+matrix transforming vectors from the base frame $\{B\}$ to the inertial
+frame $\{I\}$, the controller gains $k^{b}_{p}$ and $k^{b}_{v}$
+are calculated similarly to \eqref{kp_kv_id_control} with desired
+natural frequency of $4\pi$ and damping ration of $1$.
+
+The optimization problem is then formulated as a quadratic program:
+\begin{equation}
+\underset{F\in\mathbb{R}^{12}}{\text{minimize}}\quad\underset{L_{x}}{\underbrace{\lVert\mathcal{F}_{d}-SF\rVert^{2}_{Q^{\mathrm{W}}}}}+\underset{L_{u}}{\underbrace{\lVert F\rVert^{2}_{R^{\mathrm{W}}_{u}}}}+\underset{L_{d}}{\underbrace{\lVert F-F_{\mathrm{prev}}\rVert^{2}_{R^{\mathrm{W}}_{d}}}}\label{eq:wbc_cost}
+\end{equation}
+\begin{alignat}{2}
+\begin{array}{c}
+\text{subject to}\end{array}\quad f^{z}_{\mathrm{min}} & \le f^{z}_{i} & \leq f^{z}_{\mathrm{max}}\label{eq:wbc_bound_fz}\\
+-\mu f^{z}_{i} & \leq f^{x}_{i} & \le\mu f^{z}_{i}\label{eq:wbc_bound_fx}\\
+-\mu f^{z}_{i} & \le f^{y}_{i} & \le\mu f^{z}_{i}\label{eq:wbc_bound_fy}
+\end{alignat}
+where $Q^{w}\in\mathbb{R}^{6\times6}$, $R^{w}_{u}\in\mathbb{R}^{12\times12}$,
+$R^{w}_{d}\in\mathbb{R}^{12\times12}$ are positive-definite weighting
+matrices for the base wrench tracking error, force magnitude regularization,
+and rate of force change, respectively. $f^{z}_{\mathrm{min}}$ and
+$f^{z}_{\mathrm{max}}$ are the minimum and maximum vertical forces,
+$\mu$ is the friction coefficient, and $\left(\cdot\right)^{x,y,z}$
+represents the $x$-, $y$-, $z$-component of a vector. The optimization
+parameters are shown in \tabref{WBC-parameters}.
+
+With the first term ($L_{x}$) in the cost function (\ref{eq:wbc_cost}),
+the WBC computes the optimal GRFs that best match the desired generalized
+wrench while satisfying all constraints. The second term ($L_{u}$)
+encourages the GRFs to be distributed equally across the stance legs.
+The last term ($L_{d}$) penalizes sudden changes in the force, softening
+its rate of change. \Eqref{wbc_bound_fz} ensures that stance feet
+can only push against the ground, while \eqref{wbc_bound_fx,wbc_bound_fy}
+limit the horizontal contact force within the friction pyramid.
+
+Finally, the optimized GRFs are mapped to individual joint torques
+using the leg dynamics
+\begin{equation}
+M_{i}\ddot{q}_{i}+C_{i}\dot{q}_{i}+G_{i}=\tau_{i,d}+J^{T}_{i}\left.^{I}R^{T}_{B}\right.f_{i}
+\end{equation}
+assuming that joint accelerations during stance are negligible ($\ddot{q}_{i}\approx0$),
+the joint torque commands are computed as follows:
+\begin{equation}
+\tau_{i,d}=C_{i}\dot{q}_{i}+G_{i}-J^{T}_{i}\left.^{I}R^{T}_{B}\right.f_{i}\label{eq:f_to_tau}
+\end{equation}
+
+\begin{table*}
+\caption{Stance leg control parameters}\label{tab:WBC-parameters}
+
+\renewcommand{\hhtopn}{\hhtop{===}}
+\renewcommand{\hhmidn}{\hhmid{---}}
+\renewcommand{\hhbotn}{\hhbot{===}}
+\centering
+\begin{tabularx}{16cm}{||C|c|C||}
+\hhtopn
+Parameter & Symbol & Value\\
+\hhmidn
+Weight of $\lVert\mathcal{F}_{d}-SF\rVert^{2}$ & $Q^{\mathrm{W}}$ & $\diag(1,1,10,1000,1000,10)$\\
+\hhmidn
+Weight of $\lVert F\rVert^{2}$ & $R^{\mathrm{W}}_{u}$ & $\diag(10^{-5},\ldots)$\\
+\hhmidn
+Weight of $\lVert F-F_{\mathrm{prev}}\rVert^{2}$ & $R^{\mathrm{W}}_{d}$ & $\diag(10^{-12},\ldots)$\\
+\hhmidn
+Min/max vertical force & $f^{z}_{\mathrm{min}}/f^{z}_{\mathrm{max}}$ & %
+\begin{tabular}{ll}
+5 / 100 N & , for legs in stance phase\tabularnewline
+0 / 0 N & , for legs in swing phase\tabularnewline
+\end{tabular}\\
+\hhmidn
+Friction coefficient & $\mu$ & 0.3\\
+\hhbotn
+\end{tabularx}
+\end{table*}
+
+
+\subsection{STATE ESTIMATION}
+
+Quadrupedal robots are typically equipped with joint encoders and
+an Inertial Measurement Unit (IMU) mounted on the main body. Using
+only these proprioceptive sensors, absolute body motion cannot be
+obtained directly. Although exteroceptive sensors (e.g., cameras,
+time-of-flight sensors, or Global Navigation Satellite System (GNSS)
+receivers) provide global state measurements, they are often cumbersome
+to deploy reliably, as their performance depends heavily on environmental
+conditions (e.g., GNSS signal availability, lighting, or scene texture).
+State estimation via proprioceptive sensor fusion is therefore essential
+for robust legged locomotion.
+
+In this work, state estimation is decoupled into two cascaded estimators:
+\begin{enumerate}
+\item Orientation Estimator: A quaternion-based filter \cite{Madgwick2011}
+that computes body orientation by fusing accelerometer and rate-gyroscope
+data.
+\item Translation Estimator: A discrete-time Kalman filter (DKF) \cite{Bledt2018}
+that estimates the robot base motion by fusing the estimated orientation,
+accelerometer data, and stance-leg kinematics.
+\end{enumerate}
+Separating the estimation into two stages avoids the computational
+complexity of full nonlinear approaches such as Extended Kalman Filters
+\cite{Bloesch2012}.
+
+Using the coordinate frames defined in \figref{Quadruped-Robot},
+the continuous-time process dynamics for the translation estimator
+are modeled as
+\begin{align}
+\dot{p}_{b} & =v_{b}\\
+\dot{v}_{b} & =a_{b}=\left.^{I}R_{B}\right.\left.^{B}a_{m}\right.+g\\
+\dot{p}_{i} & =v_{i}=0\label{eq:state-est-x3}
+\end{align}
+where $p_{b}$, $v_{b}$, and $a_{b}\in\mathbb{R}^{3}$ denote the
+position, velocity, and acceleration of the robot base in the inertial
+frame $\{I\}$, respectively. $\left.^{B}a_{m}\right.\in\mathbb{R}^{3}$
+is the accelerometer measurement in the base frame $\{B\}$. \Eqref{state-est-x3}
+encodes the assumption that stance feet remain stationary, i.e., they
+do not slip.
+
+The corresponding measurement model is given by
+\begin{align}
+p_{i/b} & =p_{i}-p_{b}\label{eq:state-est-y-1}\\
+v_{i/b} & =-v_{b}\label{eq:state-est-y-2}\\
+p^{z}_{b} & =-p^{z}_{i/b}\label{eq:state-est-y-3}
+\end{align}
+where $p_{i/b}\in\mathbb{R}^{3}$ is the position of foot $i$ relative
+to the base, and $v_{i/b}$ is the velocity of foot $i$ relative
+to the base. Both are expressed in the inertial frame and computed
+by leg inverse position and velocity kinematics as
+\begin{align}
+p_{i/b} & =\left.^{I}R_{B}\right.\mathrm{IK}(q_{i})\\
+v_{i/b} & =\omega\times p_{i/b}+\left.^{I}R_{B}\right.J_{i}\dot{q}_{i}
+\end{align}
+
+\Eqref{state-est-y-2} follows directly from the non-slip contact
+assumption in \eqref{state-est-x3}: since a stance foot is stationary
+in the inertial frame, its velocity relative to the base equals the
+negative of the base velocity. \Eqref{state-est-y-3} provides a direct
+measurement of base height by assuming the stance foot remains in
+contact with a flat ground plane at $p^{z}_{i}=0$, so that the base
+height is simply the negative of the foot's relative height.
+
+The DKF computes state estimates by balancing model predictions against
+kinematic measurements, weighted by the process and measurement noise
+covariances. During the swing phase, a foot does not provide valid
+information about body motion; its measurement update is therefore
+suppressed by setting the corresponding measurement-noise covariance
+terms to a large value $\left(10^{12}\right)$. The orientation estimator
+cannot determine absolute yaw from accelerometer and gyroscope data
+alone because no absolute heading reference, such as a magnetometer
+or GNSS, is used. Consequently, while the translation estimator\textquoteright s
+states remain observable in the estimation-theoretic sense, continuously
+corrected via stance-leg kinematic measurements, its horizontal components
+inherit heading-dependent error from the orientation estimator (yaw
+drift). This can cause the position states ($p_{b}$ and $p_{i}$)
+to drift unboundedly. However, neither accurate absolute position
+nor absolute heading is required to stabilize the robot, since the
+control framework relies on relative, locally-consistent estimates
+rather than globally accurate ones.
+
+\subsection{FOOT CONTACT ESTIMATION}
+
+While the quadruped robot is moving, the swing foot may touch the
+ground early or late due to periodic oscillation of the robot base
+orientation when using a dynamic gait. A control framework that does
+not know the correct contact state will make incorrect decisions,
+which can cause the robot to lose stability. In addition, invalid
+contact states also degrade the robot's velocity estimation. Thus,
+a method to estimate accurate contact states is essential.
+
+This paper employs the method in \cite{Camurri2017} but uses fixed
+model parameters, empirically tuned for the simulated robot, instead
+of training the model for each specific gait. The contact probability
+function for leg $i$ is
+\begin{equation}
+P_{i}(c_{i}|\hat{f}^{z}_{i})=\frac{1}{1+e^{-k_{c}(\hat{f}^{z}_{i}-f_{0})}}\label{eq:contact-probability}
+\end{equation}
+where $f_{0}$ is the function midpoint and $k_{c}$ is the curve
+steepness.
+
+If the inertial torque term $\left(M_{i}\ddot{q}_{i}\right)$ is negligible
+compared to the force-induced torque, the vertical component of the
+contact force can be estimated by inverting the stance leg dynamics
+in \eqref{f_to_tau} to solve for $f_{i}$ and projecting onto the
+world z-axis:
+\begin{equation}
+\hat{f}^{z}_{i}=\left[\begin{array}{ccc}
+0 & 0 & -1\end{array}\right]\left.^{I}R_{B}\right.J^{-T}_{i}(\tau_{i}-C_{i}\dot{q}_{i}-G_{i})
+\end{equation}
+
+To improve robustness, a hysteresis threshold of $\delta_{h}=0.2$
+is applied, so the contact state at step $k$ is determined from the
+state at step $k-1$ as follows:
+\begin{equation}
+c_{i,k}=\begin{cases}
+0 & \text{if }c_{i,k-1}=1\text{ and }P_{i,k}<0.5-\delta_{h}\\
+1 & \text{if }c_{i,k-1}=0\text{ and }P_{i,k}>0.5+\delta_{h}\\
+c_{i,k-1} & \text{otherwise}
+\end{cases}
+\end{equation}
+
+\figref{Contact-Probability-Function} shows the contact probability
+function of \eqref{contact-probability} evaluated with $f_{0}=12.5$
+N and $k_{c}=0.4$.
+
+\begin{figure}
+\centering{}\includegraphics[width=6.5cm]{../Pictures/ContactProbability}\caption{Contact probability function.}\label{fig:Contact-Probability-Function}
+\end{figure}
+

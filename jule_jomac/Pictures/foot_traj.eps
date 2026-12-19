@@ -1,0 +1,3292 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%Produced by poppler pdftops version: 24.04.0 (http://poppler.freedesktop.org)
+%%LanguageLevel: 2
+%%DocumentSuppliedResources: (atend)
+%%BoundingBox: 0 0 179 137
+%%HiResBoundingBox: 0 0 179 137
+%%DocumentSuppliedResources: (atend)
+%%EndComments
+%%BeginProlog
+%%BeginResource: procset xpdf 3.00 0
+%%Copyright: Copyright 1996-2011, 2022 Glyph & Cog, LLC
+/xpdf 75 dict def xpdf begin
+% PDF special state
+/pdfDictSize 15 def
+/pdfSetup {
+  /setpagedevice where {
+    pop 2 dict begin
+      /Policies 1 dict dup begin /PageSize 6 def end def
+      { /Duplex true def } if
+    currentdict end setpagedevice
+  } {
+    pop
+  } ifelse
+} def
+/pdfSetupPaper {
+  % Change paper size, but only if different from previous paper size otherwise
+  % duplex fails. PLRM specifies a tolerance of 5 pts when matching paper size
+  % so we use the same when checking if the size changes.
+  /setpagedevice where {
+    pop currentpagedevice
+    /PageSize known {
+      2 copy
+      currentpagedevice /PageSize get aload pop
+      exch 4 1 roll
+      sub abs 5 gt
+      3 1 roll
+      sub abs 5 gt
+      or
+    } {
+      true
+    } ifelse
+    {
+      2 array astore
+      2 dict begin
+        /PageSize exch def
+        /ImagingBBox null def
+      currentdict end
+      setpagedevice
+    } {
+      pop pop
+    } ifelse
+  } {
+    pop
+  } ifelse
+} def
+/pdfStartPage {
+  pdfDictSize dict begin
+  /pdfFillCS [] def
+  /pdfFillXform {} def
+  /pdfStrokeCS [] def
+  /pdfStrokeXform {} def
+  /pdfFill [0] def
+  /pdfStroke [0] def
+  /pdfFillOP false def
+  /pdfStrokeOP false def
+  /pdfLastFill false def
+  /pdfLastStroke false def
+  /pdfTextMat [1 0 0 1 0 0] def
+  /pdfFontSize 0 def
+  /pdfCharSpacing 0 def
+  /pdfTextRender 0 def
+  /pdfPatternCS false def
+  /pdfTextRise 0 def
+  /pdfWordSpacing 0 def
+  /pdfHorizScaling 1 def
+  /pdfTextClipPath [] def
+} def
+/pdfEndPage { end } def
+% PDF color state
+/cs { /pdfFillXform exch def dup /pdfFillCS exch def
+      setcolorspace } def
+/CS { /pdfStrokeXform exch def dup /pdfStrokeCS exch def
+      setcolorspace } def
+/sc { pdfLastFill not { pdfFillCS setcolorspace } if
+      dup /pdfFill exch def aload pop pdfFillXform setcolor
+     /pdfLastFill true def /pdfLastStroke false def } def
+/SC { pdfLastStroke not { pdfStrokeCS setcolorspace } if
+      dup /pdfStroke exch def aload pop pdfStrokeXform setcolor
+     /pdfLastStroke true def /pdfLastFill false def } def
+/op { /pdfFillOP exch def
+      pdfLastFill { pdfFillOP setoverprint } if } def
+/OP { /pdfStrokeOP exch def
+      pdfLastStroke { pdfStrokeOP setoverprint } if } def
+/fCol {
+  pdfLastFill not {
+    pdfFillCS setcolorspace
+    pdfFill aload pop pdfFillXform setcolor
+    pdfFillOP setoverprint
+    /pdfLastFill true def /pdfLastStroke false def
+  } if
+} def
+/sCol {
+  pdfLastStroke not {
+    pdfStrokeCS setcolorspace
+    pdfStroke aload pop pdfStrokeXform setcolor
+    pdfStrokeOP setoverprint
+    /pdfLastStroke true def /pdfLastFill false def
+  } if
+} def
+% build a font
+/pdfMakeFont {
+  4 3 roll findfont
+  4 2 roll matrix scale makefont
+  dup length dict begin
+    { 1 index /FID ne { def } { pop pop } ifelse } forall
+    /Encoding exch def
+    currentdict
+  end
+  definefont pop
+} def
+/pdfMakeFont16 {
+  exch findfont
+  dup length dict begin
+    { 1 index /FID ne { def } { pop pop } ifelse } forall
+    /WMode exch def
+    currentdict
+  end
+  definefont pop
+} def
+% graphics state operators
+/q { gsave pdfDictSize dict begin } def
+/Q {
+  end grestore
+  /pdfLastFill where {
+    pop
+    pdfLastFill {
+      pdfFillOP setoverprint
+    } {
+      pdfStrokeOP setoverprint
+    } ifelse
+  } if
+} def
+/cm { concat } def
+/d { setdash } def
+/i { setflat } def
+/j { setlinejoin } def
+/J { setlinecap } def
+/M { setmiterlimit } def
+/w { setlinewidth } def
+% path segment operators
+/m { moveto } def
+/l { lineto } def
+/c { curveto } def
+/re { 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+      neg 0 rlineto closepath } def
+/h { closepath } def
+% path painting operators
+/S { sCol stroke } def
+/Sf { fCol stroke } def
+/f { fCol fill } def
+/f* { fCol eofill } def
+% clipping operators
+/W { clip newpath } def
+/W* { eoclip newpath } def
+/Ws { strokepath clip newpath } def
+% text state operators
+/Tc { /pdfCharSpacing exch def } def
+/Tf { dup /pdfFontSize exch def
+      dup pdfHorizScaling mul exch matrix scale
+      pdfTextMat matrix concatmatrix dup 4 0 put dup 5 0 put
+      exch findfont exch makefont setfont } def
+/Tr { /pdfTextRender exch def } def
+/Tp { /pdfPatternCS exch def } def
+/Ts { /pdfTextRise exch def } def
+/Tw { /pdfWordSpacing exch def } def
+/Tz { /pdfHorizScaling exch def } def
+% text positioning operators
+/Td { pdfTextMat transform moveto } def
+/Tm { /pdfTextMat exch def } def
+% text string operators
+/xyshow where {
+  pop
+  /xyshow2 {
+    dup length array
+    0 2 2 index length 1 sub {
+      2 index 1 index 2 copy get 3 1 roll 1 add get
+      pdfTextMat dtransform
+      4 2 roll 2 copy 6 5 roll put 1 add 3 1 roll dup 4 2 roll put
+    } for
+    exch pop
+    xyshow
+  } def
+}{
+  /xyshow2 {
+    currentfont /FontType get 0 eq {
+      0 2 3 index length 1 sub {
+        currentpoint 4 index 3 index 2 getinterval show moveto
+        2 copy get 2 index 3 2 roll 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } {
+      0 1 3 index length 1 sub {
+        currentpoint 4 index 3 index 1 getinterval show moveto
+        2 copy 2 mul get 2 index 3 2 roll 2 mul 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } ifelse
+    pop pop
+  } def
+} ifelse
+/cshow where {
+  pop
+  /xycp {
+    0 3 2 roll
+    {
+      pop pop currentpoint 3 2 roll
+      1 string dup 0 4 3 roll put false charpath moveto
+      2 copy get 2 index 2 index 1 add get
+      pdfTextMat dtransform rmoveto
+      2 add
+    } exch cshow
+    pop pop
+  } def
+}{
+  /xycp {
+    currentfont /FontType get 0 eq {
+      0 2 3 index length 1 sub {
+        currentpoint 4 index 3 index 2 getinterval false charpath moveto
+        2 copy get 2 index 3 2 roll 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } {
+      0 1 3 index length 1 sub {
+        currentpoint 4 index 3 index 1 getinterval false charpath moveto
+        2 copy 2 mul get 2 index 3 2 roll 2 mul 1 add get
+        pdfTextMat dtransform rmoveto
+      } for
+    } ifelse
+    pop pop
+  } def
+} ifelse
+/Tj {
+  fCol
+  0 pdfTextRise pdfTextMat dtransform rmoveto
+  currentpoint 4 2 roll
+  pdfTextRender 1 and 0 eq {
+    2 copy xyshow2
+  } if
+  pdfTextRender 3 and dup 1 eq exch 2 eq or {
+    3 index 3 index moveto
+    2 copy
+    currentfont /FontType get 3 eq { fCol } { sCol } ifelse
+    xycp currentpoint stroke moveto
+  } if
+  pdfTextRender 4 and 0 ne {
+    4 2 roll moveto xycp
+    /pdfTextClipPath [ pdfTextClipPath aload pop
+      {/moveto cvx}
+      {/lineto cvx}
+      {/curveto cvx}
+      {/closepath cvx}
+    pathforall ] def
+    currentpoint newpath moveto
+  } {
+    pop pop pop pop
+  } ifelse
+  0 pdfTextRise neg pdfTextMat dtransform rmoveto
+} def
+/TJm { 0.001 mul pdfFontSize mul pdfHorizScaling mul neg 0
+       pdfTextMat dtransform rmoveto } def
+/TJmV { 0.001 mul pdfFontSize mul neg 0 exch
+        pdfTextMat dtransform rmoveto } def
+/Tclip { pdfTextClipPath cvx exec clip newpath
+         /pdfTextClipPath [] def } def
+/Tclip* { pdfTextClipPath cvx exec eoclip newpath
+         /pdfTextClipPath [] def } def
+% Level 2/3 image operators
+/pdfImBuf 100 string def
+/pdfImStr {
+  2 copy exch length lt {
+    2 copy get exch 1 add exch
+  } {
+    ()
+  } ifelse
+} def
+/skipEOD {
+  { currentfile pdfImBuf readline
+    not { pop exit } if
+    (%-EOD-) eq { exit } if } loop
+} def
+/pdfIm { image skipEOD } def
+/pdfImM { fCol imagemask skipEOD } def
+/pr { 2 index 2 index 3 2 roll putinterval 4 add } def
+/pdfImClip {
+  gsave
+  0 2 4 index length 1 sub {
+    dup 4 index exch 2 copy
+    get 5 index div put
+    1 add 3 index exch 2 copy
+    get 3 index div put
+  } for
+  pop pop rectclip
+} def
+/pdfImClipEnd { grestore } def
+% shading operators
+/colordelta {
+  false 0 1 3 index length 1 sub {
+    dup 4 index exch get 3 index 3 2 roll get sub abs 0.004 gt {
+      pop true
+    } if
+  } for
+  exch pop exch pop
+} def
+/funcCol { func n array astore } def
+/funcSH {
+  dup 0 eq {
+    true
+  } {
+    dup 6 eq {
+      false
+    } {
+      4 index 4 index funcCol dup
+      6 index 4 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      5 index 5 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      6 index 8 index funcCol dup
+      3 1 roll colordelta 3 1 roll
+      colordelta or or or
+    } ifelse
+  } ifelse
+  {
+    1 add
+    4 index 3 index add 0.5 mul exch 4 index 3 index add 0.5 mul exch
+    6 index 6 index 4 index 4 index 4 index funcSH
+    2 index 6 index 6 index 4 index 4 index funcSH
+    6 index 2 index 4 index 6 index 4 index funcSH
+    5 3 roll 3 2 roll funcSH pop pop
+  } {
+    pop 3 index 2 index add 0.5 mul 3 index  2 index add 0.5 mul
+    funcCol sc
+    dup 4 index exch mat transform m
+    3 index 3 index mat transform l
+    1 index 3 index mat transform l
+    mat transform l pop pop h f*
+  } ifelse
+} def
+/axialCol {
+  dup 0 lt {
+    pop t0
+  } {
+    dup 1 gt {
+      pop t1
+    } {
+      dt mul t0 add
+    } ifelse
+  } ifelse
+  func n array astore
+} def
+/axialSH {
+  dup 0 eq {
+    true
+  } {
+    dup 8 eq {
+      false
+    } {
+      2 index axialCol 2 index axialCol colordelta
+    } ifelse
+  } ifelse
+  {
+    1 add 3 1 roll 2 copy add 0.5 mul
+    dup 4 3 roll exch 4 index axialSH
+    exch 3 2 roll axialSH
+  } {
+    pop 2 copy add 0.5 mul
+    axialCol sc
+    exch dup dx mul x0 add exch dy mul y0 add
+    3 2 roll dup dx mul x0 add exch dy mul y0 add
+    dx abs dy abs ge {
+      2 copy yMin sub dy mul dx div add yMin m
+      yMax sub dy mul dx div add yMax l
+      2 copy yMax sub dy mul dx div add yMax l
+      yMin sub dy mul dx div add yMin l
+      h f*
+    } {
+      exch 2 copy xMin sub dx mul dy div add xMin exch m
+      xMax sub dx mul dy div add xMax exch l
+      exch 2 copy xMax sub dx mul dy div add xMax exch l
+      xMin sub dx mul dy div add xMin exch l
+      h f*
+    } ifelse
+  } ifelse
+} def
+/radialCol {
+  dup t0 lt {
+    pop t0
+  } {
+    dup t1 gt {
+      pop t1
+    } if
+  } ifelse
+  func n array astore
+} def
+/radialSH {
+  dup 0 eq {
+    true
+  } {
+    dup 8 eq {
+      false
+    } {
+      2 index dt mul t0 add radialCol
+      2 index dt mul t0 add radialCol colordelta
+    } ifelse
+  } ifelse
+  {
+    1 add 3 1 roll 2 copy add 0.5 mul
+    dup 4 3 roll exch 4 index radialSH
+    exch 3 2 roll radialSH
+  } {
+    pop 2 copy add 0.5 mul dt mul t0 add
+    radialCol sc
+    encl {
+      exch dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      0 360 arc h
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      360 0 arcn h f
+    } {
+      2 copy
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a1 a2 arcn
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a2 a1 arcn h
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a1 a2 arc
+      dup dx mul x0 add exch dup dy mul y0 add exch dr mul r0 add
+      a2 a1 arc h f
+    } ifelse
+  } ifelse
+} def
+end
+%%EndResource
+%%EndProlog
+%%BeginSetup
+xpdf begin
+/F8_0 /Helvetica 1 1
+[ /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven
+  /eight/nine/colon/semicolon/less/equal/greater/question
+  /at/A/B/C/D/E/F/G
+  /H/I/J/K/L/M/N/O
+  /P/Q/R/S/T/U/V/W
+  /X/Y/Z/bracketleft/backslash/bracketright/asciicircum/underscore
+  /grave/a/b/c/d/e/f/g
+  /h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w
+  /x/y/z/braceleft/bar/braceright/asciitilde/bullet
+  /Euro/bullet/quotesinglbase/florin/quotedblbase/ellipsis/dagger/daggerdbl
+  /circumflex/perthousand/Scaron/guilsinglleft/OE/bullet/Zcaron/bullet
+  /bullet/quoteleft/quoteright/quotedblleft/quotedblright/bullet/endash/emdash
+  /tilde/trademark/scaron/guilsinglright/oe/bullet/zcaron/Ydieresis
+  /space/exclamdown/cent/sterling/currency/yen/brokenbar/section
+  /dieresis/copyright/ordfeminine/guillemotleft/logicalnot/hyphen/registered/macron
+  /degree/plusminus/twosuperior/threesuperior/acute/mu/paragraph/periodcentered
+  /cedilla/onesuperior/ordmasculine/guillemotright/onequarter/onehalf/threequarters/questiondown
+  /Agrave/Aacute/Acircumflex/Atilde/Adieresis/Aring/AE/Ccedilla
+  /Egrave/Eacute/Ecircumflex/Edieresis/Igrave/Iacute/Icircumflex/Idieresis
+  /Eth/Ntilde/Ograve/Oacute/Ocircumflex/Otilde/Odieresis/multiply
+  /Oslash/Ugrave/Uacute/Ucircumflex/Udieresis/Yacute/Thorn/germandbls
+  /agrave/aacute/acircumflex/atilde/adieresis/aring/ae/ccedilla
+  /egrave/eacute/ecircumflex/edieresis/igrave/iacute/icircumflex/idieresis
+  /eth/ntilde/ograve/oacute/ocircumflex/otilde/odieresis/divide
+  /oslash/ugrave/uacute/ucircumflex/udieresis/yacute/thorn/ydieresis]
+pdfMakeFont
+%%BeginResource: font EAAAAA+mwa_cmmi10
+/EAAAAA+mwa_cmmi10_sfnts [
+<00010000000b00800003003063767420721a7aec000000bc000001186670676d
+0211c261000001d4000001d8676c796695e7df67000003ac000005f868656164
+674f48fe000009a400000036686865610dc304d3000009dc00000024686d7478
+185d01c200000a000000001c6c6f6361000016b000000a1c000000206d617870
+00e900bd00000a3c0000002070726570566f237300000a5c0000002676686561
+0002080100000a8400000024766d74780800000000000aa80000001000>
+<00060008000e001f002d005efe5cfe73ffd300000389038b057705a401100104
+00e100cf00be00a8009e009c009a009600930091008d0085007f006d00660064
+005c0052004e004a00480042003d003b0037003500330021001f080a07f40719
+06d306c5069c05f805ec05d705d105cf05b605b40581057b05750550050e04e3
+04dd0489046003fe03f403e703cd03be038b036a03190277022f022701be0193
+013b011d00e900e100df00cf00c900c700c500c300be00bc00ba00b800b600b2
+00ae00ac00a800a600a400a0009e009c009a009800960093008f008d008b0089
+0087008500830081007d007b0079007500730071006d00660060005e00520050
+004c0048004600440042003f003d003b003700350021051100>
+<40161514131211100f0e0d0c0b0a090807060504030201002cb200800043208a
+628a234266562d2cb22a0000435478b0002b58173959b0002b58173c59b0002b
+58b00a2a59b0014310b0002b58173c59b0002b58b00a2a592d2c2b2d2c2bb002
+2a2d2cb0022a2d2cb00162b0002342b101032542204620686164b00325462068
+20b0044323612064b140408a545821212121b100211c5950582121b100042520
+4668b007254561b0005158211bb0054338591b6164595358232f23f91b2f23e9
+59b0012b2d2cb00162b0002342b101032542204620686164b003254620686164
+5358232f23f91b2f23e959b0012b2d2cb00162b0002342b1010525423fe9b001
+2b2d2cb00162b0002342b1010325423ff9b0012b2d2c111217392d2cc12d2cb2
+000100432020b004438a45b003436169604460422d2c4520b0032342b2010205
+43764323438a23616960b004234218b00b2a2d2cb0002342184569b0406120b0
+00515821b0411bb04061b0005158b0461bb0485959b00523424520b001234269
+b0022342b00c2a182d2c204568442d2cba00110005ffc0422b2d2cb211050042
+2b2d2c2020b102038a4223b0016142466820b0405458b0406059b00423422d2c
+b1020343114312173931002d2c2e2d2cc52d2c3fb0142a2d00>
+<0002004400000264055500030007002eb101002f3cb2070483ed32b10605dc3c
+b2030283ed3200b103002f3cb2050483ed32b207068bfc3cb2010283ed323311
+211125211121440220fe240198fe680555faab4404cd000000>
+<0002ffbafe7303ee0389003400470042403b1512020c352d0702270402091f01
+1c0140010c29190a0e082a013528270910072f01042400070807030445312d15
+0a02061269233c000501490f032b2b2b2a300322353633323637133635342322
+0607142b012226353e02333216173e0133321e01151402062322262703060714
+3332150e0123133236373e0235342e012322060715031e013313071440330ee7
+0f3c403e1d1118050c16295741466a0f388848567f4087e7843c611b5d050187
+15070913a4477a261c312419392f4b8536710e50fe731a2d172f039a263c5899
+750d0f06597c664f4441525c955684fee6bb4437fe941e051b1a1b1201ac7549
+379fb4352f52376b4f07fe3c4967000000>
+<0001003fffe9043503890057004c404352423d2c26151200080b37091f011c01
+2e010b29190a0e08480102014b01372845091a07020448341c08042955094240
+2c03582329010515000258554f010602590f032b2b31002b2b30371633323637
+133635342623220e0107062b01223d013e02333216173e0133321e0115140623
+2226353436372623220607030615141633323637363b0132161514070e012322
+26270e0123222e01353436333216151406a024424062125d16393341724e1004
+0c191014608b4f4b7919236d412c5c3a4334212c3b2925414261145a163b3160
+9718040c19080a021dba754b79192071402c5d3a4332222e393b1c7b49016b63
+24334c517d400d13064c915a50453f561f4030344b2a202b41061d7a4bfe9652
+35344ba9650c0b0702047abe51453c5a1f4031304f29212b4000000000>
+<00020037ffe9025e054a002d003900384031282318100d05071d091231370006
+0729130a00081d282b09000703041000021226011b050218160259342e150501
+3b0f032b2b2b2b303734371336353423220607062b01223d013e013332161514
+070306151433323637363b0132161514070e0123222613343633321615140623
+2226a010a61b2d516919040d1811218868496511a61c2f506b16040c19080a02
+1c8b674866e7482b232d492c212d93262a01b94b303da7670d13067abd604a26
+2afe4844373dab630c0b07020474c463048d2b462b212e452d00000000>
+<000100acfe7301a400e100180020401806010e1008090107010416070b000289
+11060405011a0f032b31003f2b301334373e013d010623222635343633321615
+14060706232226cb084a5221312f42422f493e5b5308050a14fe8f090847ba67
+1921422f3040875272cd52041200000000>
+<0002004effe90427058d002d003f0037402f262302371d090a013729070a0408
+2c012e0129011d2800091a070204160c34261b18110d0612683d03000501410f
+032b2b3f2b2b300522263534123633321617133637342322353e023325321501
+06151433323637363b013216150e012322262706273236373635132e01232206
+0706021514160164819588e7853c611b730802851501070b0a011419fed90e3b
+404317040c19080a245560456a0d84834a8b3202700c524445772928493d17c3
+8583011abb433801c92314211b051a0e161afb66224058a36b0c0e068fad5143
+94366f4b020601c34868714d52fee24f4771000000>
+<00010054ffe903be0389004d0045403d40160209310925012a010d191a0a0908
+1301281f0904063b012f012931491106440104013418000903070404403e2f2a
+160904074928020106014f10032b31002b2b3017223534373e03372322262322
+0607062b01223d013e0233321e0233323637363b0132161514070e0307363332
+1633323e0137363b0132161514070e0223222e022322070623641004379bc5c7
+3e082dae3236660e030d191010496b3a2936482d222d47230609180709043793
+eda347101b32ad2f33684c0d050b19080a02135e894e2736492e216651070717
+130a045fadb1b2453a2f310f15063c6841254e22523d060a0807065fa5d5934e
+04392c50340e0d0702044e8d5b244f238f07000000>
+<0001000000010000223e43dc5f0f3cf5001f0800000000000000000000000000
+00000000ffbafe000862060000000008000200010000000000>
+<0001000005a4fe4800000800ffbafe8308620001000000000000000000000000
+0000000700>
+<02ec00440406ffba0491003f02c10037023700ac0429004e03b8005400>
+<000000000000005800000168000002a400000380000003f0000004e4000005f800>
+<00010000000700630003000000000002000c00060016000000bc00520000000000>
+<401c072903240521101c0429580e0d0f87116e0b6833580458582d0d35008db8
+033c851d2b2b000000>
+<0001000000000000000008000000000000000000000100000000000000000000
+0000000100>
+<0800000000000000000000000000000000>
+] def
+10 dict begin
+/FontName /EAAAAA+mwa_cmmi10_00 def
+/FontType 42 def
+/FontMatrix [1 0 0 1 0 0] def
+/FontBBox [-70 -512 2146 1536] def
+/PaintType 0 def
+/sfnts EAAAAA+mwa_cmmi10_sfnts def
+/Encoding 256 array
+dup 0 /c00 put
+dup 1 /c01 put
+dup 2 /c02 put
+dup 3 /c03 put
+dup 4 /c04 put
+dup 5 /c05 put
+dup 6 /c06 put
+readonly def
+/CharStrings 257 dict dup begin
+/.notdef 0 def
+/c00 0 def
+/c01 1 def
+/c02 2 def
+/c03 3 def
+/c04 4 def
+/c05 5 def
+/c06 6 def
+end readonly def
+FontName currentdict end definefont pop
+16 dict begin
+/FontName /EAAAAA+mwa_cmmi10 def
+/FontType 0 def
+/FontMatrix [1 0 0 1 0 0] def
+/FMapType 2 def
+/Encoding [
+0
+] def
+/FDepVector [
+/EAAAAA+mwa_cmmi10_00 findfont
+] def
+FontName currentdict end definefont pop
+%%EndResource
+/F14_0 /EAAAAA+mwa_cmmi10 0 pdfMakeFont16
+%%EndSetup
+pdfStartPage
+%%EndPageSetup
+[] 0 d
+1 i
+0 j
+0 J
+10 M
+1 w
+/DeviceGray {} cs
+[0] sc
+/DeviceGray {} CS
+[0] SC
+false op
+false OP
+{} settransfer
+0 0 179 137 re
+W
+q
+q
+[1 0 0 -1 0 137] cm
+[0.125 0 0 0.125 0 0] cm
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+0 0 256 192 re
+f
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} cs
+[1] sc
+/DeviceGray {} CS
+[0] SC
+47 14 185 141 re
+f
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 155 m
+232 155 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 14.000003 m
+232 14.000003 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 155 m
+47 153.150223 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+93.25 155 m
+93.25 153.150223 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+139.5 155 m
+139.5 153.150223 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+185.75 155 m
+185.75 153.150223 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+232 155 m
+232 153.150223 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 14.000003 m
+47 15.849771 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+93.25 14.000003 m
+93.25 15.849771 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+139.5 14.000003 m
+139.5 15.849771 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+185.75 14.000003 m
+185.75 15.849771 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+232 14.000003 m
+232 15.849771 l
+S
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 268.963355 890.150009] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -3.5 13] Tm
+0 0 Td
+/F8_0 12 Tf
+(0)
+[6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 546.463355 890.150009] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -12 13] Tm
+0 0 Td
+/F8_0 12 Tf
+(0.05)
+[6.672
+0
+3.336
+0
+6.672
+0
+6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 823.963355 890.150009] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -8.5 13] Tm
+0 0 Td
+/F8_0 12 Tf
+(0.1)
+[6.672
+0
+3.336
+0
+6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 1101.463355 890.150009] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -12 13] Tm
+0 0 Td
+/F8_0 12 Tf
+(0.15)
+[6.672
+0
+3.336
+0
+6.672
+0
+6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 1378.963355 890.150009] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -8.5 13] Tm
+0 0 Td
+/F8_0 12 Tf
+(0.2)
+[6.672
+0
+3.336
+0
+6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 823.963904 990.012253] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -8.930242 11.087951] Tm
+0 0 Td
+/F14_0 13.2 Tf
+(\000\001)
+[6.6264
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 823.963904 990.012253] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -2.288992 6.297775] Tm
+0 0 Td
+/F14_0 9.24 Tf
+(\000\002)
+[5.2668
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 823.963904 990.012253] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -2.288992 14.826313] Tm
+0 0 Td
+/F14_0 9.24 Tf
+(\000\003)
+[3.17856
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 823.963904 990.012253] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 0.894307 14.826313] Tm
+0 0 Td
+/F14_0 9.24 Tf
+(\000\004)
+[2.55024
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 823.963904 990.012253] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 3.460972 14.826313] Tm
+0 0 Td
+/F14_0 9.24 Tf
+(\000\005)
+[4.8048
+0] Tj
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 155 m
+47 14.000003 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+232 155 m
+232 14.000003 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 155 m
+48.84977 155 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 108 m
+48.84977 108 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 61.000004 m
+48.84977 61.000004 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+47 14.000003 m
+48.84977 14.000003 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+232 155 m
+230.150238 155 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+232 108 m
+230.150238 108 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+232 61.000004 m
+230.150238 61.000004 l
+S
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0.149] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+2 J
+1 j
+0.666667 w
+10 M
+232 14.000003 m
+230.150238 14.000003 l
+S
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 246.563354 867.749985] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -7 5] Tm
+0 0 Td
+/F8_0 12 Tf
+(0)
+[6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 246.563354 585.749985] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -24 5] Tm
+0 0 Td
+/F8_0 12 Tf
+(0.02)
+[6.672
+0
+3.336
+0
+6.672
+0
+6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 246.563354 303.750008] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -24 5] Tm
+0 0 Td
+/F8_0 12 Tf
+(0.04)
+[6.672
+0
+3.336
+0
+6.672
+0
+6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[6 0 0 6 246.563354 21.750002] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -24 5] Tm
+0 0 Td
+/F8_0 12 Tf
+(0.06)
+[6.672
+0
+3.336
+0
+6.672
+0
+6.672
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[-0.00000026 -6 6 -0.00000026 86.701133 444.749619] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -8.930242 -5.535013] Tm
+0 0 Td
+/F14_0 13.2 Tf
+(\000\001)
+[6.6264
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[-0.00000026 -6 6 -0.00000026 86.701133 444.749619] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -2.288992 -10.325189] Tm
+0 0 Td
+/F14_0 9.24 Tf
+(\000\006)
+[4.28736
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[-0.00000026 -6 6 -0.00000026 86.701133 444.749619] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 -2.288992 -1.796651] Tm
+0 0 Td
+/F14_0 9.24 Tf
+(\000\003)
+[3.17856
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[-0.00000026 -6 6 -0.00000026 86.701133 444.749619] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 0.894307 -1.796651] Tm
+0 0 Td
+/F14_0 9.24 Tf
+(\000\004)
+[2.55024
+0] Tj
+Q
+q
+/DeviceGray {} cs
+[0.149] sc
+[-0.00000026 -6 6 -0.00000026 86.701133 444.749619] cm
+[1 0 0 1 0 0] Tm
+0 0 Td
+[1 0 0 -1 3.460972 -1.796651] Tm
+0 0 Td
+/F14_0 9.24 Tf
+(\000\005)
+[4.8048
+0] Tj
+Q
+q
+[6 0 0 6 -13.036645 -62.250015] cm
+/DeviceGray {} CS
+[0] SC
+/DeviceGray {} cs
+[0] sc
+[] 0 d
+0 J
+1 j
+0.666667 w
+10 M
+47 155 m
+47.000557 154.998581 l
+47.00222 154.994354 l
+47.004993 154.987305 l
+47.008873 154.977478 l
+47.013855 154.964844 l
+47.019939 154.949448 l
+47.027123 154.931274 l
+47.0354 154.91037 l
+47.044773 154.886703 l
+47.055241 154.860321 l
+47.066795 154.831223 l
+47.079437 154.799408 l
+47.093166 154.764908 l
+47.107979 154.727722 l
+47.123871 154.687866 l
+47.140846 154.64534 l
+47.158894 154.600174 l
+47.178017 154.552353 l
+47.198212 154.501923 l
+47.219475 154.448868 l
+47.24181 154.393204 l
+47.265205 154.334961 l
+47.289669 154.274124 l
+47.315189 154.210724 l
+47.34177 154.14476 l
+47.369408 154.076263 l
+47.398102 154.005219 l
+47.427845 153.931641 l
+47.458637 153.85556 l
+47.490482 153.776978 l
+47.523369 153.695892 l
+47.557297 153.612335 l
+47.59227 153.526321 l
+47.628281 153.437836 l
+47.665325 153.346909 l
+47.703407 153.253555 l
+47.742519 153.157761 l
+47.782661 153.05957 l
+47.823833 152.958984 l
+47.866028 152.855988 l
+47.909245 152.750626 l
+47.953487 152.642899 l
+47.998745 152.532822 l
+48.045021 152.420395 l
+48.092308 152.305649 l
+48.14061 152.188568 l
+48.189922 152.069183 l
+48.240238 151.947495 l
+48.291565 151.823517 l
+48.343891 151.697281 l
+48.397217 151.568756 l
+48.451546 151.438004 l
+48.506866 151.304993 l
+48.563187 151.169754 l
+48.620495 151.032303 l
+48.678791 150.892639 l
+48.738079 150.750793 l
+48.798351 150.60675 l
+48.859608 150.460541 l
+48.921841 150.312164 l
+48.985058 150.161636 l
+49.049248 150.008972 l
+49.11441 149.854172 l
+49.18055 149.697266 l
+49.247654 149.538254 l
+49.315731 149.377151 l
+49.384769 149.213959 l
+49.454769 149.048691 l
+49.525734 148.881378 l
+49.597656 148.712006 l
+49.670532 148.540604 l
+49.744366 148.367172 l
+49.819149 148.191727 l
+49.894882 148.014267 l
+49.971565 147.834839 l
+50.049191 147.653412 l
+50.127762 147.470016 l
+50.207272 147.284668 l
+50.28772 147.097382 l
+50.369106 146.908157 l
+50.451424 146.716995 l
+50.534676 146.523941 l
+50.618855 146.328979 l
+50.703964 146.132126 l
+50.789997 145.933395 l
+50.876953 145.732788 l
+50.964832 145.530334 l
+51.053627 145.326035 l
+51.143337 145.119904 l
+51.233963 144.911957 l
+51.3255 144.702194 l
+51.41795 144.490631 l
+51.511303 144.277283 l
+51.605564 144.062164 l
+51.700726 143.845276 l
+51.796787 143.626633 l
+51.893749 143.40625 l
+51.991608 143.184128 l
+52.090359 142.960297 l
+52.190006 142.734756 l
+52.290539 142.507523 l
+52.39196 142.278595 l
+52.494263 142.048004 l
+52.597454 141.815735 l
+52.701523 141.581833 l
+52.806469 141.346283 l
+52.912292 141.1091 l
+53.018993 140.8703 l
+53.12656 140.629898 l
+53.235001 140.387909 l
+53.344307 140.144333 l
+53.454479 139.89917 l
+53.565514 139.652466 l
+53.677406 139.404205 l
+53.790161 139.154404 l
+53.90377 138.903076 l
+54.018234 138.650238 l
+54.133549 138.395905 l
+54.249714 138.14006 l
+54.366726 137.882751 l
+54.484585 137.623962 l
+54.603283 137.363724 l
+54.722824 137.102036 l
+54.843201 136.838898 l
+54.964417 136.574356 l
+55.086464 136.308395 l
+55.209347 136.041031 l
+55.333054 135.772278 l
+55.457592 135.502136 l
+55.582954 135.230637 l
+55.709137 134.957779 l
+55.836143 134.683578 l
+55.963966 134.408051 l
+56.092606 134.131195 l
+56.222061 133.853027 l
+56.352325 133.573547 l
+56.483398 133.292801 l
+56.61528 133.010773 l
+56.747967 132.727478 l
+56.881454 132.442917 l
+57.015747 132.15712 l
+57.150833 131.870102 l
+57.28672 131.581863 l
+57.423397 131.292404 l
+57.560867 131.001755 l
+57.699123 130.709915 l
+57.838169 130.416901 l
+57.978001 130.122726 l
+58.118614 129.827408 l
+58.26001 129.530945 l
+58.40218 129.233353 l
+58.545128 128.934631 l
+58.68885 128.634811 l
+58.833344 128.333893 l
+58.978607 128.031906 l
+59.124638 127.728828 l
+59.271431 127.424698 l
+59.418987 127.119514 l
+59.567307 126.813301 l
+59.716381 126.50605 l
+59.866215 126.197784 l
+60.0168 125.888519 l
+60.168137 125.578262 l
+60.320225 125.267021 l
+60.473057 124.954811 l
+60.626637 124.64164 l
+60.780956 124.327522 l
+60.936016 124.012466 l
+61.09182 123.696487 l
+61.248352 123.379593 l
+61.405621 123.061798 l
+61.563622 122.743118 l
+61.722351 122.423553 l
+61.881809 122.103119 l
+62.041992 121.78183 l
+62.202896 121.459694 l
+62.364517 121.136719 l
+62.526863 120.812935 l
+62.689919 120.488327 l
+62.853691 120.162926 l
+63.018177 119.836731 l
+63.183369 119.509758 l
+63.349266 119.18203 l
+63.515873 118.853539 l
+63.683178 118.524307 l
+63.851185 118.194336 l
+64.01989 117.863647 l
+64.189293 117.532257 l
+64.359383 117.200165 l
+64.530174 116.867386 l
+64.701645 116.533928 l
+64.87381 116.199806 l
+65.046654 115.865044 l
+65.220184 115.529625 l
+65.394394 115.193581 l
+65.569283 114.856926 l
+65.744843 114.519653 l
+65.921082 114.181793 l
+66.097992 113.843346 l
+66.275566 113.504326 l
+66.453812 113.164742 l
+66.632721 112.824608 l
+66.812294 112.483933 l
+66.992523 112.142731 l
+67.173416 111.801018 l
+67.354958 111.458801 l
+67.537155 111.116081 l
+67.720009 110.772888 l
+67.903511 110.429222 l
+68.087654 110.085091 l
+68.272446 109.740517 l
+68.457878 109.3955 l
+68.643951 109.050064 l
+68.830666 108.704208 l
+69.018005 108.357956 l
+69.205986 108.011314 l
+69.3946 107.664284 l
+69.583839 107.316887 l
+69.773712 106.969131 l
+69.964203 106.621033 l
+70.155319 106.272598 l
+70.347054 105.923843 l
+70.539406 105.574776 l
+70.732368 105.225403 l
+70.925957 104.87574 l
+71.120148 104.525803 l
+71.314949 104.175598 l
+71.510353 103.825142 l
+71.706367 103.474434 l
+71.902985 103.123505 l
+72.100197 102.772346 l
+72.298012 102.420975 l
+72.496422 102.069412 l
+72.695427 101.717651 l
+72.89502 101.365723 l
+73.0952 101.013634 l
+73.295967 100.661385 l
+73.497322 100.308998 l
+73.699257 99.956474 l
+73.901779 99.603836 l
+74.104874 99.251091 l
+74.30854 98.898247 l
+74.512779 98.545326 l
+74.717598 98.192322 l
+74.922981 97.839256 l
+75.128929 97.486145 l
+75.335442 97.132988 l
+75.542519 96.7798 l
+75.750153 96.426605 l
+75.958351 96.073395 l
+76.167099 95.7202 l
+76.376404 95.367012 l
+76.586258 95.013863 l
+76.796661 94.660744 l
+77.007607 94.307678 l
+77.219101 93.954681 l
+77.431137 93.601746 l
+77.643715 93.248909 l
+77.856834 92.896156 l
+78.07048 92.543518 l
+78.284668 92.191002 l
+78.499374 91.838615 l
+78.714623 91.486366 l
+78.930389 91.13427 l
+79.146683 90.782341 l
+79.363495 90.430588 l
+79.580833 90.079025 l
+79.798683 89.727661 l
+80.017059 89.376503 l
+80.235939 89.025558 l
+80.45533 88.674858 l
+80.675232 88.324394 l
+80.895645 87.974197 l
+81.116554 87.62426 l
+81.337967 87.274597 l
+81.559883 86.925232 l
+81.782295 86.576157 l
+82.005203 86.227402 l
+82.228607 85.878967 l
+82.452499 85.530869 l
+82.67688 85.183113 l
+82.901749 84.835716 l
+83.127098 84.488693 l
+83.352936 84.142044 l
+83.579247 83.795784 l
+83.806038 83.449936 l
+84.033302 83.1045 l
+84.261047 82.759483 l
+84.489258 82.414909 l
+84.717934 82.070786 l
+84.947083 81.727112 l
+85.176689 81.383919 l
+85.406761 81.041199 l
+85.637299 80.698982 l
+85.868286 80.357269 l
+86.099731 80.016068 l
+86.331627 79.675392 l
+86.56398 79.335258 l
+86.796776 78.995674 l
+87.030022 78.656662 l
+87.26371 78.318207 l
+87.497841 77.980347 l
+87.732407 77.643082 l
+87.967415 77.306419 l
+88.202858 76.970375 l
+88.438736 76.634964 l
+88.675041 76.300194 l
+88.911781 75.966072 l
+89.148941 75.632614 l
+89.386528 75.299835 l
+89.624535 74.967743 l
+89.862961 74.636353 l
+90.101807 74.305664 l
+90.341072 73.9757 l
+90.580742 73.646461 l
+90.820831 73.31797 l
+91.061317 72.990242 l
+91.302223 72.663269 l
+91.543526 72.337082 l
+91.785233 72.011681 l
+92.027336 71.687073 l
+92.269836 71.363281 l
+92.512733 71.040314 l
+92.756027 70.718178 l
+92.99971 70.396889 l
+93.243774 70.076447 l
+93.488235 69.756889 l
+93.733078 69.438194 l
+93.978294 69.120407 l
+94.2239 68.803513 l
+94.469879 68.487534 l
+94.716232 68.172485 l
+94.962959 67.858368 l
+95.21006 67.545189 l
+95.457527 67.232986 l
+95.70536 66.921738 l
+95.95356 66.611481 l
+96.202118 66.302208 l
+96.451035 65.99395 l
+96.700317 65.686707 l
+96.949944 65.380486 l
+97.199928 65.075302 l
+97.450264 64.771164 l
+97.700951 64.468094 l
+97.951981 64.166107 l
+98.203354 63.865189 l
+98.45507 63.565365 l
+98.707123 63.266655 l
+98.959518 62.969059 l
+99.212242 62.672588 l
+99.465302 62.377266 l
+99.718697 62.083092 l
+99.972412 61.790081 l
+100.226463 61.498241 l
+100.480827 61.207596 l
+100.735519 60.91814 l
+100.990532 60.629898 l
+101.245857 60.342876 l
+101.501503 60.057079 l
+101.757462 59.772526 l
+102.013725 59.489231 l
+102.270302 59.207199 l
+102.527184 58.926445 l
+102.78437 58.646976 l
+103.041855 58.368813 l
+103.299644 58.091953 l
+103.557724 57.816418 l
+103.816109 57.542221 l
+104.074776 57.269363 l
+104.33374 56.99786 l
+104.592987 56.727726 l
+104.852524 56.458973 l
+105.11235 56.191605 l
+105.372452 55.925644 l
+105.632828 55.661095 l
+105.893494 55.397972 l
+106.154427 55.136284 l
+106.415634 54.87603 l
+106.677109 54.617252 l
+106.938858 54.359932 l
+107.200867 54.104099 l
+107.463142 53.849758 l
+107.725677 53.59692 l
+107.98848 53.345589 l
+108.251526 53.095798 l
+108.514839 52.847534 l
+108.778397 52.600826 l
+109.042213 52.355675 l
+109.306267 52.112091 l
+109.57058 51.870102 l
+109.835129 51.629696 l
+110.099922 51.3909 l
+110.364952 51.153725 l
+110.630226 50.918171 l
+110.895721 50.684261 l
+111.161453 50.452007 l
+111.427422 50.221405 l
+111.693619 49.992485 l
+111.960045 49.765247 l
+112.226685 49.539707 l
+112.493546 49.315872 l
+112.760635 49.093754 l
+113.027939 48.873371 l
+113.295456 48.654728 l
+113.563187 48.43784 l
+113.831123 48.222717 l
+114.099274 48.009369 l
+114.367622 47.79781 l
+114.636185 47.588047 l
+114.904945 47.380093 l
+115.173904 47.173962 l
+115.443062 46.969669 l
+115.71241 46.767212 l
+115.981956 46.566612 l
+116.251686 46.367878 l
+116.521614 46.171028 l
+116.791725 45.976055 l
+117.062012 45.782997 l
+117.332489 45.591843 l
+117.603134 45.402615 l
+117.87397 45.215324 l
+118.144974 45.029976 l
+118.416145 44.846588 l
+118.687492 44.665169 l
+118.959007 44.485729 l
+119.23069 44.308277 l
+119.502541 44.132828 l
+119.774544 43.959404 l
+120.046707 43.787991 l
+120.319031 43.618629 l
+120.591499 43.451305 l
+120.864136 43.286049 l
+121.136917 43.122856 l
+121.409836 42.96175 l
+121.682922 42.802734 l
+121.956131 42.645817 l
+122.229492 42.491032 l
+122.502991 42.338364 l
+122.776627 42.18784 l
+123.050392 42.039459 l
+123.324295 41.893253 l
+123.598335 41.749207 l
+123.87249 41.607349 l
+124.146774 41.46769 l
+124.421188 41.330238 l
+124.695717 41.195007 l
+124.970367 41.062 l
+125.245132 40.931236 l
+125.52002 40.802731 l
+125.795013 40.676483 l
+126.070114 40.552509 l
+126.345329 40.430824 l
+126.620644 40.31144 l
+126.896065 40.194359 l
+127.171593 40.079605 l
+127.44722 39.967171 l
+127.722931 39.857094 l
+127.998749 39.749371 l
+128.274658 39.644001 l
+128.550644 39.541023 l
+128.826736 39.440426 l
+129.102905 39.342236 l
+129.37915 39.246445 l
+129.655487 39.153088 l
+129.9319 39.062164 l
+130.208405 38.973686 l
+130.48497 38.887653 l
+130.761597 38.804104 l
+131.0383 38.723026 l
+131.315079 38.64444 l
+131.591919 38.568356 l
+131.868835 38.494789 l
+132.145798 38.42374 l
+132.422821 38.355236 l
+132.699905 38.289272 l
+132.977036 38.225872 l
+133.254227 38.165039 l
+133.531464 38.106785 l
+133.808746 38.051132 l
+134.086075 37.998081 l
+134.363464 37.947639 l
+134.640884 37.89983 l
+134.918335 37.854656 l
+135.195831 37.812138 l
+135.473358 37.772278 l
+135.750916 37.735088 l
+136.028503 37.700588 l
+136.306122 37.668774 l
+136.583755 37.639675 l
+136.861435 37.613289 l
+137.139114 37.589634 l
+137.416824 37.568722 l
+137.69455 37.550556 l
+137.97229 37.535156 l
+138.250031 37.522533 l
+138.527786 37.512691 l
+138.805557 37.505646 l
+139.083344 37.501415 l
+139.361115 37.5 l
+139.638886 37.5 l
+139.916672 37.501415 l
+140.194443 37.505646 l
+140.472198 37.512691 l
+140.749969 37.522533 l
+141.027725 37.535156 l
+141.30545 37.550556 l
+141.583176 37.568722 l
+141.860886 37.589634 l
+142.138565 37.613289 l
+142.416245 37.639675 l
+142.693878 37.668774 l
+142.971497 37.700588 l
+143.249084 37.735088 l
+143.526642 37.772278 l
+143.804169 37.812138 l
+144.081665 37.854656 l
+144.359131 37.89983 l
+144.636536 37.947639 l
+144.91391 37.998081 l
+145.191238 38.051132 l
+145.468536 38.106785 l
+145.745773 38.165039 l
+146.022964 38.225872 l
+146.300095 38.289272 l
+146.577179 38.355236 l
+146.854202 38.42374 l
+147.13118 38.494789 l
+147.408081 38.568356 l
+147.684921 38.64444 l
+147.9617 38.723026 l
+148.238403 38.804104 l
+148.515045 38.887653 l
+148.791611 38.973686 l
+149.0681 39.062164 l
+149.344513 39.153088 l
+149.62085 39.246445 l
+149.897095 39.342236 l
+150.173264 39.440426 l
+150.449356 39.541023 l
+150.725342 39.644001 l
+151.001251 39.749371 l
+151.277069 39.857094 l
+151.55278 39.967171 l
+151.828415 40.079605 l
+152.103928 40.194359 l
+152.379349 40.31144 l
+152.654678 40.430824 l
+152.929886 40.552509 l
+153.204987 40.676483 l
+153.47998 40.802731 l
+153.754868 40.931236 l
+154.029633 41.062 l
+154.304291 41.195007 l
+154.578812 41.330238 l
+154.853226 41.46769 l
+155.127502 41.607349 l
+155.401672 41.749207 l
+155.675705 41.893253 l
+155.949615 42.039459 l
+156.223373 42.18784 l
+156.497009 42.338364 l
+156.770508 42.491032 l
+157.043869 42.645817 l
+157.317078 42.802734 l
+157.590164 42.96175 l
+157.863083 43.122856 l
+158.135864 43.286049 l
+158.408493 43.451305 l
+158.680969 43.618629 l
+158.953293 43.787991 l
+159.225464 43.959404 l
+159.497467 44.132828 l
+159.769318 44.308277 l
+160.041 44.485729 l
+160.312515 44.665169 l
+160.583847 44.846588 l
+160.855026 45.029976 l
+161.126038 45.215324 l
+161.396866 45.402615 l
+161.667511 45.591843 l
+161.937988 45.782997 l
+162.208282 45.976055 l
+162.478394 46.171028 l
+162.748306 46.367878 l
+163.018036 46.566612 l
+163.287598 46.767212 l
+163.556931 46.969669 l
+163.826096 47.173962 l
+164.095062 47.380093 l
+164.363815 47.588047 l
+164.63237 47.79781 l
+164.900726 48.009369 l
+165.168869 48.222717 l
+165.436829 48.43784 l
+165.704544 48.654728 l
+165.972061 48.873371 l
+166.239365 49.093754 l
+166.506454 49.315872 l
+166.773315 49.539707 l
+167.039963 49.765247 l
+167.306381 49.992485 l
+167.572571 50.221405 l
+167.838547 50.452007 l
+168.104279 50.684261 l
+168.369781 50.918171 l
+168.635056 51.153725 l
+168.900085 51.3909 l
+169.164871 51.629696 l
+169.429428 51.870102 l
+169.693726 52.112091 l
+169.957794 52.355675 l
+170.221603 52.600826 l
+170.485168 52.847534 l
+170.748474 53.095798 l
+171.01152 53.345589 l
+171.274323 53.59692 l
+171.53685 53.849758 l
+171.799133 54.104099 l
+172.061142 54.359932 l
+172.322891 54.617252 l
+172.584366 54.87603 l
+172.845581 55.136284 l
+173.106506 55.397972 l
+173.367172 55.661095 l
+173.627548 55.925644 l
+173.88765 56.191605 l
+174.147476 56.458973 l
+174.407013 56.727726 l
+174.66626 56.99786 l
+174.925232 57.269363 l
+175.183884 57.542221 l
+175.442276 57.816418 l
+175.700363 58.091953 l
+175.958145 58.368813 l
+176.215637 58.646976 l
+176.472824 58.926445 l
+176.729706 59.207199 l
+176.986267 59.489231 l
+177.242538 59.772526 l
+177.498489 60.057079 l
+177.754135 60.342876 l
+178.00946 60.629898 l
+178.264481 60.91814 l
+178.519165 61.207596 l
+178.773544 61.498241 l
+179.027588 61.790081 l
+179.281311 62.083092 l
+179.534698 62.377266 l
+179.78775 62.672588 l
+180.040497 62.969059 l
+180.292877 63.266655 l
+180.544922 63.565365 l
+180.796646 63.865189 l
+181.048035 64.166107 l
+181.299057 64.468094 l
+181.549744 64.771164 l
+181.800079 65.075302 l
+182.050049 65.380486 l
+182.299683 65.686707 l
+182.548965 65.99395 l
+182.797882 66.302208 l
+183.046448 66.611481 l
+183.294647 66.921738 l
+183.542465 67.232986 l
+183.789948 67.545189 l
+184.037033 67.858368 l
+184.283768 68.172485 l
+184.530121 68.487534 l
+184.776093 68.803513 l
+185.021698 69.120407 l
+185.266922 69.438194 l
+185.511765 69.756889 l
+185.756226 70.076447 l
+186.00029 70.396889 l
+186.243973 70.718178 l
+186.487259 71.040314 l
+186.730164 71.363281 l
+186.972656 71.687073 l
+187.214767 72.011681 l
+187.456482 72.337082 l
+187.697769 72.663269 l
+187.93869 72.990242 l
+188.179169 73.31797 l
+188.419266 73.646461 l
+188.658936 73.9757 l
+188.898193 74.305664 l
+189.137039 74.636353 l
+189.375473 74.967743 l
+189.61348 75.299835 l
+189.851059 75.632614 l
+190.088226 75.966072 l
+190.324951 76.300194 l
+190.561264 76.634964 l
+190.797134 76.970375 l
+191.032593 77.306419 l
+191.267593 77.643082 l
+191.502167 77.980347 l
+191.736298 78.318207 l
+191.969986 78.656662 l
+192.203232 78.995674 l
+192.43602 79.335258 l
+192.668365 79.675392 l
+192.900269 80.016068 l
+193.131714 80.357269 l
+193.362701 80.698982 l
+193.593231 81.041199 l
+193.823303 81.383919 l
+194.052917 81.727112 l
+194.282059 82.070786 l
+194.510742 82.414909 l
+194.738953 82.759483 l
+194.96669 83.1045 l
+195.193954 83.449936 l
+195.420761 83.795784 l
+195.647064 84.142044 l
+195.872894 84.488693 l
+196.098251 84.835716 l
+196.32312 85.183113 l
+196.547501 85.530869 l
+196.771393 85.878967 l
+196.994797 86.227402 l
+197.217712 86.576157 l
+197.440109 86.925232 l
+197.662033 87.274597 l
+197.883453 87.62426 l
+198.104355 87.974197 l
+198.324753 88.324394 l
+198.544662 88.674858 l
+198.764053 89.025558 l
+198.982941 89.376503 l
+199.201309 89.727661 l
+199.419159 90.079025 l
+199.636505 90.430588 l
+199.853317 90.782341 l
+200.069611 91.13427 l
+200.28537 91.486366 l
+200.500626 91.838615 l
+200.715347 92.191002 l
+200.92952 92.543518 l
+201.143173 92.896156 l
+201.356277 93.248909 l
+201.568863 93.601746 l
+201.780899 93.954681 l
+201.992386 94.307678 l
+202.203339 94.660744 l
+202.413742 95.013863 l
+202.623596 95.367012 l
+202.832901 95.7202 l
+203.041656 96.073395 l
+203.249832 96.426605 l
+203.457474 96.7798 l
+203.664551 97.132988 l
+203.871063 97.486145 l
+204.077011 97.839256 l
+204.28241 98.192322 l
+204.487213 98.545326 l
+204.691467 98.898247 l
+204.895126 99.251091 l
+205.098236 99.603836 l
+205.300735 99.956474 l
+205.502686 100.308998 l
+205.704025 100.661385 l
+205.9048 101.013634 l
+206.10498 101.365723 l
+206.304581 101.717651 l
+206.503571 102.069412 l
+206.701996 102.420975 l
+206.899796 102.772346 l
+207.097015 103.123505 l
+207.29364 103.474434 l
+207.489639 103.825142 l
+207.685043 104.175598 l
+207.879852 104.525803 l
+208.074051 104.87574 l
+208.267624 105.225403 l
+208.460587 105.574776 l
+208.652939 105.923843 l
+208.844681 106.272598 l
+209.035797 106.621033 l
+209.226288 106.969131 l
+209.416153 107.316887 l
+209.605408 107.664284 l
+209.794022 108.011314 l
+209.981995 108.357956 l
+210.169342 108.704208 l
+210.356049 109.050064 l
+210.542114 109.3955 l
+210.727554 109.740517 l
+210.912354 110.085091 l
+211.096497 110.429222 l
+211.279999 110.772888 l
+211.46283 111.116081 l
+211.645035 111.458801 l
+211.826584 111.801018 l
+212.007477 112.142731 l
+212.187698 112.483933 l
+212.367279 112.824608 l
+212.546188 113.164742 l
+212.724426 113.504326 l
+212.902008 113.843346 l
+213.078918 114.181793 l
+213.255157 114.519653 l
+213.43071 114.856926 l
+213.605606 115.193581 l
+213.779816 115.529625 l
+213.953354 115.865044 l
+214.12619 116.199806 l
+214.298355 116.533928 l
+214.469833 116.867386 l
+214.64061 117.200165 l
+214.810715 117.532257 l
+214.980118 117.863647 l
+215.148819 118.194336 l
+215.316818 118.524307 l
+215.484131 118.853539 l
+215.650726 119.18203 l
+215.81662 119.509758 l
+215.981827 119.836731 l
+216.146317 120.162926 l
+216.310074 120.488327 l
+216.473145 120.812935 l
+216.635483 121.136719 l
+216.797104 121.459694 l
+216.958023 121.78183 l
+217.118195 122.103119 l
+217.277649 122.423553 l
+217.436371 122.743118 l
+217.594376 123.061798 l
+217.751648 123.379593 l
+217.908188 123.696487 l
+218.06398 124.012466 l
+218.21904 124.327522 l
+218.373367 124.64164 l
+218.526947 124.954811 l
+218.679779 125.267021 l
+218.831863 125.578262 l
+218.9832 125.888519 l
+219.133774 126.197784 l
+219.283615 126.50605 l
+219.432693 126.813301 l
+219.581009 127.119514 l
+219.728577 127.424698 l
+219.875366 127.728828 l
+220.021393 128.031906 l
+220.166656 128.333893 l
+220.311142 128.634811 l
+220.454865 128.934631 l
+220.597824 129.233353 l
+220.73999 129.530945 l
+220.881393 129.827408 l
+221.021988 130.122726 l
+221.161819 130.416901 l
+221.300873 130.709915 l
+221.439133 131.001755 l
+221.576599 131.292404 l
+221.713287 131.581863 l
+221.849167 131.870102 l
+221.984253 132.15712 l
+222.118546 132.442917 l
+222.252045 132.727478 l
+222.38472 133.010773 l
+222.516602 133.292801 l
+222.647675 133.573547 l
+222.777939 133.853027 l
+222.907394 134.131195 l
+223.036041 134.408051 l
+223.163864 134.683578 l
+223.290863 134.957779 l
+223.417038 135.230637 l
+223.542404 135.502136 l
+223.666946 135.772278 l
+223.790665 136.041031 l
+223.913544 136.308395 l
+224.035583 136.574356 l
+224.156799 136.838898 l
+224.277176 137.102036 l
+224.396729 137.363724 l
+224.515411 137.623962 l
+224.63327 137.882751 l
+224.75029 138.14006 l
+224.866455 138.395905 l
+224.981766 138.650238 l
+225.096222 138.903076 l
+225.209839 139.154404 l
+225.322586 139.404205 l
+225.434494 139.652466 l
+225.545532 139.89917 l
+225.655701 140.144333 l
+225.764999 140.387909 l
+225.873444 140.629898 l
+225.981003 140.8703 l
+226.087708 141.1091 l
+226.193527 141.346283 l
+226.298477 141.581833 l
+226.402542 141.815735 l
+226.505737 142.048004 l
+226.608047 142.278595 l
+226.709473 142.507523 l
+226.809998 142.734756 l
+226.909653 142.960297 l
+227.008392 143.184128 l
+227.106262 143.40625 l
+227.203201 143.626633 l
+227.299286 143.845276 l
+227.39444 144.062164 l
+227.488693 144.277283 l
+227.582047 144.490631 l
+227.6745 144.702194 l
+227.766037 144.911957 l
+227.856659 145.119904 l
+227.946381 145.326035 l
+228.035172 145.530334 l
+228.123047 145.732788 l
+228.210007 145.933395 l
+228.296036 146.132126 l
+228.381134 146.328979 l
+228.465332 146.523941 l
+228.548584 146.716995 l
+228.63089 146.908157 l
+228.71228 147.097382 l
+228.792725 147.284668 l
+228.872238 147.470016 l
+228.950821 147.653412 l
+229.028427 147.834839 l
+229.105118 148.014267 l
+229.180847 148.191727 l
+229.25563 148.367172 l
+229.329468 148.540604 l
+229.402344 148.712006 l
+229.474258 148.881378 l
+229.545227 149.048691 l
+229.615234 149.213959 l
+229.684265 149.377151 l
+229.75235 149.538254 l
+229.819458 149.697266 l
+229.88559 149.854172 l
+229.95076 150.008972 l
+230.014954 150.161636 l
+230.078156 150.312164 l
+230.140396 150.460541 l
+230.201645 150.60675 l
+230.261917 150.750793 l
+230.321198 150.892639 l
+230.379517 151.032303 l
+230.436829 151.169754 l
+230.493134 151.304993 l
+230.548462 151.438004 l
+230.602783 151.568756 l
+230.656097 151.697281 l
+230.708435 151.823517 l
+230.75975 151.947495 l
+230.810074 152.069183 l
+230.85939 152.188568 l
+230.9077 152.305649 l
+230.954987 152.420395 l
+231.001251 152.532822 l
+231.046509 152.642899 l
+231.090759 152.750626 l
+231.133972 152.855988 l
+231.176178 152.958984 l
+231.217346 153.05957 l
+231.257477 153.157761 l
+231.2966 153.253555 l
+231.334671 153.346909 l
+231.371719 153.437836 l
+231.40773 153.526321 l
+231.442703 153.612335 l
+231.476624 153.695892 l
+231.509521 153.776978 l
+231.541351 153.85556 l
+231.572159 153.931641 l
+231.601898 154.005219 l
+231.630585 154.076263 l
+231.658218 154.14476 l
+231.684814 154.210724 l
+231.710327 154.274124 l
+231.734787 154.334961 l
+231.758194 154.393204 l
+231.780533 154.448868 l
+231.801788 154.501923 l
+231.821991 154.552353 l
+231.84111 154.600174 l
+231.859161 154.64534 l
+231.876129 154.687866 l
+231.892029 154.727722 l
+231.90683 154.764908 l
+231.920563 154.799408 l
+231.933212 154.831223 l
+231.944763 154.860321 l
+231.955215 154.886703 l
+231.9646 154.91037 l
+231.97287 154.931274 l
+231.980057 154.949448 l
+231.986145 154.964844 l
+231.991119 154.977478 l
+231.994995 154.987305 l
+231.997787 154.994354 l
+231.999435 154.998581 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+232 155 l
+S
+Q
+Q
+Q
+showpage
+%%PageTrailer
+pdfEndPage
+%%Trailer
+end
+%%DocumentSuppliedResources:
+%%+ font EAAAAA+mwa_cmmi10
+%%EOF

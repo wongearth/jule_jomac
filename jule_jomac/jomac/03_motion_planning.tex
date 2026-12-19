@@ -1,0 +1,301 @@
+\section{MOTION PLANNING STRATEGIES}
+
+This section describes three motion planning strategies in detail:
+static-stability-margin-based planning (SSMP), velocity-limited planning
+(VLP), and nonlinear trajectory optimization (NTO). The first two
+strategies serve as baselines against which the tracking performance
+of the proposed NTO is evaluated using the root mean squared error
+(RMSE) and absolute final state error ($|\mathrm{FSE}|$). For a trial
+consisting of $N$ time steps, these error metrics are defined as
+follows:
+\begin{align}
+\mathrm{RMSE} & =\sqrt{\frac{1}{N}\sum^{N-1}_{k=0}e^{2}_{k}}\\
+\left|\mathrm{FSE}\right| & =\left|e_{N-1}\right|
+\end{align}
+where $e_{k}$ is the tracking error at time step $k$. For horizontal
+position, the error at time step $k$ is $e_{k}=\lVert p^{xy}_{d,k}-p^{xy}_{k}\rVert$.
+For yaw, the error is $e_{k}=\theta^{z}_{d,k}-\theta^{z}_{k}$.
+
+\subsection{STATIC-STABILITY-MARGIN-BASED PLANNING}
+
+Main-body motion planning generates a smooth and stable trajectory
+for the robot\textquoteright s CoM. In static walking, a common strategy
+is to place the horizontal projection of the CoM near the centroid
+of the support polygon. The static stability margin is defined as
+the shortest distance from the CoM projection to the boundary of the
+support polygon \cite{Garcia2002}.
+
+During dynamic gaits, a continuous support polygon may not be available
+because the robot can briefly enter a flight phase or be supported
+by only two legs. In these cases, a virtual support polygon can be
+constructed from a weighted average of the foot locations. The desired
+horizontal position of the robot base is computed as
+\begin{equation}
+p^{xy}_{d}=\frac{\sum^{4}_{i=1}w_{i}(\phi)p^{xy}_{i}}{\sum^{4}_{i=1}w_{i}(\phi)}\label{eq:pd_ssm}
+\end{equation}
+where $w_{i}(\phi)$ is a phase-dependent weighting function and $\phi$
+is the time-normalized gait phase. The weights bias the desired CoM
+position toward feet that provide secure support. A high weight is
+assigned during the stance phase ($0\leq\phi<\phi_{\mathrm{switch}}$)
+and a low weight during the swing phase ($\phi_{\mathrm{switch}}\leq\phi\leq1$).
+For trot gait with equal stance and swing time, the value of $\phi_{\mathrm{switch}}$
+is 0.5.
+
+Common weighting functions include a piecewise-linear trapezoidal
+waveform \cite{Gehring2013} (\figref{Weight-Trapezoidal}) and an
+edge-rounded variant constructed using error functions \cite{Bledt2018}
+(solid line in \figref{Weight-Edge-Rounded-Trapezoidal}). In this
+paper, the edge-rounded trapezoidal waveform is approximated using
+a quintic spline blend, shown as the dashed line in \figref{Weight-Edge-Rounded-Trapezoidal}.
+This approximation provides smooth derivative continuity during gait
+transitions.
+
+\begin{figure*}
+\centering{}\subfloat[Trapezoidal waveform.\label{fig:Weight-Trapezoidal}]{\includegraphics[width=6.5cm]{../Pictures/ThirdParty/weight_trapezoidal}}\subfloat[Edge-rounded trapezoidal waveform.\label{fig:Weight-Edge-Rounded-Trapezoidal}]{\includegraphics[width=6.5cm]{../Pictures/ThirdParty/weight_smooth_square}}\caption{Examples of weight functions.}
+\end{figure*}
+
+SSMP must be combined with a footstep planner because it does not
+determine foot placement locations. A widely used heuristic footstep
+planner combines the modified Raibert heuristic \cite{Bledt2018}
+with a push-recovery term based on the capture-point concept \cite{Pratt2006}:
+\begin{multline}
+p^{xy}_{i,d}=p^{xy}_{\mathrm{nom},i}\\
++\underset{\text{modified Raibert heuristic}}{\underbrace{\frac{v^{xy}_{\mathrm{nom},i,d}T_{s}}{2}}}+\underset{\text{push-recovery}}{\underbrace{\sqrt{\frac{p^{z}}{g}}\left(v^{xy}_{\mathrm{nom},i}-v^{xy}_{\mathrm{nom},i,d}\right)}}\label{eq:heuristic_footstep_planner}
+\end{multline}
+where $p_{\mathrm{nom},i}$ is the nominal foot position of leg $i$,
+and $T_{s}$ is the stance period. The push-recovery term adjusts
+the foot placement to compensate for deviations between the desired
+and actual nominal point velocities caused by external disturbances.
+The desired and actual nominal point velocities are given by
+\begin{align}
+v_{\mathrm{nom},i,d} & =v_{d}+\omega\times p_{\mathrm{nom},i}\\
+v_{\mathrm{nom},i} & =v+\omega\times p_{\mathrm{nom},i}
+\end{align}
+
+
+\subsection{VELOCITY-LIMITED PLANNING}
+
+VLP is a simple strategy that does not explicitly consider the static
+stability margin. This is appropriate for dynamic gaits, in which
+a continuous support polygon may not always exist. The method assumes
+that, if the base velocity is sufficiently low relative to the gait
+frequency, the feet can keep pace with the base and maintain stability
+during locomotion.
+
+The velocity-limited trajectory is generated using the Ruckig library
+\cite{berscheid2021jerk}. It generates jerk-limited trajectories
+that satisfy the specified maximum jerk, acceleration, and velocity
+constraints listed in \tabref{Jerk-limited-trajectory-paramete}.
+
+The maximum linear velocity is derived from the Raibert heuristic
+term in \eqref{heuristic_footstep_planner}, $v_{\mathrm{max}}=2s/T_{s}$,
+to avoid foot collisions. The largest allowable step length is set
+to $s=0.099\text{ m}$, and the swing duration is set to $T_{s}=0.25\text{ s}$,
+resulting in a maximum linear velocity of $v_{max}\approx0.79\text{ m/s}$.
+This velocity limit prevents foot collisions only when the angular
+velocity is small, since the footstep planner in \eqref{heuristic_footstep_planner}
+also depends on other terms.
+
+\begin{table}
+\caption{Jerk-limited trajectory parameters of VLP}\label{tab:Jerk-limited-trajectory-paramete}
+
+\renewcommand{\hhtopn}{\hhtop{====}}
+\renewcommand{\hhmidn}{\hhmid{----}}
+\renewcommand{\hhbotn}{\hhbot{====}}
+\centering
+\begin{tabularx}{8cm}{||C|c|c|c||}
+\hhtopn
+Parameter & Symbol & Value & Unit\\
+\hhmidn
+Max. linear velocity & $v_{\mathrm{max}}$ & $0.79$ & $\mathrm{m/s}$\\
+\hhmidn 
+Max. angular velocity & $\omega_{\mathrm{max}}$ & $90$ & $\mathrm{^{\circ}/s}$\\
+\hhmidn 
+Max. linear acceleration & $a_{\mathrm{max}}$ & $3\times v_{\mathrm{max}}$ & $\mathrm{m/s^{2}}$\\
+\hhmidn 
+Max. angular acceleration & $\alpha_{\mathrm{max}}$ & $3\times\omega_{\mathrm{max}}$ & $\mathrm{^{\circ}/s^{2}}$\\
+\hhmidn 
+Max. linear jerk & $\dot{a}_{\mathrm{max}}$ & $10\times a_{\mathrm{max}}$ & $\mathrm{m/s^{3}}$\\
+\hhmidn 
+Max. angular jerk & $\dot{\alpha}_{\mathrm{max}}$ & $10\times\alpha_{\mathrm{max}}$ & $\mathrm{\mathrm{^{\circ}/s^{3}}}$\\
+\hhbotn
+\end{tabularx}
+\end{table}
+
+
+\subsection{NONLINEAR TRAJECTORY OPTIMIZATION}
+
+The objective of NTO is to find a dynamically feasible center-of-mass (CoM) trajectory and foothold sequence for point-to-point locomotion. The planner models the robot as a single rigid body, assuming that the leg dynamics are negligible compared to the base dynamics. Under this assumption, the optimized trajectory remains dynamically consistent with the robot's rigid-body dynamics and can be accurately tracked by the downstream control framework.
+
+To formulate the trajectory optimization as a finite-dimensional nonlinear program (NLP) via direct transcription, the continuous time horizon is discretized into $N$ equally spaced time steps with a fixed sampling interval $\Delta T$:
+\begin{align}
+N &= N_{\mathrm{pre}} + N_{\mathrm{gait}} \times N_{c} + N_{\mathrm{post}}
+\end{align}
+where $N_{c}$ is the total number of gait cycles, and $N_{\mathrm{gait}} = T_{\mathrm{gait}}/\Delta T$ represents the number of discrete time steps within a single gait period $T_{\mathrm{gait}}$. Both $N_{\mathrm{pre}}$ and $N_{\mathrm{post}}$ are set to $N_{\mathrm{gait}}/2$, establishing a four-legged stance resting buffer before and after the point-to-point motion to ensure smooth momentum transitions. Consequently, the terminal state constraints are enforced starting at index $N_{\mathrm{stop}} = N - N_{\mathrm{post}}$. For a trot gait discretized at $25\text{ steps/cycle}$, the resulting contact schedule is illustrated in \figref{Trot-gait-graph;}.
+
+\begin{figure}
+\centering{}\includegraphics[width=6.5cm]{../Pictures/trot_gait}\caption{Trot gait diagram. Filled blocks indicate the stance phases of the
+left front (LF), right front (RF), left hind (LH), and right hind
+(RH) legs, respectively. Unfilled blocks indicate the swing phases.}\label{fig:Trot-gait-graph;}
+\end{figure}
+
+The decision variables at time step $k$ and foothold positions at
+gait cycle $n$ are defined as:
+\begin{align}
+x_{k} & =\left[p_{k};\theta_{k};v_{k};\omega_{k};F_{k}\right],k\in\left\{ 0,\ldots,N\right\} \\
+P_{f,n} & =\left[p_{f,1,n};\ldots;p_{f,4,n}\right],n\in\left\{ 1,\ldots,N_{c}\right\} 
+\end{align}
+
+% The problem is then formulated as follows:
+% \begin{equation}
+% \underset{x,P_{f}}{\textrm{minimize}}\quad\sum^{N-1}_{k=0}\left(\left\Vert F_{k}\right\Vert ^{2}_{R^{\mathrm{N}}_{u}}+\left\Vert F_{k}-F_{k+1}\right\Vert ^{2}_{R^{\mathrm{N}}_{d}}\right)\label{eq:nto_cost}
+% \end{equation}
+
+% subject to
+% \begin{alignat}{1}
+% \ddot{p} & =\sum^{4}_{i=1}f_{i}/m+g\label{eq:rbd_model_p}\\
+% \dot{\omega} & =I^{-1}\left(\sum^{4}_{i=1}r_{i}\times f_{i}-\omega\times(I\omega)\right)\label{eq:rbd_model_w}
+% \end{alignat}
+% \begin{alignat}{3}
+% \theta^{x}_{\mathrm{min}} & \leq & \theta^{x} & \leq & \theta^{x}_{\mathrm{max}}\label{eq:bound_roll}\\
+% \theta^{y}_{\mathrm{min}} & \leq & \theta^{y} & \leq & \theta^{y}_{\mathrm{max}}\label{eq:bound_pitch}\\
+% p^{z}_{h,i,\mathrm{min}} & \leq & p^{z}_{h,i} & \leq & p^{z}_{h,i,\mathrm{max}}\label{eq:bound_ph_z}\\
+% f^{z}_{\mathrm{min}} & \leq & f^{z}_{i} & \leq & f^{z}_{\mathrm{max}}\label{eq:bound_f}
+% \end{alignat}
+% \begin{alignat}{1}
+% (f^{x}_{i})^{2}+(f^{y}_{i})^{2} & \leq(\mu f^{z}_{i})^{2}\label{eq:friction_cone}\\
+% (p^{x}_{f,i/h})^{2}+(p^{y}_{f,i/h})^{2} & \leq(p^{z}\tan\phi)^{2}\label{eq:p_ih_xy_tan_q}
+% \end{alignat}
+% \begin{alignat}{3}
+% ^{C}p^{x}_{f,i/h,\mathrm{min}} & \leq & ^{C}p^{x}_{f,i/h} & \leq & ^{C}p^{x}_{f,i/h,\mathrm{max}}\label{eq:box_limit_x}\\
+% ^{C}p^{y}_{f,i/h,\mathrm{min}} & \leq & ^{C}p^{y}_{f,i/h} & \leq & ^{C}p^{y}_{f,i/h,\mathrm{max}}\label{eq:box_limit_y}
+% \end{alignat}
+
+The problem is then formulated as follows:
+\begin{equation}
+\underset{x,P_{f}}{\textrm{minimize}}\quad\sum^{N-1}_{k=0}\left(\left\Vert F_{k}\right\Vert ^{2}_{R^{\mathrm{N}}_{u}}+\left\Vert F_{k}-F_{k+1}\right\Vert ^{2}_{R^{\mathrm{N}}_{d}}\right)\label{eq:nto_cost}
+\end{equation}
+
+subject to
+\begin{subequations}\label{eq:nto_constraints}
+\begin{alignat}{1}
+\ddot{p} & =\sum^{4}_{i=1}f_{i}/m+g\label{eq:rbd_model_p}\\
+\dot{\omega} & =I^{-1}\left(\sum^{4}_{i=1}r_{i}\times f_{i}-\omega\times(I\omega)\right)\label{eq:rbd_model_w}
+\end{alignat}
+\begin{alignat}{3}
+\theta^{x}_{\mathrm{min}} & \leq & \theta^{x} & \leq & \theta^{x}_{\mathrm{max}}\label{eq:bound_roll}\\
+\theta^{y}_{\mathrm{min}} & \leq & \theta^{y} & \leq & \theta^{y}_{\mathrm{max}}\label{eq:bound_pitch}\\
+p^{z}_{h,i,\mathrm{min}} & \leq & p^{z}_{h,i} & \leq & p^{z}_{h,i,\mathrm{max}}\label{eq:bound_ph_z}\\
+f^{z}_{\mathrm{min}} & \leq & f^{z}_{i} & \leq & f^{z}_{\mathrm{max}}\label{eq:bound_f}
+\end{alignat}
+\begin{alignat}{1}
+(f^{x}_{i})^{2}+(f^{y}_{i})^{2} & \leq(\mu f^{z}_{i})^{2}\label{eq:friction_cone}\\
+(p^{x}_{f,i/h})^{2}+(p^{y}_{f,i/h})^{2} & \leq(p^{z}\tan\phi)^{2}\label{eq:p_ih_xy_tan_q}
+\end{alignat}
+\begin{alignat}{3}
+^{C}p^{x}_{f,i/h,\mathrm{min}} & \leq & ^{C}p^{x}_{f,i/h} & \leq & ^{C}p^{x}_{f,i/h,\mathrm{max}}\label{eq:box_limit_x}\\
+^{C}p^{y}_{f,i/h,\mathrm{min}} & \leq & ^{C}p^{y}_{f,i/h} & \leq & ^{C}p^{y}_{f,i/h,\mathrm{max}}\label{eq:box_limit_y}
+\end{alignat}
+\end{subequations}
+
+The objective (\ref{eq:nto_cost}) penalizes the GRFs and their rate
+of change over the trajectory. Here, $p_{h,i}$ denotes the position
+of leg $i$\textquoteright s HFE joint, and $p_{f,i/h}=p_{f,i}-p_{h,i}$
+denotes the foothold position relative to that joint. \Eqref{rbd_model_p,rbd_model_w}
+gives the single rigid-body dynamics. The constraints in \eqref{bound_roll,bound_pitch}
+limit the robot\textquoteright s roll and pitch angles, while \eqref{bound_ph_z}
+prevents the knee from hitting the ground when the upper leg link
+approaches a vertical position. \Eqref{friction_cone} imposes the
+friction-cone constraint. \Eqref{p_ih_xy_tan_q} limits the foothold
+position relative to the hip to a cone with a half-angle of $\phi$,
+maintaining a favorable leg posture. Finally, \eqref{box_limit_x}
+constrains the foothold position relative to the hip within a bounding
+box in the yaw-aligned frame $\{C\}$, which is rotated only about
+the world z-axis and prevents leg collisions. More complex collision-prevention
+algorithms could allow a wider leg workspace, but their solve times
+are impractical for this application, so a simple box constraint is
+used. The constraints from \eqref{bound_ph_z} through \eqref{box_limit_y}
+apply only to stance legs; the GRFs for swing legs are set to zero.
+
+The constraints that dictate point-to-point motion are set as follows:
+\begin{equation}
+p_{k}=\begin{cases}
+\left[0;0;p^{z}_{d}\right] & \text{if }k<N_{\mathrm{pre}}\\
+p_{d} & \text{if }k\geq N_{\mathrm{stop}}
+\end{cases}
+\end{equation}
+\begin{equation}
+\theta_{k}=\begin{cases}
+\left[0;0;0\right] & \text{if }k<N_{\mathrm{pre}}\\
+\left[0;0;\theta^{z}_{d}\right] & \text{if }k\geq N_{\mathrm{stop}}
+\end{cases}
+\end{equation}
+\begin{equation}
+v_{k}=\omega_{k}=a_{k}=\alpha_{k}=0,\quad\text{if }k<N_{\mathrm{pre}}\text{ or }k\geq N_{\mathrm{stop}}
+\end{equation}
+
+Finally, the horizontal coordinates of the last footholds are set
+to the nominal foot positions relative to the desired target, while
+their vertical coordinates are constrained to zero to represent a
+flat ground surface.
+\begin{align}
+p^{xy}_{f,i,N_{c}} & =\left[\begin{array}{ccc}
+1 & 0 & 0\\
+0 & 1 & 0
+\end{array}\right]\left[p_{d}+R_{z}(\theta^{z}_{d})\left.^{C}p_{\mathrm{nom},i}\right.\right]\\
+p^{z}_{f,i,n} & =0,\quad\forall n\in\left\{ 1,\ldots,N_{c}\right\} 
+\end{align}
+
+A summary of the optimization problem parameters is shown in \tabref{NTO-problem-parameters}.
+
+\begin{table*}
+\caption{NTO parameters}\label{tab:NTO-problem-parameters}
+
+\renewcommand{\hhtopn}{\hhtop{====}}
+\renewcommand{\hhmidn}{\hhmid{----}}
+\renewcommand{\hhbotn}{\hhbot{====}}
+\centering
+\begin{tabularx}{16cm}{||C|c|C|c||}
+\hhtopn
+Parameter & Symbol & Value & Unit\\
+\hhmidn
+Solver sampling time & $\varDelta T$ & 0.02 & s\\
+\hhmidn
+Gait period & $T_{\mathrm{gait}}$ & 0.5 & s\\
+\hhmidn
+Weight of $\lVert F_{k}\rVert^{2}$ & $R^{\mathrm{N}}_{u}$ & $10^{-5}\times\varDelta T$ & \\
+\hhmidn
+Weight of $\lVert F_{k}-F_{k+1}\rVert^{2}$ & $R^{\mathrm{N}}_{d}$ & $10^{-6}\times\varDelta T$ & \\
+\hhmidn
+Min/max roll angle & $\theta^{x}_{\mathrm{min}}/\theta^{x}_{\mathrm{max}}$ & -10 / 10 & deg\\
+\hhmidn 
+Min/max pitch angle & $\theta^{y}_{\mathrm{min}}/\theta^{y}_{\mathrm{max}}$ & -10 / 10 & deg\\
+\hhmidn 
+Min/max vertical force & $f^{z}_{\mathrm{min}}/f^{z}_{\mathrm{max}}$ & 5 / 100 & N\\
+\hhmidn 
+Friction coefficient & $\mu$ & 0.3 & \\
+\hhmidn 
+Min/max HFE height & $p^{z}_{h,i,\mathrm{min}}/p^{z}_{h,i,\mathrm{max}}$ & 25 / 36 & cm\\
+\hhmidn 
+Foot to HFE angle limit & $\phi$ & 30 & deg\\
+\hhmidn
+\multirow{2}{*}{Min/max foothold limit} & $^{C}p^{x}_{f,i/h,min}$/$^{C}p^{x}_{f,i/h,max}$ & $\begin{alignedat}{2}-17.39 & / & 19.39 & \text{, if }i\in\{1,2\}\\
+-19.39 & / & -17.39 & \text{, if }i\in\{3,4\}
+\end{alignedat}
+$ & cm\\
+\cline{2-4}
+ & $^{C}p^{y}_{f,i/h,min}$/$^{C}p^{y}_{f,i/h,max}$ & $\begin{alignedat}{2}-9.985 & / & 19.39 & \text{, if }i\in\{1,3\}\\
+-19.39 & / & 9.985 & \text{, if }i\in\{2,4\}
+\end{alignedat}
+$ & cm\\
+\hhmidn
+Nominal foothold & $^{C}p_{nom,i}$ &%
+$\begin{array}{cc}
+\left[\phantom{-}19.39;\phantom{-}11.985;0\right] & \text{, if }i=1\\
+\left[\phantom{-}19.39;-11.985;0\right] & \text{, if }i=2\\
+\left[-19.39;\phantom{-}11.985;0\right] & \text{, if }i=3\\
+\left[-19.39;-11.985;0\right] & \text{, if }i=4
+\end{array}$ & cm\\
+\hhbotn
+\end{tabularx}
+\end{table*}

@@ -1,0 +1,85 @@
+%% LyX 2.5.3 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[fleqn]{jomac}
+\usepackage[latin9]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{refstyle}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{xurl}
+
+\AtBeginDocument{\let\figref\Figref}
+\AtBeginDocument{\let\tabref\Tabref}
+
+\DeclareMathOperator{\diag}{diag}
+
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\hhtop}[1]{\hhline{|t:#1:t|}}
+\newcommand{\hhmid}[1]{\hhline{||#1||}}
+\newcommand{\hhbot}[1]{\hhline{|b:#1:b|}}
+
+\newcommand{\hhtopn}{\hhtop{==}}
+\newcommand{\hhmidn}{\hhmid{--}}
+\newcommand{\hhbotn}{\hhbot{==}}
+
+\usepackage{pgffor}
+
+\newref{subsec}{%
+    name   = {section~},
+    names  = {sections~},
+    Name   = {Section~},
+    Names  = {Sections~},
+	refcmd = {\ref{#1}}
+}
+
+\ifdefined\showcaptionsetup
+ % Caption package is used. Advise subfig not to load it again.
+ \PassOptionsToPackage{caption=false}{subfig}
+\fi
+\usepackage{subfig}
+\makeatother
+
+\begin{document}
+% \title{\MakeUppercase{Planning of Foothold and Trajectory for Quadruped Robots via Offline NLP and Online QP Whole-Body Control for Point-to-Point Motion with Prescribed Time}}
+\title{\MakeUppercase{Planning of Foothold and Trajectory for Quadruped Robots for Point-to-Point Motion with Prescribed Time}}
+
+\author{Praween Shinonawanik\affilnum{*}\hspace{10mm}Theeraphong Wongratanaphisan\affilnum{**}}
+
+\affiliation{
+	\affilnum{*} Department of Mechanical Engineering, Graduate School, Chiang Mai University.\\
+	\affilnum{**}  Department of Mechanical Engineering, Chiang Mai University.\\\vspace{6pt}
+}
+
+\corrauth{\\
+	Contact author: Theeraphong Wongratanaphisan\affilnum{1}\\
+	\affilnum{1}Dept. of Mech. Eng., Chiang Mai University.\\
+	E-mail: theeraphong.wong@cmu.ac.th\\
+}
+
+% \abstract{This paper presents a nonlinear trajectory optimization (NTO) formulation for point-to-point motion of a quadruped robot using a trot gait on flat terrain. The formulation jointly optimizes the center-of-mass trajectory and foothold locations subject to single rigid-body dynamics, friction-cone constraints, and leg-workspace constraints. Reference trajectories are generated offline for online tracking using inverse dynamics control for the swing legs and quadratic-programming-based whole-body control for the stance legs. The approach is evaluated in NVIDIA Isaac Sim using a custom-designed quadruped robot and compared with static-stability-margin-based planning with a heuristic footstep planner (SSMP) and velocity-limited planning (VLP) using jerk-limited trajectory generation. Tracking performance is evaluated over 100 randomized target positions and yaw angles. Horizontal position and yaw errors are assessed using root mean square error (RMSE) and absolute final state error (FSE). NTO achieves the lowest horizontal position errors, reducing RMSE and absolute FSE by approximately 83.87\% and 80.04\%, respectively, compared with SSMP, and 43.30\% and 54.40\% compared with VLP. Although NTO exhibits higher yaw RMSE, potentially due to roll and pitch variations and their coupling with yaw, yaw RMSE and absolute FSE remain below $0.6^{\circ}$ and $0.015^{\circ}$, respectively, for all strategies. These results demonstrate improved horizontal position tracking while maintaining small yaw errors.}
+\abstract{This paper presents a nonlinear trajectory optimization (NTO) formulation for short-distance, point-to-point quadruped locomotion operating within the domain of local sensor realization, using a trot gait on flat terrain. Designed for precise local maneuvers, the formulation jointly optimizes the center-of-mass trajectory and foothold locations subject to single rigid-body dynamics, friction-cone limits, and leg-workspace constraints. Reference trajectories are generated offline and tracked online via inverse dynamics control for the swing legs and quadratic-programming-based whole-body control for the stance legs. Evaluated in NVIDIA Isaac Sim on a custom-designed quadruped robot across 100 randomized local target positions and yaw angles, NTO is benchmarked against static-stability-margin-based planning with a heuristic footstep planner (SSMP) and velocity-limited planning (VLP) with jerk-limited trajectory generation. Tracking accuracy is quantified using root mean square error (RMSE) and absolute final state error (FSE) for both horizontal position and yaw angle. NTO achieves the lowest horizontal position errors, reducing RMSE and absolute FSE by approximately 83.87\% and 80.04\%, respectively, compared with SSMP, and by 43.30\% and 54.40\% compared with VLP. Although NTO exhibits a slightly higher yaw RMSE---likely stemming from roll and pitch variations coupling into yaw---both yaw RMSE and absolute FSE remain below $0.6^{\circ}$ and $0.015^{\circ}$, respectively, across all strategies. These results demonstrate superior short-range positioning accuracy while maintaining negligible yaw error.}
+
+
+\keywords{quadruped robot, nonlinear trajectory optimization, point-to-point locomotion, whole-
+body control, motion planning.}
+
+\maketitle
+
+\input{01_introduction.tex}
+\input{02_robot_model.tex}
+\input{03_motion_planning.tex}
+\input{04_results.tex}
+\input{05_conclusions.tex}
+
+
+\bibliographystyle{jomac}
+\bibliography{../references}
+
+\end{document}

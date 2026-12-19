@@ -1,0 +1,37 @@
+\section{CONCLUSION}
+
+This paper presented an NTO formulation for short-range, point-to-point motion planning of a quadruped robot with a prescribed completion time on flat terrain using a trot gait. Because the travel distances are limited to only a few body lengths ($p_{d}^{x}, p_{d}^{y} \sim U(-1.5, 1.5)~\text{m}$), the locomotion is governed by transient acceleration and deceleration phases rather than steady-state cruising, requiring tight coordination between body momentum and foot placement. To address this, the proposed formulation jointly optimizes the CoM trajectory and foothold locations subject to single rigid-body dynamics, friction-cone constraints, and leg-workspace constraints. The resulting trajectories are generated offline and tracked online using a control framework consisting of inverse-dynamics control for the swing legs and quadratic-programming-based whole-body control for the stance legs.
+
+Three motion-planning strategies were evaluated: SSMP with a heuristic
+footstep planner, VLP using the Ruckig jerk-limited trajectory library,
+and the proposed NTO approach. All three strategies were implemented
+and evaluated in simulation using a custom-designed quadruped robot
+in NVIDIA Isaac Sim.
+
+The evaluation involved randomly sampled target states, with horizontal
+positions sampled from $p^{x}_{d},p^{y}_{d}\sim\mathcal{U}(-1.5,1.5)\text{ m}$
+and yaw angles from $\theta^{z}_{d}\sim\mathcal{U}(-\pi,\pi)\text{ rad}$.
+Tracking performance was evaluated using horizontal position and yaw
+angle errors, quantified by their respective root mean square errors
+and absolute final state errors.
+
+Across the evaluations, NTO achieved the lowest horizontal position
+tracking errors. Compared with SSMP, NTO reduced horizontal position
+RMSE by approximately 83.87\% and absolute final position error by
+80.04\%. Compared with VLP, the corresponding reductions were 43.30\%
+and 54.40\%, respectively.
+
+Regarding yaw tracking, NTO exhibited a higher RMSE than the other
+two strategies, with a mean approximately twice that of SSMP. One
+possible explanation is the coupling between the rotational DoF, which
+allows roll and pitch deviations to contribute to yaw tracking errors.
+Nevertheless, the yaw RMSE and absolute final yaw error remained small
+for all three strategies, below $0.6^{\circ}$ and $0.015^{\circ}$,
+respectively. These results indicate that NTO improves horizontal
+position tracking while maintaining comparable final yaw accuracy.
+
+Overall, the results demonstrate that jointly optimizing the CoM trajectory
+and foothold locations improves point-to-point tracking performance
+compared with the two baseline strategies. The proposed NTO approach
+therefore provides an effective motion-planning strategy for point-to-point
+quadruped locomotion on flat terrain.

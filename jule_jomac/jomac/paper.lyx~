@@ -1,0 +1,5462 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass jomac
+\begin_preamble
+\usepackage{xurl}
+
+\AtBeginDocument{\let\figref\Figref}
+\AtBeginDocument{\let\tabref\Tabref}
+
+\DeclareMathOperator{\diag}{diag}
+
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\hhtop}[1]{\hhline{|t:#1:t|}}
+\newcommand{\hhmid}[1]{\hhline{||#1||}}
+\newcommand{\hhbot}[1]{\hhline{|b:#1:b|}}
+
+\newcommand{\hhtopn}{\hhtop{==}}
+\newcommand{\hhmidn}{\hhmid{--}}
+\newcommand{\hhbotn}{\hhbot{==}}
+
+\usepackage{pgffor}
+
+\newref{subsec}{%
+    name   = {section~},
+    names  = {sections~},
+    Name   = {Section~},
+    Names  = {Sections~},
+	refcmd = {\ref{#1}}
+}
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding auto-legacy
+\fontencoding default
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 0
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\crossref_package refstyle
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 1
+\math_indentation default
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+title{
+\backslash
+MakeUppercase{Offline Nonlinear Trajectory Optimization for Point-to-Point Locomotion of a Quadruped Robot}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+author{Theeraphong Wongratanaphisan
+\backslash
+affilnum{*}
+\backslash
+hspace{10mm}Praween Shinonawanik
+\backslash
+affilnum{**}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+affiliation{
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+affilnum{*}  Department of Mechanical Engineering,
+ Chiang Mai University.
+\backslash
+
+\backslash
+
+\backslash
+vspace{6pt}
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+affilnum{**} Department of Mechanical Engineering,
+ Graduate School,
+ Chiang Mai University.
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+corrauth{
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+	Contact author:
+ Theeraphong Wongratanaphisan
+\backslash
+affilnum{1}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+affilnum{1}Dept.
+ of Mech.
+ Eng.,
+ Chiang Mai University.
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+	E-mail:
+ theeraphong.wong@cmu.ac.th
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+abstract{This paper presents a nonlinear trajectory optimization (NTO) formulation for point-to-point motion of a quadruped robot using a trot gait on flat terrain.
+ The formulation jointly optimizes the center-of-mass trajectory and foothold locations subject to single rigid-body dynamics,
+ friction-cone constraints,
+ and leg-workspace constraints.
+ Reference trajectories are generated offline for online tracking using inverse dynamics control for the swing legs and quadratic-programming-based whole-body control for the stance legs.
+ The approach is evaluated in NVIDIA Isaac Sim using a custom-designed quadruped robot and compared with static-stability-margin-based planning with a heuristic footstep planner (SSMP) and velocity-limited planning (VLP) using jerk-limited trajectory generation.
+ Tracking performance is evaluated over 100 randomized target positions and yaw angles.
+ Horizontal position and yaw errors are assessed using root mean square error (RMSE) and absolute final state error (FSE).
+ NTO achieves the lowest horizontal position errors,
+ reducing RMSE and absolute FSE by approximately 83.87
+\backslash
+% and 80.04
+\backslash
+%,
+ respectively,
+ compared with SSMP,
+ and 43.30
+\backslash
+% and 54.40
+\backslash
+% compared with VLP.
+ Although NTO exhibits higher yaw RMSE,
+ potentially due to roll and pitch variations and their coupling with yaw,
+ yaw RMSE and absolute FSE remain below $0.6^{
+\backslash
+circ}$ and $0.015^{
+\backslash
+circ}$,
+ respectively,
+ for all strategies.
+ These results demonstrate improved horizontal position tracking while maintaining small yaw errors.}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+keywords{quadruped robot,
+ nonlinear trajectory optimization,
+ point-to-point locomotion,
+ whole-
+\end_layout
+
+\begin_layout Plain Layout
+body control,
+ motion planning.}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+maketitle
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+INTRODUCTION
+\end_layout
+
+\begin_layout Standard
+Legged robots offer several advantages over wheeled and tracked robots for locomotion over rough terrain.
+ In particular,
+ their discrete contact points allow them to traverse obstacles and discontinuous terrain while providing versatile locomotion capabilities.
+ Furthermore,
+ the apparent compliance of leg mechanisms can be regulated through impedance control,
+ allowing the legs to function as an active suspension system that mitigates ground impacts 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Semini2015"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Among legged robots,
+ quadruped robots offer a favorable balance between stability,
+ agility,
+ and system complexity.
+ Compared with biped robots,
+ quadrupeds generally provide greater passive stability,
+ while requiring fewer components and degrees of freedom (DoF) than robots with a larger number of legs 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Zhong2019"
+literal "false"
+
+\end_inset
+
+.
+ Quadruped robots have accordingly been applied to a wide range of demanding tasks,
+ including locomotion over challenging terrain 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Lee2020"
+literal "false"
+
+\end_inset
+
+,
+ operation in harsh environments 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Hutter2017"
+literal "false"
+
+\end_inset
+
+,
+ and dynamic maneuvers in complex situations 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "He2019"
+literal "false"
+
+\end_inset
+
+.
+ Advances in actuation,
+ sensing,
+ computation,
+ and control have further enabled highly dynamic behaviors,
+ including jumping 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Nguyen2019"
+literal "false"
+
+\end_inset
+
+ and backflipping 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Katz2019"
+literal "false"
+
+\end_inset
+
+.
+ These results demonstrate the agility of modern quadruped platforms.
+\end_layout
+
+\begin_layout Standard
+Research on quadruped robot control has advanced significantly,
+ resulting in increasingly sophisticated control architectures.
+ However,
+ point-to-point motion with a prescribed completion time remains a distinct planning problem.
+ This task,
+ which is common in industrial articulated robots and autonomous machines,
+ involves moving from an initial stationary state to a specified target state within a given time.
+ While such motion can be relatively straightforward for fully actuated systems,
+ such as robotic arms,
+ achieving accurate point-to-point motion within a prescribed time is considerably more challenging for underactuated systems such as legged robots.
+ In particular,
+ under strict time constraints,
+ the robot must generate sufficiently dynamic motion while maintaining feasible contact forces and leg configurations throughout the trajectory.
+\end_layout
+
+\begin_layout Standard
+Existing approaches to quadruped robot motion planning can be broadly categorized into heuristic and optimization-based methods.
+ Heuristic approaches,
+ such as Raibert's forward-velocity foothold heuristic combined with virtual-leg force distribution 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Havoutis2013"
+literal "false"
+
+\end_inset
+
+,
+ are computationally inexpensive but do not explicitly account for the coupling between body motion and foothold feasibility.
+ Optimization-based approaches,
+ in contrast,
+ formulate the computation of ground reaction forces and/or footholds as constrained optimization problems,
+ commonly solved online within a Model Predictive Control (MPC) framework.
+ Carlo et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Carlo2018"
+literal "false"
+
+\end_inset
+
+ modeled the robot as a single rigid body with linearized rotational dynamics and solved a convex quadratic program over a receding horizon to obtain ground reaction forces for the MIT Cheetah 3,
+ reproducing multiple gaits with a single set of weights.
+ Bledt and Kim 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Bledt2019"
+literal "false"
+
+\end_inset
+
+ extended this approach with a nonlinear Regularized Predictive Control formulation that jointly optimizes footholds and ground reaction forces,
+ at the cost of requiring several auxiliary algorithms to maintain real-time feasibility.
+ Neunert et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Neunert2018"
+literal "false"
+
+\end_inset
+
+ formulated a whole-body nonlinear MPC using full-body dynamics and explicit contact dynamics.
+ However,
+ the resulting computational cost limits the practical feasibility of the formulation,
+ leading to the use of an unconstrained optimization problem.
+\end_layout
+
+\begin_layout Standard
+These online formulations must balance prediction horizon and optimization complexity against real-time computational requirements.
+ For point-to-point tasks with a fixed target and a prescribed completion time,
+ however,
+ the entire trajectory can instead be computed offline prior to execution.
+ This removes the requirement to solve the optimization problem within each control cycle,
+ allowing longer planning horizons and more computationally demanding formulations.
+ This paper adopts this approach by solving a nonlinear trajectory optimization problem once per motion to jointly generate a complete center-of-mass (CoM) trajectory and foothold sequence.
+ The resulting trajectories serve as references for an online control framework that combines inverse-dynamics control for the swing legs and whole-body control for the stance legs.
+\end_layout
+
+\begin_layout Standard
+The main contribution of this paper is a nonlinear trajectory optimization formulation for quadruped robots that jointly plans the CoM trajectory and foothold locations for point-to-point motion within a prescribed completion time,
+ using a trot gait on flat terrain.
+\end_layout
+
+\begin_layout Section
+QUADRUPED ROBOT MODEL AND CONTROL ARCHITECTURE
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+vspace{10pt}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+QUADRUPED ROBOT MODEL
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:QUADRUPED-ROBOT-MODEL"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The quadruped robot is modeled in NVIDIA Isaac Sim (v5.1.0) 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "NVIDIA_Isaac_Sim"
+literal "false"
+
+\end_inset
+
+.
+ The robot (
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Quadruped-Robot"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+) is a custom design inspired by the MIT Mini Cheetah platform 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Katz2019"
+literal "false"
+
+\end_inset
+
+.
+ It consists of four identical legs,
+ each with 3-DoF actuated by quasi-direct drive actuators.
+ The total robot mass is 11.272 kg,
+ comprising a 5.104 kg base and four legs of 1.542 kg each.
+ In each leg (
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Mechanical-Leg-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+),
+ all three actuators are mounted near the hip,
+ close to the base,
+ resulting in low distal-link inertia.
+ Consequently,
+ the swinging-leg dynamics have a relatively small influence on the overall robot dynamics,
+ supporting the use of the single rigid-body approximation in the planning and control framework presented in this paper.
+ The hip abduction/adduction (HAA),
+ hip flexion/extension (HFE),
+ and knee flexion/extension (KFE) joints have ranges of motion of 
+\begin_inset Formula $\pm90^{\circ}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\pm180^{\circ}$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $\pm155^{\circ}$
+\end_inset
+
+,
+ respectively.
+ The robot parameters are listed in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "tab:Quadruped-Robot-Params"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../Pictures/quad_robot_paper.png
+	lyxscale 50
+	width 16cm
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Quadruped robot.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Quadruped-Robot"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../Pictures/QuadRobot_Leg.pdf
+	width 8cm
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Mechanical leg.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Mechanical-Leg-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Quadruped robot parameters
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Quadruped-Robot-Params"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhtopn}{
+\backslash
+hhtop{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhmidn}{
+\backslash
+hhmid{----}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhbotn}{
+\backslash
+hhbot{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{tabularx}{8cm}{||C|C|C|c||}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhtopn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multicolumn{2}{||c|}{Parameter} & Value & Unit
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multicolumn{2}{||c|}{Base mass} & 5.104 & kg
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multicolumn{2}{||c|}{Hip mass} & 0.617 & kg
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multicolumn{2}{||c|}{HAA to HFE offset} & 7.135 & cm
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multirow{2}{*}{Upper link} & Mass & 0.808 & kg
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+		 
+\backslash
+hhline{||~|---||} & Length & 20.85 & cm
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multirow{2}{*}{Lower link} & Mass & 0.117 & kg
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+		 
+\backslash
+hhline{||~|---||} & Length & 20.85 & cm
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multicolumn{2}{||c|}{Foot diameter} & 4 & cm
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhbotn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{tabularx}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+MOTION CONTROL
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Motion-Control"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Motion control is divided between two controllers:
+ swing-leg control,
+ which tracks the desired foot trajectories,
+ and stance-leg control,
+ which regulates the robot base motion.
+\end_layout
+
+\begin_layout Standard
+The robot dynamics is approximated by the single rigid-body model expressed in inertial frame 
+\begin_inset Formula $\{I\}$
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{multline}
+\underset{\mathcal{M}}{\underbrace{\left[\begin{array}{cc}
+mI_{3} & 0\\
+0 & I
+\end{array}\right]}}\underset{\mathcal{A}}{\underbrace{\left[\begin{array}{c}
+\ddot{p}\\
+\dot{\omega}
+\end{array}\right]}}+\underset{C}{\underbrace{\left[\begin{array}{c}
+-mg\\
+\omega\times\left(I\omega\right)
+\end{array}\right]}}\\
+=\underset{S}{\underbrace{\left[\begin{array}{ccc}
+I_{3} & \cdots & I_{3}\\
+\left[r_{1}\times\right] & \cdots & \left[r_{4}\times\right]
+\end{array}\right]}}\underset{F}{\underbrace{\left[\begin{array}{c}
+f_{1}\\
+\vdots\\
+f_{4}
+\end{array}\right]}}
+\end{multline}
+
+\end_inset
+
+where 
+\begin_inset Formula $m$
+\end_inset
+
+ is the robot mass,
+ 
+\begin_inset Formula $I\in\mathbb{R}^{3\times3}$
+\end_inset
+
+ is the inertia matrix about the CoM,
+ 
+\begin_inset Formula $g=[0;0;-9.81]\text{ m/s}^{2}$
+\end_inset
+
+ is the gravitational acceleration vector,
+ and 
+\begin_inset Formula $I_{3}\in\mathbb{R}^{3\times3}$
+\end_inset
+
+ is the identity matrix.
+ The vector 
+\begin_inset Formula $p\in\mathbb{R}^{3}$
+\end_inset
+
+ is the CoM linear position,
+ 
+\begin_inset Formula $\omega\in\mathbb{R}^{3}$
+\end_inset
+
+ is the angular velocity,
+ 
+\begin_inset Formula $f_{i}\in\mathbb{R}^{3}$
+\end_inset
+
+ is the GRF of leg 
+\begin_inset Formula $i$
+\end_inset
+
+,
+ 
+\begin_inset Formula $r_{i}\in\mathbb{R}^{3}$
+\end_inset
+
+ is the vector from the robot CoM to contact point 
+\begin_inset Formula $i$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $\left[\cdotp\times\right]$
+\end_inset
+
+ denotes the skew-symmetric matrix operator.
+\end_layout
+
+\begin_layout Standard
+The control architecture is depicted in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Control-Architecture"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+.
+ The online control framework is implemented in C++ and interfaced with Isaac Sim through pybind11 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "pybind11"
+literal "false"
+
+\end_inset
+
+,
+ allowing the controller to be invoked directly from the simulator's Python environment.
+\end_layout
+
+\begin_layout Standard
+The motion generator receives the desired CoM pose 
+\begin_inset Formula $\mathcal{P}_{d}=[p_{d};\theta_{d}]$
+\end_inset
+
+,
+ twist 
+\begin_inset Formula $\mathcal{V}_{d}=[v_{d};\omega_{d}]$
+\end_inset
+
+,
+ spatial acceleration 
+\begin_inset Formula $\mathcal{A}_{d}=[a_{d};\alpha_{d}]$
+\end_inset
+
+,
+ and foothold position 
+\begin_inset Formula $p_{f,i,d}\in\mathbb{R}^{3}$
+\end_inset
+
+ for leg 
+\begin_inset Formula $i\in\{1,\ldots,4\}$
+\end_inset
+
+ from a nonlinear trajectory optimization planner,
+ and resamples the desired CoM motion to the same sampling rate as the simulator (500 Hz) using linear interpolation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../Pictures/control_framework.pdf
+	width 16cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Control architecture.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Control-Architecture"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The desired footholds are used to generate the swing leg trajectory:
+ a cubic spline is used along the horizontal axes (
+\begin_inset Formula $p^{x}_{i,d},p^{y}_{i,d}$
+\end_inset
+
+),
+ while a two-segment cubic spline is used for the vertical axis (
+\begin_inset Formula $p^{z}_{i,d}$
+\end_inset
+
+),
+ as shown in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Foot-position-trajectory"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+.
+ The cubic spline was chosen because,
+ among the trajectories considered,
+ it produces the lowest peak velocity (Table 2.2 in 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Biagiotti2008"
+literal "false"
+
+\end_inset
+
+).
+ These desired motion trajectories serve as the target states for the swing/stance leg controllers,
+ which compute the corresponding joint torque commands 
+\begin_inset Formula $T_{d}=[\tau_{1,d};\ldots;\tau_{4,d}]$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $\tau_{i,d}\in\mathbb{R}^{3}$
+\end_inset
+
+ is the vector of joint torque commands for leg 
+\begin_inset Formula $i$
+\end_inset
+
+.
+ The control framework also includes a state estimator for the base states and the binary contact state of each foot.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../Pictures/foot_traj.pdf
+	width 8cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Foot position trajectory.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Foot-position-trajectory"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+SWING LEG CONTROL
+\end_layout
+
+\begin_layout Standard
+The swing leg control is a joint-level position controller formulated in task space,
+ utilizing inverse dynamics control to achieve fast and precise tracking performance.
+\end_layout
+
+\begin_layout Standard
+The desired joint torque of leg 
+\begin_inset Formula $i\in\left\{ 1,\ldots,4\right\} $
+\end_inset
+
+ is computed by
+\begin_inset Formula 
+\begin{multline}
+\tau_{i,d}=M_{i}J^{-1}_{i}\left(\left.^{B}\ddot{p}_{i,d}\right.-\dot{J}_{i}\dot{q}_{i}+k_{v}\left(\left.^{B}\dot{p}_{i,d}\right.-\left.^{B}\dot{p}_{i}\right.\right)\right.\\
+\left.+k_{p}\left(\left.^{B}p_{i,d}\right.-\left.^{B}p_{i}\right.\right)\right)+C_{i}\dot{q}_{i}+G_{i}
+\end{multline}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\noindent
+where 
+\begin_inset Formula $M_{i}\in\mathbb{R}^{3\times3}$
+\end_inset
+
+ is the leg's inertia matrix,
+ 
+\begin_inset Formula $C_{i}\in\mathbb{R}^{3\times3}$
+\end_inset
+
+ is the Coriolis matrix,
+ 
+\begin_inset Formula $G_{i}\in\mathbb{R}^{3}$
+\end_inset
+
+ is the gravity compensation term,
+ 
+\begin_inset Formula $J_{i}\in\mathbb{R}^{3\times3}$
+\end_inset
+
+ is the Jacobian matrix that maps joint velocities to foot velocity,
+ represented in the robot base frame 
+\begin_inset Formula $\{B\}$
+\end_inset
+
+ (
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Quadruped-Robot"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+),
+ 
+\begin_inset Formula $q_{i}\in\mathbb{R}^{3}$
+\end_inset
+
+ is joint angle vector,
+ while 
+\begin_inset Formula $^{B}p_{i}\in\mathbb{R}^{3}$
+\end_inset
+
+ represents the foot position in Cartesian coordinates expressed in 
+\begin_inset Formula $\{B\}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $(\cdot)_{d}$
+\end_inset
+
+ denotes the desired state.
+ The dynamic terms of the leg model can be computed using a rigid-body dynamics algorithm 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Featherstone2008"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The leg must exhibit a fast dynamic response with low overshoot;
+ therefore,
+ the position gain 
+\begin_inset Formula $k_{p}$
+\end_inset
+
+ and velocity gain 
+\begin_inset Formula $k_{v}$
+\end_inset
+
+ are calculated from the desired natural frequency 
+\begin_inset Formula $\omega_{n,d}=12\pi$
+\end_inset
+
+ and damping ratio 
+\begin_inset Formula $\zeta=1$
+\end_inset
+
+ as follows:
+\begin_inset Formula 
+\begin{equation}
+k_{p}=\omega^{2}_{n,d},k_{v}=2\zeta\omega_{n,d}\label{eq:kp_kv_id_control}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+STANCE LEG CONTROL
+\end_layout
+
+\begin_layout Standard
+Stance leg control employs WBC to compute optimal GRFs that regulate the robot base motion.
+ The WBC formulates a quadratic optimization problem based on the single rigid-body model 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Gehring2013"
+literal "false"
+
+\end_inset
+
+,
+ which is solved using OSQP 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Stellato2020"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The desired generalized wrench 
+\begin_inset Formula $\mathcal{F}_{d}=\left[f_{d};\tau_{d}\right]\in\mathbb{R}^{6}$
+\end_inset
+
+ is computed using inverse dynamics control to track the target base motion:
+\begin_inset Formula 
+\begin{multline}
+\mathcal{F}_{d}=\mathcal{M}\left(\mathcal{A}_{d}+k^{b}_{v}\left(\mathcal{V}_{d}-\mathcal{V}\right)\right.\\
+\left.+k^{b}_{p}\left[\begin{array}{c}
+p_{d}-p\\
+\log(\left.^{I}R_{B,d}\right.\left.^{I}R_{B}\right.^{T})
+\end{array}\right]\right)+C\label{eq:st_ctrl_tau}
+\end{multline}
+
+\end_inset
+
+where 
+\begin_inset Formula $\left.^{I}R_{B}\right.\in\mathbb{R}^{3\times3}$
+\end_inset
+
+ is the rotation matrix transforming vectors from the base frame 
+\begin_inset Formula $\{B\}$
+\end_inset
+
+ to the inertial frame 
+\begin_inset Formula $\{I\}$
+\end_inset
+
+,
+ the controller gains 
+\begin_inset Formula $k^{b}_{p}$
+\end_inset
+
+ and 
+\begin_inset Formula $k^{b}_{v}$
+\end_inset
+
+ are calculated similarly to 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:kp_kv_id_control"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ with desired natural frequency of 
+\begin_inset Formula $4\pi$
+\end_inset
+
+ and damping ration of 
+\begin_inset Formula $1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The optimization problem is then formulated as a quadratic program:
+\begin_inset Formula 
+\begin{equation}
+\underset{F\in\mathbb{R}^{12}}{\text{minimize}}\quad\underset{L_{x}}{\underbrace{\lVert\mathcal{F}_{d}-SF\rVert^{2}_{Q^{\mathrm{W}}}}}+\underset{L_{u}}{\underbrace{\lVert F\rVert^{2}_{R^{\mathrm{W}}_{u}}}}+\underset{L_{d}}{\underbrace{\lVert F-F_{\mathrm{prev}}\rVert^{2}_{R^{\mathrm{W}}_{d}}}}\label{eq:wbc_cost}
+\end{equation}
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{alignat}{2}
+\begin{array}{c}
+\text{subject to}\end{array}\quad f^{z}_{\mathrm{min}} & \le f^{z}_{i} & \leq f^{z}_{\mathrm{max}}\label{eq:wbc_bound_fz}\\
+-\mu f^{z}_{i} & \leq f^{x}_{i} & \le\mu f^{z}_{i}\label{eq:wbc_bound_fx}\\
+-\mu f^{z}_{i} & \le f^{y}_{i} & \le\mu f^{z}_{i}\label{eq:wbc_bound_fy}
+\end{alignat}
+
+\end_inset
+
+where 
+\begin_inset Formula $Q^{w}\in\mathbb{R}^{6\times6}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $R^{w}_{u}\in\mathbb{R}^{12\times12}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $R^{w}_{d}\in\mathbb{R}^{12\times12}$
+\end_inset
+
+ are positive-definite weighting matrices for the base wrench tracking error,
+ force magnitude regularization,
+ and rate of force change,
+ respectively.
+ 
+\begin_inset Formula $f^{z}_{\mathrm{min}}$
+\end_inset
+
+ and 
+\begin_inset Formula $f^{z}_{\mathrm{max}}$
+\end_inset
+
+ are the minimum and maximum vertical forces,
+ 
+\begin_inset Formula $\mu$
+\end_inset
+
+ is the friction coefficient,
+ and 
+\begin_inset Formula $\left(\cdot\right)^{x,y,z}$
+\end_inset
+
+ represents the 
+\begin_inset Formula $x$
+\end_inset
+
+-,
+ 
+\begin_inset Formula $y$
+\end_inset
+
+-,
+ 
+\begin_inset Formula $z$
+\end_inset
+
+-component of a vector.
+ The optimization parameters are shown in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "tab:WBC-parameters"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+With the first term (
+\begin_inset Formula $L_{x}$
+\end_inset
+
+) in the cost function 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:wbc_cost"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+,
+ the WBC computes the optimal GRFs that best match the desired generalized wrench while satisfying all constraints.
+ The second term (
+\begin_inset Formula $L_{u}$
+\end_inset
+
+) encourages the GRFs to be distributed equally across the stance legs.
+ The last term (
+\begin_inset Formula $L_{d}$
+\end_inset
+
+) penalizes sudden changes in the force,
+ softening its rate of change.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:wbc_bound_fz"
+plural "false"
+caps "true"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ ensures that stance feet can only push against the ground,
+ while 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:wbc_bound_fx,eq:wbc_bound_fy"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ limit the horizontal contact force within the friction pyramid.
+\end_layout
+
+\begin_layout Standard
+Finally,
+ the optimized GRFs are mapped to individual joint torques using the leg dynamics
+\begin_inset Formula 
+\begin{equation}
+M_{i}\ddot{q}_{i}+C_{i}\dot{q}_{i}+G_{i}=\tau_{i,d}+J^{T}_{i}\left.^{I}R^{T}_{B}\right.f_{i}
+\end{equation}
+
+\end_inset
+
+assuming that joint accelerations during stance are negligible (
+\begin_inset Formula $\ddot{q}_{i}\approx0$
+\end_inset
+
+),
+ the joint torque commands are computed as follows:
+\begin_inset Formula 
+\begin{equation}
+\tau_{i,d}=C_{i}\dot{q}_{i}+G_{i}-J^{T}_{i}\left.^{I}R^{T}_{B}\right.f_{i}\label{eq:f_to_tau}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide true
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Stance leg control parameters
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:WBC-parameters"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhtopn}{
+\backslash
+hhtop{===}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhmidn}{
+\backslash
+hhmid{---}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhbotn}{
+\backslash
+hhbot{===}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{tabularx}{16cm}{||C|c|C||}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhtopn
+\end_layout
+
+\begin_layout Plain Layout
+Parameter & Symbol & Value
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Weight of $
+\backslash
+lVert
+\backslash
+mathcal{F}_{d}-SF
+\backslash
+rVert^{2}$ & $Q^{
+\backslash
+mathrm{W}}$ & $
+\backslash
+diag(1,1,10,1000,1000,10)$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Weight of $
+\backslash
+lVert F
+\backslash
+rVert^{2}$ & $R^{
+\backslash
+mathrm{W}}_{u}$ & $
+\backslash
+diag(10^{-5},
+\backslash
+ldots)$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Weight of $
+\backslash
+lVert F-F_{
+\backslash
+mathrm{prev}}
+\backslash
+rVert^{2}$ & $R^{
+\backslash
+mathrm{W}}_{d}$ & $
+\backslash
+diag(10^{-12},
+\backslash
+ldots)$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Min/max vertical force & $f^{z}_{
+\backslash
+mathrm{min}}/f^{z}_{
+\backslash
+mathrm{max}}$ & %
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{tabular}{ll}
+\end_layout
+
+\begin_layout Plain Layout
+5 / 100 N & ,
+ for legs in stance phase
+\backslash
+tabularnewline
+\end_layout
+
+\begin_layout Plain Layout
+0 / 0 N & ,
+ for legs in swing phase
+\backslash
+tabularnewline
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{tabular}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Friction coefficient & $
+\backslash
+mu$ & 0.3
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhbotn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{tabularx}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+STATE ESTIMATION
+\end_layout
+
+\begin_layout Standard
+Quadrupedal robots are typically equipped with joint encoders and an Inertial Measurement Unit (IMU) mounted on the main body.
+ Using only these proprioceptive sensors,
+ absolute body motion cannot be obtained directly.
+ Although exteroceptive sensors (e.g.,
+ cameras,
+ time-of-flight sensors,
+ or Global Navigation Satellite System (GNSS) receivers) provide global state measurements,
+ they are often cumbersome to deploy reliably,
+ as their performance depends heavily on environmental conditions (e.g.,
+ GNSS signal availability,
+ lighting,
+ or scene texture).
+ State estimation via proprioceptive sensor fusion is therefore essential for robust legged locomotion.
+\end_layout
+
+\begin_layout Standard
+In this work,
+ state estimation is decoupled into two cascaded estimators:
+\end_layout
+
+\begin_layout Enumerate
+Orientation Estimator:
+ A quaternion-based filter 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Madgwick2011"
+literal "false"
+
+\end_inset
+
+ that computes body orientation by fusing accelerometer and rate-gyroscope data.
+\end_layout
+
+\begin_layout Enumerate
+Translation Estimator:
+ A discrete-time Kalman filter (DKF) 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Bledt2018"
+literal "false"
+
+\end_inset
+
+ that estimates the robot base motion by fusing the estimated orientation,
+ accelerometer data,
+ and stance-leg kinematics.
+\end_layout
+
+\begin_layout Standard
+Separating the estimation into two stages avoids the computational complexity of full nonlinear approaches such as Extended Kalman Filters 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Bloesch2012"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Using the coordinate frames defined in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Quadruped-Robot"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+,
+ the continuous-time process dynamics for the translation estimator are modeled as
+\begin_inset Formula 
+\begin{align}
+\dot{p}_{b} & =v_{b}\\
+\dot{v}_{b} & =a_{b}=\left.^{I}R_{B}\right.\left.^{B}a_{m}\right.+g\\
+\dot{p}_{i} & =v_{i}=0\label{eq:state-est-x3}
+\end{align}
+
+\end_inset
+
+where 
+\begin_inset Formula $p_{b}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $v_{b}$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $a_{b}\in\mathbb{R}^{3}$
+\end_inset
+
+ denote the position,
+ velocity,
+ and acceleration of the robot base in the inertial frame 
+\begin_inset Formula $\{I\}$
+\end_inset
+
+,
+ respectively.
+ 
+\begin_inset Formula $\left.^{B}a_{m}\right.\in\mathbb{R}^{3}$
+\end_inset
+
+ is the accelerometer measurement in the base frame 
+\begin_inset Formula $\{B\}$
+\end_inset
+
+.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:state-est-x3"
+plural "false"
+caps "true"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ encodes the assumption that stance feet remain stationary,
+ i.e.,
+ they do not slip.
+\end_layout
+
+\begin_layout Standard
+The corresponding measurement model is given by
+\begin_inset Formula 
+\begin{align}
+p_{i/b} & =p_{i}-p_{b}\label{eq:state-est-y-1}\\
+v_{i/b} & =-v_{b}\label{eq:state-est-y-2}\\
+p^{z}_{b} & =-p^{z}_{i/b}\label{eq:state-est-y-3}
+\end{align}
+
+\end_inset
+
+where 
+\begin_inset Formula $p_{i/b}\in\mathbb{R}^{3}$
+\end_inset
+
+ is the position of foot 
+\begin_inset Formula $i$
+\end_inset
+
+ relative to the base,
+ and 
+\begin_inset Formula $v_{i/b}$
+\end_inset
+
+ is the velocity of foot 
+\begin_inset Formula $i$
+\end_inset
+
+ relative to the base.
+ Both are expressed in the inertial frame and computed by leg inverse position and velocity kinematics as
+\begin_inset Formula 
+\begin{align}
+p_{i/b} & =\left.^{I}R_{B}\right.\mathrm{IK}(q_{i})\\
+v_{i/b} & =\omega\times p_{i/b}+\left.^{I}R_{B}\right.J_{i}\dot{q}_{i}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:state-est-y-2"
+plural "false"
+caps "true"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ follows directly from the non-slip contact assumption in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:state-est-x3"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+:
+ since a stance foot is stationary in the inertial frame,
+ its velocity relative to the base equals the negative of the base velocity.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:state-est-y-3"
+plural "false"
+caps "true"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+ provides a direct measurement of base height by assuming the stance foot remains in contact with a flat ground plane at 
+\begin_inset Formula $p^{z}_{i}=0$
+\end_inset
+
+,
+ so that the base height is simply the negative of the foot's relative height.
+\end_layout
+
+\begin_layout Standard
+The DKF computes state estimates by balancing model predictions against kinematic measurements,
+ weighted by the process and measurement noise covariances.
+ During the swing phase,
+ a foot does not provide valid information about body motion;
+ its measurement update is therefore suppressed by setting the corresponding measurement-noise covariance terms to a large value 
+\begin_inset Formula $\left(10^{12}\right)$
+\end_inset
+
+.
+ The orientation estimator cannot determine absolute yaw from accelerometer and gyroscope data alone because no absolute heading reference,
+ such as a magnetometer or GNSS,
+ is used.
+ Consequently,
+ while the translation estimator’s states remain observable in the estimation-theoretic sense,
+ continuously corrected via stance-leg kinematic measurements,
+ its horizontal components inherit heading-dependent error from the orientation estimator (yaw drift).
+ This can cause the position states (
+\begin_inset Formula $p_{b}$
+\end_inset
+
+ and 
+\begin_inset Formula $p_{i}$
+\end_inset
+
+) to drift unboundedly.
+ However,
+ neither accurate absolute position nor absolute heading is required to stabilize the robot,
+ since the control framework relies on relative,
+ locally-consistent estimates rather than globally accurate ones.
+\end_layout
+
+\begin_layout Subsection
+FOOT CONTACT ESTIMATION
+\end_layout
+
+\begin_layout Standard
+While the quadruped robot is moving,
+ the swing foot may touch the ground early or late due to periodic oscillation of the robot base orientation when using a dynamic gait.
+ A control framework that does not know the correct contact state will make incorrect decisions,
+ which can cause the robot to lose stability.
+ In addition,
+ invalid contact states also degrade the robot's velocity estimation.
+ Thus,
+ a method to estimate accurate contact states is essential.
+\end_layout
+
+\begin_layout Standard
+This paper employs the method in 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Camurri2017"
+literal "false"
+
+\end_inset
+
+ but uses fixed model parameters,
+ empirically tuned for the simulated robot,
+ instead of training the model for each specific gait.
+ The contact probability function for leg 
+\begin_inset Formula $i$
+\end_inset
+
+ is
+\begin_inset Formula 
+\begin{equation}
+P_{i}(c_{i}|\hat{f}^{z}_{i})=\frac{1}{1+e^{-k_{c}(\hat{f}^{z}_{i}-f_{0})}}\label{eq:contact-probability}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $f_{0}$
+\end_inset
+
+ is the function midpoint and 
+\begin_inset Formula $k_{c}$
+\end_inset
+
+ is the curve steepness.
+\end_layout
+
+\begin_layout Standard
+If the inertial torque term 
+\begin_inset Formula $\left(M_{i}\ddot{q}_{i}\right)$
+\end_inset
+
+ is negligible compared to the force-induced torque,
+ the vertical component of the contact force can be estimated by inverting the stance leg dynamics in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:f_to_tau"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+ to solve for 
+\begin_inset Formula $f_{i}$
+\end_inset
+
+ and projecting onto the world z-axis:
+\begin_inset Formula 
+\begin{equation}
+\hat{f}^{z}_{i}=\left[\begin{array}{ccc}
+0 & 0 & -1\end{array}\right]\left.^{I}R_{B}\right.J^{-T}_{i}(\tau_{i}-C_{i}\dot{q}_{i}-G_{i})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+To improve robustness,
+ a hysteresis threshold of 
+\begin_inset Formula $\delta_{h}=0.2$
+\end_inset
+
+ is applied,
+ so the contact state at step 
+\begin_inset Formula $k$
+\end_inset
+
+ is determined from the state at step 
+\begin_inset Formula $k-1$
+\end_inset
+
+ as follows:
+\begin_inset Formula 
+\begin{equation}
+c_{i,k}=\begin{cases}
+0 & \text{if }c_{i,k-1}=1\text{ and }P_{i,k}<0.5-\delta_{h}\\
+1 & \text{if }c_{i,k-1}=0\text{ and }P_{i,k}>0.5+\delta_{h}\\
+c_{i,k-1} & \text{otherwise}
+\end{cases}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Contact-Probability-Function"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+ shows the contact probability function of 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:contact-probability"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+ evaluated with 
+\begin_inset Formula $f_{0}=12.5$
+\end_inset
+
+ N and 
+\begin_inset Formula $k_{c}=0.4$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../Pictures/ContactProbability.pdf
+	width 8cm
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Contact probability function.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Contact-Probability-Function"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+MOTION PLANNING STRATEGIES
+\end_layout
+
+\begin_layout Standard
+This section describes three motion planning strategies in detail:
+ static-stability-margin-based planning (SSMP),
+ velocity-limited planning (VLP),
+ and nonlinear trajectory optimization (NTO).
+ The first two strategies serve as baselines against which the tracking performance of the proposed NTO is evaluated using the root mean squared error (RMSE) and absolute final state error (
+\begin_inset Formula $|\mathrm{FSE}|$
+\end_inset
+
+).
+ For a trial consisting of 
+\begin_inset Formula $N$
+\end_inset
+
+ time steps,
+ these error metrics are defined as follows:
+\begin_inset Formula 
+\begin{align}
+\mathrm{RMSE} & =\sqrt{\frac{1}{N}\sum^{N-1}_{k=0}e^{2}_{k}}\\
+\left|\mathrm{FSE}\right| & =\left|e_{N-1}\right|
+\end{align}
+
+\end_inset
+
+where 
+\begin_inset Formula $e_{k}$
+\end_inset
+
+ is the tracking error at time step 
+\begin_inset Formula $k$
+\end_inset
+
+.
+ For horizontal position,
+ the error at time step 
+\begin_inset Formula $k$
+\end_inset
+
+ is 
+\begin_inset Formula $e_{k}=\lVert p^{xy}_{d,k}-p^{xy}_{k}\rVert$
+\end_inset
+
+.
+ For yaw,
+ the error is 
+\begin_inset Formula $e_{k}=\theta^{z}_{d,k}-\theta^{z}_{k}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+STATIC-STABILITY-MARGIN-BASED PLANNING
+\end_layout
+
+\begin_layout Standard
+Main-body motion planning generates a smooth and stable trajectory for the robot’s CoM.
+ In static walking,
+ a common strategy is to place the horizontal projection of the CoM near the centroid of the support polygon.
+ The static stability margin is defined as the shortest distance from the CoM projection to the boundary of the support polygon 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Garcia2002"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+During dynamic gaits,
+ a continuous support polygon may not be available because the robot can briefly enter a flight phase or be supported by only two legs.
+ In these cases,
+ a virtual support polygon can be constructed from a weighted average of the foot locations.
+ The desired horizontal position of the robot base is computed as
+\begin_inset Formula 
+\begin{equation}
+p^{xy}_{d}=\frac{\sum^{4}_{i=1}w_{i}(\phi)p^{xy}_{i}}{\sum^{4}_{i=1}w_{i}(\phi)}\label{eq:pd_ssm}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $w_{i}(\phi)$
+\end_inset
+
+ is a phase-dependent weighting function and 
+\begin_inset Formula $\phi$
+\end_inset
+
+ is the time-normalized gait phase.
+ The weights bias the desired CoM position toward feet that provide secure support.
+ A high weight is assigned during the stance phase (
+\begin_inset Formula $0\leq\phi<\phi_{\mathrm{switch}}$
+\end_inset
+
+) and a low weight during the swing phase (
+\begin_inset Formula $\phi_{\mathrm{switch}}\leq\phi\leq1$
+\end_inset
+
+).
+ For trot gait with equal stance and swing time,
+ the value of 
+\begin_inset Formula $\phi_{\mathrm{switch}}$
+\end_inset
+
+ is 0.5.
+\end_layout
+
+\begin_layout Standard
+Common weighting functions include a piecewise-linear trapezoidal waveform 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Gehring2013"
+literal "false"
+
+\end_inset
+
+ (
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Weight-Trapezoidal"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+) and an edge-rounded variant constructed using error functions 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Bledt2018"
+literal "false"
+
+\end_inset
+
+ (solid line in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Weight-Edge-Rounded-Trapezoidal"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+).
+ In this paper,
+ the edge-rounded trapezoidal waveform is approximated using a quintic spline blend,
+ shown as the dashed line in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Weight-Edge-Rounded-Trapezoidal"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+ This approximation provides smooth derivative continuity during gait transitions.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename ../Pictures/ThirdParty/weight_trapezoidal.pdf
+	lyxscale 50
+	width 8cm
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Trapezoidal waveform.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Weight-Trapezoidal"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename ../Pictures/ThirdParty/weight_smooth_square.pdf
+	lyxscale 50
+	width 8cm
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Edge-rounded trapezoidal waveform.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Weight-Edge-Rounded-Trapezoidal"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Examples of weight functions.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+SSMP must be combined with a footstep planner because it does not determine foot placement locations.
+ A widely used heuristic footstep planner combines the modified Raibert heuristic 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Bledt2018"
+literal "false"
+
+\end_inset
+
+ with a push-recovery term based on the capture-point concept 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Pratt2006"
+literal "false"
+
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{multline}
+p^{xy}_{i,d}=p^{xy}_{\mathrm{nom},i}\\
++\underset{\text{modified Raibert heuristic}}{\underbrace{\frac{v^{xy}_{\mathrm{nom},i,d}T_{s}}{2}}}+\underset{\text{push-recovery}}{\underbrace{\sqrt{\frac{p^{z}}{g}}\left(v^{xy}_{\mathrm{nom},i}-v^{xy}_{\mathrm{nom},i,d}\right)}}\label{eq:heuristic_footstep_planner}
+\end{multline}
+
+\end_inset
+
+where 
+\begin_inset Formula $p_{\mathrm{nom},i}$
+\end_inset
+
+ is the nominal foot position of leg 
+\begin_inset Formula $i$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $T_{s}$
+\end_inset
+
+ is the stance period.
+ The push-recovery term adjusts the foot placement to compensate for deviations between the desired and actual nominal point velocities caused by external disturbances.
+ The desired and actual nominal point velocities are given by
+\begin_inset Formula 
+\begin{align}
+v_{\mathrm{nom},i,d} & =v_{d}+\omega\times p_{\mathrm{nom},i}\\
+v_{\mathrm{nom},i} & =v+\omega\times p_{\mathrm{nom},i}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+VELOCITY-LIMITED PLANNING
+\end_layout
+
+\begin_layout Standard
+VLP is a simple strategy that does not explicitly consider the static stability margin.
+ This is appropriate for dynamic gaits,
+ in which a continuous support polygon may not always exist.
+ The method assumes that,
+ if the base velocity is sufficiently low relative to the gait frequency,
+ the feet can keep pace with the base and maintain stability during locomotion.
+\end_layout
+
+\begin_layout Standard
+The velocity-limited trajectory is generated using the Ruckig library 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "berscheid2021jerk"
+literal "false"
+
+\end_inset
+
+.
+ It generates jerk-limited trajectories that satisfy the specified maximum jerk,
+ acceleration,
+ and velocity constraints listed in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "tab:Jerk-limited-trajectory-paramete"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The maximum linear velocity is derived from the Raibert heuristic term in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:heuristic_footstep_planner"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+,
+ 
+\begin_inset Formula $v_{\mathrm{max}}=2s/T_{s}$
+\end_inset
+
+,
+ to avoid foot collisions.
+ The largest allowable step length is set to 
+\begin_inset Formula $s=0.099\text{ m}$
+\end_inset
+
+,
+ and the swing duration is set to 
+\begin_inset Formula $T_{s}=0.25\text{ s}$
+\end_inset
+
+,
+ resulting in a maximum linear velocity of 
+\begin_inset Formula $v_{max}\approx0.79\text{ m/s}$
+\end_inset
+
+.
+ This velocity limit prevents foot collisions only when the angular velocity is small,
+ since the footstep planner in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:heuristic_footstep_planner"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ also depends on other terms.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Jerk-limited trajectory parameters of VLP
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Jerk-limited-trajectory-paramete"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhtopn}{
+\backslash
+hhtop{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhmidn}{
+\backslash
+hhmid{----}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhbotn}{
+\backslash
+hhbot{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{tabularx}{8cm}{||C|c|c|c||}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhtopn
+\end_layout
+
+\begin_layout Plain Layout
+Parameter & Symbol & Value & Unit
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Max.
+ linear velocity & $v_{
+\backslash
+mathrm{max}}$ & $0.79$ & $
+\backslash
+mathrm{m/s}$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Max.
+ angular velocity & $
+\backslash
+omega_{
+\backslash
+mathrm{max}}$ & $90$ & $
+\backslash
+mathrm{^{
+\backslash
+circ}/s}$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Max.
+ linear acceleration & $a_{
+\backslash
+mathrm{max}}$ & $3
+\backslash
+times v_{
+\backslash
+mathrm{max}}$ & $
+\backslash
+mathrm{m/s^{2}}$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Max.
+ angular acceleration & $
+\backslash
+alpha_{
+\backslash
+mathrm{max}}$ & $3
+\backslash
+times
+\backslash
+omega_{
+\backslash
+mathrm{max}}$ & $
+\backslash
+mathrm{^{
+\backslash
+circ}/s^{2}}$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Max.
+ linear jerk & $
+\backslash
+dot{a}_{
+\backslash
+mathrm{max}}$ & $10
+\backslash
+times a_{
+\backslash
+mathrm{max}}$ & $
+\backslash
+mathrm{m/s^{3}}$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Max.
+ angular jerk & $
+\backslash
+dot{
+\backslash
+alpha}_{
+\backslash
+mathrm{max}}$ & $10
+\backslash
+times
+\backslash
+alpha_{
+\backslash
+mathrm{max}}$ & $
+\backslash
+mathrm{
+\backslash
+mathrm{^{
+\backslash
+circ}/s^{3}}}$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhbotn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{tabularx}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+NONLINEAR TRAJECTORY OPTIMIZATION
+\end_layout
+
+\begin_layout Standard
+The objective of NTO is to find a feasible CoM trajectory and foothold sequence.
+ The planner models the robot as a single rigid body,
+ assuming that the leg dynamics are negligible compared to the base dynamics.
+ Under this assumption,
+ the optimized trajectory is dynamically consistent with the robot's dynamics and can be tracked accurately by the control framework.
+\end_layout
+
+\begin_layout Standard
+The NTO problem is formulated in Python using CasADi 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Andersson2019"
+literal "false"
+
+\end_inset
+
+ and solved with IPOPT 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "wachter2006implementation"
+literal "false"
+
+\end_inset
+
+.
+ The resulting CoM trajectory,
+ twist,
+ spatial acceleration,
+ and foothold sequence are serialized using Protocol Buffers 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "protobuf"
+literal "false"
+
+\end_inset
+
+ and written to a file at 50 Hz for use by the online control framework.
+\end_layout
+
+\begin_layout Standard
+The trajectory is discretized into 
+\begin_inset Formula $N$
+\end_inset
+
+ time steps
+\begin_inset Formula 
+\begin{align}
+N & =N_{\mathrm{pre}}+N_{\mathrm{gait}}\times N_{c}+N_{\mathrm{post}}
+\end{align}
+
+\end_inset
+
+where 
+\begin_inset Formula $N_{c}$
+\end_inset
+
+ is the total number of gait cycles,
+ 
+\begin_inset Formula $N_{\mathrm{gait}}$
+\end_inset
+
+ is the number of steps while moving in each gait cycle,
+ which can be computed from the gait period 
+\begin_inset Formula $T_{\mathrm{gait}}$
+\end_inset
+
+ and solver sampling time 
+\begin_inset Formula $\varDelta T$
+\end_inset
+
+ as 
+\begin_inset Formula $N_{\mathrm{gait}}=T_{\mathrm{gait}}/\Delta T$
+\end_inset
+
+.
+ Both 
+\begin_inset Formula $N_{\mathrm{pre}}$
+\end_inset
+
+ and 
+\begin_inset Formula $N_{\mathrm{post}}$
+\end_inset
+
+ are set to 
+\begin_inset Formula $N_{\mathrm{gait}}/2$
+\end_inset
+
+,
+ providing a resting period before and after the point-to-point motion.
+ The final-state constraints begin at index 
+\begin_inset Formula $N_{\mathrm{stop}}=N-N_{\mathrm{post}}.$
+\end_inset
+
+ For a trot gait with 
+\begin_inset Formula $25\text{ steps/cycle}$
+\end_inset
+
+,
+ the gait diagram is illustrated in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Trot-gait-graph;"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../Pictures/trot_gait.png
+	lyxscale 50
+	width 8cm
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Trot gait diagram.
+ Filled blocks indicate the stance phases of the left front (LF),
+ right front (RF),
+ left hind (LH),
+ and right hind (RH) legs,
+ respectively.
+ Unfilled blocks indicate the swing phases.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Trot-gait-graph;"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The decision variables at time step 
+\begin_inset Formula $k$
+\end_inset
+
+ and foothold positions at gait cycle 
+\begin_inset Formula $n$
+\end_inset
+
+ are defined as:
+\begin_inset Formula 
+\begin{align}
+x_{k} & =\left[p_{k};\theta_{k};v_{k};\omega_{k};F_{k}\right],k\in\left\{ 0,\ldots,N\right\} \\
+P_{f,n} & =\left[p_{f,1,n};\ldots;p_{f,4,n}\right],n\in\left\{ 1,\ldots,N_{c}\right\} 
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The problem is then formulated as follows:
+\begin_inset Formula 
+\begin{equation}
+\underset{x,P_{f}}{\textrm{minimize}}\quad\sum^{N-1}_{k=0}\left(\left\Vert F_{k}\right\Vert ^{2}_{R^{\mathrm{N}}_{u}}+\left\Vert F_{k}-F_{k+1}\right\Vert ^{2}_{R^{\mathrm{N}}_{d}}\right)\label{eq:nto_cost}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+subject to
+\begin_inset Formula 
+\begin{alignat}{1}
+\ddot{p} & =\sum^{4}_{i=1}f_{i}/m+g\label{eq:rbd_model_p}\\
+\dot{\omega} & =I^{-1}\left(\sum^{4}_{i=1}r_{i}\times f_{i}-\omega\times(I\omega)\right)\label{eq:rbd_model_w}
+\end{alignat}
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{alignat}{3}
+\theta^{x}_{\mathrm{min}} & \leq & \theta^{x} & \leq & \theta^{x}_{\mathrm{max}}\label{eq:bound_roll}\\
+\theta^{y}_{\mathrm{min}} & \leq & \theta^{y} & \leq & \theta^{y}_{\mathrm{max}}\label{eq:bound_pitch}\\
+p^{z}_{h,i,\mathrm{min}} & \leq & p^{z}_{h,i} & \leq & p^{z}_{h,i,\mathrm{max}}\label{eq:bound_ph_z}\\
+f^{z}_{\mathrm{min}} & \leq & f^{z}_{i} & \leq & f^{z}_{\mathrm{max}}\label{eq:bound_f}
+\end{alignat}
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{alignat}{1}
+(f^{x}_{i})^{2}+(f^{y}_{i})^{2} & \leq(\mu f^{z}_{i})^{2}\label{eq:friction_cone}\\
+(p^{x}_{f,i/h})^{2}+(p^{y}_{f,i/h})^{2} & \leq(p^{z}\tan\phi)^{2}\label{eq:p_ih_xy_tan_q}
+\end{alignat}
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{alignat}{3}
+^{C}p^{x}_{f,i/h,\mathrm{min}} & \leq & ^{C}p^{x}_{f,i/h} & \leq & ^{C}p^{x}_{f,i/h,\mathrm{max}}\label{eq:box_limit_x}\\
+^{C}p^{y}_{f,i/h,\mathrm{min}} & \leq & ^{C}p^{y}_{f,i/h} & \leq & ^{C}p^{y}_{f,i/h,\mathrm{max}}\label{eq:box_limit_y}
+\end{alignat}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The objective 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:nto_cost"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ penalizes the GRFs and their rate of change over the trajectory.
+ Here,
+ 
+\begin_inset Formula $p_{h,i}$
+\end_inset
+
+ denotes the position of leg 
+\begin_inset Formula $i$
+\end_inset
+
+’s HFE joint,
+ and 
+\begin_inset Formula $p_{f,i/h}=p_{f,i}-p_{h,i}$
+\end_inset
+
+ denotes the foothold position relative to that joint.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:rbd_model_p,eq:rbd_model_w"
+plural "false"
+caps "true"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ gives the single rigid-body dynamics.
+ The constraints in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:bound_roll,eq:bound_pitch"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ limit the robot’s roll and pitch angles,
+ while 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:bound_ph_z"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ prevents the knee from hitting the ground when the upper leg link approaches a vertical position.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:friction_cone"
+plural "false"
+caps "true"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ imposes the friction-cone constraint.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:p_ih_xy_tan_q"
+plural "false"
+caps "true"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ limits the foothold position relative to the hip to a cone with a half-angle of 
+\begin_inset Formula $\phi$
+\end_inset
+
+,
+ maintaining a favorable leg posture.
+ Finally,
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:box_limit_x"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ constrains the foothold position relative to the hip within a bounding box in the yaw-aligned frame 
+\begin_inset Formula $\{C\}$
+\end_inset
+
+,
+ which is rotated only about the world z-axis and prevents leg collisions.
+ More complex collision-prevention algorithms could allow a wider leg workspace,
+ but their solve times are impractical for this application,
+ so a simple box constraint is used.
+ The constraints from 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:bound_ph_z"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+ through 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:box_limit_y"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+ apply only to stance legs;
+ the GRFs for swing legs are set to zero.
+\end_layout
+
+\begin_layout Standard
+The constraints that dictate point-to-point motion are set as follows:
+\begin_inset Formula 
+\begin{equation}
+p_{k}=\begin{cases}
+\left[0;0;p^{z}_{d}\right] & \text{if }k<N_{\mathrm{pre}}\\
+p_{d} & \text{if }k\geq N_{\mathrm{stop}}
+\end{cases}
+\end{equation}
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{equation}
+\theta_{k}=\begin{cases}
+\left[0;0;0\right] & \text{if }k<N_{\mathrm{pre}}\\
+\left[0;0;\theta^{z}_{d}\right] & \text{if }k\geq N_{\mathrm{stop}}
+\end{cases}
+\end{equation}
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{equation}
+v_{k}=\omega_{k}=a_{k}=\alpha_{k}=0,\quad\text{if }k<N_{\mathrm{pre}}\text{ or }k\geq N_{\mathrm{stop}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Finally,
+ the horizontal coordinates of the last footholds are set to the nominal foot positions relative to the desired target,
+ while their vertical coordinates are constrained to zero to represent a flat ground surface.
+\begin_inset Formula 
+\begin{align}
+p^{xy}_{f,i,N_{c}} & =\left[\begin{array}{ccc}
+1 & 0 & 0\\
+0 & 1 & 0
+\end{array}\right]\left[p_{d}+R_{z}(\theta^{z}_{d})\left.^{C}p_{\mathrm{nom},i}\right.\right]\\
+p^{z}_{f,i,n} & =0,\quad\forall n\in\left\{ 1,\ldots,N_{c}\right\} 
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A summary of the optimization problem parameters is shown in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "tab:NTO-problem-parameters"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide true
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+NTO parameters
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:NTO-problem-parameters"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhtopn}{
+\backslash
+hhtop{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhmidn}{
+\backslash
+hhmid{----}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhbotn}{
+\backslash
+hhbot{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{tabularx}{16cm}{||C|c|C|c||}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhtopn
+\end_layout
+
+\begin_layout Plain Layout
+Parameter & Symbol & Value & Unit
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Solver sampling time & $
+\backslash
+varDelta T$ & 0.02 & s
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Gait period & $T_{
+\backslash
+mathrm{gait}}$ & 0.5 & s
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Weight of $
+\backslash
+lVert F_{k}
+\backslash
+rVert^{2}$ & $R^{
+\backslash
+mathrm{N}}_{u}$ & $10^{-5}
+\backslash
+times
+\backslash
+varDelta T$ & 
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Weight of $
+\backslash
+lVert F_{k}-F_{k+1}
+\backslash
+rVert^{2}$ & $R^{
+\backslash
+mathrm{N}}_{d}$ & $10^{-6}
+\backslash
+times
+\backslash
+varDelta T$ & 
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Min/max roll angle & $
+\backslash
+theta^{x}_{
+\backslash
+mathrm{min}}/
+\backslash
+theta^{x}_{
+\backslash
+mathrm{max}}$ & -10 / 10 & deg
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Min/max pitch angle & $
+\backslash
+theta^{y}_{
+\backslash
+mathrm{min}}/
+\backslash
+theta^{y}_{
+\backslash
+mathrm{max}}$ & -10 / 10 & deg
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Min/max vertical force & $f^{z}_{
+\backslash
+mathrm{min}}/f^{z}_{
+\backslash
+mathrm{max}}$ & 5 / 100 & N
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Friction coefficient & $
+\backslash
+mu$ & 0.3 & 
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Min/max HFE height & $p^{z}_{h,i,
+\backslash
+mathrm{min}}/p^{z}_{h,i,
+\backslash
+mathrm{max}}$ & 25 / 36 & cm
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn 
+\end_layout
+
+\begin_layout Plain Layout
+Foot to HFE angle limit & $
+\backslash
+phi$ & 30 & deg
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multirow{2}{*}{Min/max foothold limit} & $^{C}p^{x}_{f,i/h,min}$/$^{C}p^{x}_{f,i/h,max}$ & $
+\backslash
+begin{alignedat}{2}-17.39 & / & 19.39 & 
+\backslash
+text{,
+ if }i
+\backslash
+in
+\backslash
+{1,2
+\backslash
+}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+-19.39 & / & -17.39 & 
+\backslash
+text{,
+ if }i
+\backslash
+in
+\backslash
+{3,4
+\backslash
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{alignedat}
+\end_layout
+
+\begin_layout Plain Layout
+$ & cm
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+cline{2-4}
+\end_layout
+
+\begin_layout Plain Layout
+ & $^{C}p^{y}_{f,i/h,min}$/$^{C}p^{y}_{f,i/h,max}$ & $
+\backslash
+begin{alignedat}{2}-9.985 & / & 19.39 & 
+\backslash
+text{,
+ if }i
+\backslash
+in
+\backslash
+{1,3
+\backslash
+}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+-19.39 & / & 9.985 & 
+\backslash
+text{,
+ if }i
+\backslash
+in
+\backslash
+{2,4
+\backslash
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{alignedat}
+\end_layout
+
+\begin_layout Plain Layout
+$ & cm
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+Nominal foothold & $^{C}p_{nom,i}$ &%
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+begin{array}{cc}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+left[
+\backslash
+phantom{-}19.39;
+\backslash
+phantom{-}11.985;0
+\backslash
+right] & 
+\backslash
+text{,
+ if }i=1
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+left[
+\backslash
+phantom{-}19.39;-11.985;0
+\backslash
+right] & 
+\backslash
+text{,
+ if }i=2
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+left[-19.39;
+\backslash
+phantom{-}11.985;0
+\backslash
+right] & 
+\backslash
+text{,
+ if }i=3
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+left[-19.39;-11.985;0
+\backslash
+right] & 
+\backslash
+text{,
+ if }i=4
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{array}$ & cm
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhbotn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{tabularx}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+RESULTS
+\end_layout
+
+\begin_layout Standard
+The experiments are conducted in Isaac Sim,
+ as shown in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Snapshots-showing-the"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+ A total of 100 target states are randomly sampled.
+ The target horizontal position components are independently sampled from uniform distributions,
+ 
+\begin_inset Formula $p^{x}_{d},p^{y}_{d}\sim\mathcal{U}(-1.5,1.5)\text{ m}$
+\end_inset
+
+,
+ while the target yaw angle is sampled from 
+\begin_inset Formula $\theta^{z}_{d}\sim\mathcal{U}(-\pi,\pi)\text{ rad}$
+\end_inset
+
+.
+ For each target,
+ the prescribed completion time (
+\begin_inset Formula $t_{f}$
+\end_inset
+
+) is determined based on the VLP completion time (
+\begin_inset Formula $t^{\mathrm{VLP}}_{f}$
+\end_inset
+
+).
+ Specifically,
+ the VLP completion time is rounded up to the next multiple of the gait period:
+\begin_inset Formula 
+\begin{equation}
+t_{f}=\mathrm{ceil}\left(\frac{t^{\mathrm{VLP}}_{f}}{T_{\mathrm{gait}}}\right)T_{\mathrm{gait}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide true
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+foreach 
+\backslash
+i in {0,...,1} {%
+\end_layout
+
+\begin_layout Plain Layout
+    
+\backslash
+resizebox{16cm}{!}{%
+\end_layout
+
+\begin_layout Plain Layout
+        
+\backslash
+foreach 
+\backslash
+j in {0,...,4} {%
+\end_layout
+
+\begin_layout Plain Layout
+            
+\backslash
+pgfmathtruncatemacro{
+\backslash
+k}{
+\backslash
+i*5+
+\backslash
+j}
+\end_layout
+
+\begin_layout Plain Layout
+            
+\backslash
+ifnum
+\backslash
+k<10
+\end_layout
+
+\begin_layout Plain Layout
+                
+\backslash
+includegraphics{../../Pictures/test/snapshot_nto_01/0
+\backslash
+k.pdf}%
+\end_layout
+
+\begin_layout Plain Layout
+            
+\backslash
+else
+\end_layout
+
+\begin_layout Plain Layout
+                
+\backslash
+includegraphics{../../Pictures/test/snapshot_nto_01/
+\backslash
+k.pdf}%
+\end_layout
+
+\begin_layout Plain Layout
+            
+\backslash
+fi
+\end_layout
+
+\begin_layout Plain Layout
+        }%
+\end_layout
+
+\begin_layout Plain Layout
+    }
+\end_layout
+
+\begin_layout Plain Layout
+}%
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Snapshots of the robot moving in simulation.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Snapshots-showing-the"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The same target states and prescribed completion times are used across all three strategies,
+ enabling a paired comparison of tracking performance while eliminating variations in target difficulty and prescribed completion time.
+ The results across all trials are summarized using the mean and standard deviation (
+\begin_inset Formula $\mu\pm\sigma$
+\end_inset
+
+) for each evaluation metric.
+\end_layout
+
+\begin_layout Standard
+The NTO problems are solved concurrently on an AMD Ryzen 9 3900X processor running Ubuntu 24.04.
+ The complete batch of 100 trials requires 28 min and 23 s of wall-clock time.
+ Since the trials are executed concurrently,
+ this duration does not represent the sum of the individual solve times.
+ The solve time for each trial ranges from 2 to 9 min,
+ with longer solve times generally associated with greater target distances.
+ This is primarily because greater target distances require more gait cycles,
+ resulting in larger optimization problems.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Horizontal-trajectory-of"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ shows the horizontal trajectories of the robot base together with the corresponding foothold locations,
+ providing an overview of the robot's motion under each strategy.
+ The quantitative tracking performance of the three motion-planning strategies is summarized in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "tab:Tracking-error-results"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Tracking-error-results"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ further illustrates the differences in mean tracking errors,
+ with error bars representing one standard deviation.
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "tab:Relative-Error-100"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ presents the relative tracking errors to facilitate a direct comparison between the strategies.
+ Finally,
+ 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Tracking-ssm,fig:Tracking-vel-limited,fig:Tracking-nto-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ show representative tracking results for SSMP,
+ VLP,
+ and NTO,
+ respectively.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename ../Pictures/xy_trajectory_ssmp.pdf
+	width 8cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+SSMP
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename ../Pictures/xy_trajectory_vlp.pdf
+	width 8cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+VLP
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename ../Pictures/xy_trajectory_nto.pdf
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+NTO
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Horizontal trajectory of the robot base and corresponding foothold locations.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Horizontal-trajectory-of"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide true
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Mean and standard deviation of tracking errors over 100 trials (
+\begin_inset Formula $\mu\pm\sigma$
+\end_inset
+
+)
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Tracking-error-results"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhtopn}{
+\backslash
+hhtop{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhmidn}{
+\backslash
+hhmid{----}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhbotn}{
+\backslash
+hhbot{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{tabularx}{16cm}{||C|C|C|C||}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhtopn
+\end_layout
+
+\begin_layout Plain Layout
+Metric & SSMP & VLP & NTO
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+mathrm{RMSE_{r}}$ (m) & $0.214
+\backslash
+pm0.104$ & $0.0608
+\backslash
+pm0.0296$ & $0.0345
+\backslash
+pm0.0263$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+lvert
+\backslash
+mathrm{FSE}_{r}
+\backslash
+rvert$ (m) & $0.301
+\backslash
+pm0.160$ & $0.132
+\backslash
+pm0.0756$ & $0.0601
+\backslash
+pm0.0728$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+mathrm{RMSE_{
+\backslash
+theta^{z}}}$ (deg) & $0.245
+\backslash
+pm0.535$ & $0.383
+\backslash
+pm0.318$ & $0.503
+\backslash
+pm0.571$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+lvert
+\backslash
+mathrm{FSE}_{
+\backslash
+theta^{z}}
+\backslash
+rvert$ (deg) & $0.00902
+\backslash
+pm0.000019$ & $0.014
+\backslash
+pm0.000004$ & $0.014
+\backslash
+pm0$
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhbotn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{tabularx}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../Pictures/rmse_fse_r_100.pdf
+	lyxscale 30
+	width 8cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../Pictures/rmse_fse_qz_100.pdf
+	lyxscale 30
+	width 8cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Comparison of mean tracking errors across 100 trials (error bars indicate 
+\begin_inset Formula $\pm1$
+\end_inset
+
+ standard deviation).
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Tracking-error-results"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative tracking errors over 100 trials
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Relative-Error-100"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhtopn}{
+\backslash
+hhtop{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhmidn}{
+\backslash
+hhmid{----}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+renewcommand{
+\backslash
+hhbotn}{
+\backslash
+hhbot{====}}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+begin{tabularx}{8cm}{||C|C|C|C||}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhtopn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+multirow{2}{*}{Metric} & 
+\backslash
+multicolumn{3}{c||}{Relative Error (
+\backslash
+%)}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhline{||~|---||} & VLP vs SSMP & NTO vs SSMP & NTO vs VLP
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+mathrm{RMSE}_{r}$ & -71.54 & -83.87 & -43.30
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+lvert
+\backslash
+mathrm{FSE}_{r}
+\backslash
+rvert$ & -56.22 & -80.04 & -54.40
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+mathrm{RMSE_{
+\backslash
+theta^{z}}}$ & 56.40 & 105.37 & 31.31
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhmidn
+\end_layout
+
+\begin_layout Plain Layout
+$
+\backslash
+lvert
+\backslash
+mathrm{FSE}_{
+\backslash
+theta^{z}}
+\backslash
+rvert$ & 55.24 & 55.38 & 0.09
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+hhbotn
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+end{tabularx}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+STATIC-STABILITY-MARGIN-BASED PLANNING
+\end_layout
+
+\begin_layout Standard
+SSMP exhibits relatively large horizontal position errors while maintaining accurate yaw tracking,
+ as shown in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Tracking-ssm"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+ The actual position visibly lags behind the reference trajectory,
+ and the tracking error increases as the motion progresses.
+ This observation is consistent with SSMP exhibiting the highest horizontal position RMSE (
+\begin_inset Formula $\mathrm{RMSE}_{r}$
+\end_inset
+
+) and absolute FSE (
+\begin_inset Formula $\lvert\mathrm{FSE}_{r}\rvert$
+\end_inset
+
+) among the three strategies,
+ as reported in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "tab:Tracking-error-results"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ and shown in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Tracking-error-results"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "range"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In contrast,
+ the actual yaw angle closely follows the reference throughout the motion.
+ This corresponds to the lowest yaw RMSE (
+\begin_inset Formula $\mathrm{RMSE_{\theta^{z}}}$
+\end_inset
+
+) and absolute FSE (
+\begin_inset Formula $\lvert\mathrm{FSE}_{\theta^{z}}\rvert$
+\end_inset
+
+) among the three strategies.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+foreach 
+\backslash
+i in {1,...,6} {%
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+scriptsize
+\backslash
+text{Trial 
+\backslash
+i}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+resizebox{16cm}{!}{%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/ssm_100/r_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/ssm_100/v_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/ssm_100/qz_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/ssm_100/wz_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+	}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Representative tracking results of SSMP.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Tracking-ssm"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+VELOCITY-LIMITED PLANNING
+\end_layout
+
+\begin_layout Standard
+VLP achieves substantially improved horizontal position tracking compared with SSMP,
+ as shown in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Tracking-vel-limited"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+ In most trials,
+ the actual trajectory closely follows the reference.
+ Quantitatively,
+ VLP reduces 
+\begin_inset Formula $\mathrm{RMSE}_{r}$
+\end_inset
+
+ by 71.54% and 
+\begin_inset Formula $\lvert\mathrm{FSE}_{r}\rvert$
+\end_inset
+
+ by 56.22% relative to SSMP.
+\end_layout
+
+\begin_layout Standard
+Although yaw tracking remains visually close to the reference,
+ the yaw errors increase relative to SSMP.
+ Specifically,
+ 
+\begin_inset Formula $\mathrm{RMSE_{\theta^{z}}}$
+\end_inset
+
+ increases by 56.40%,
+ while 
+\begin_inset Formula $\lvert\mathrm{FSE}_{\theta^{z}}\rvert$
+\end_inset
+
+ increases by 55.24%.
+ These results indicate a trade-off between horizontal position tracking accuracy and yaw tracking accuracy.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide true
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+foreach 
+\backslash
+i in {1,...,6} {%
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+scriptsize
+\backslash
+text{Trial 
+\backslash
+i}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+resizebox{16cm}{!}{%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/vlp_100/r_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/vlp_100/v_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/vlp_100/qz_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/vlp_100/wz_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+	}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Representative tracking results of VLP.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Tracking-vel-limited"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+NONLINEAR TRAJECTORY OPTIMIZATION
+\end_layout
+
+\begin_layout Standard
+The velocity profile generated by NTO differs qualitatively from those of the other two strategies,
+ as shown in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "fig:Tracking-nto-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+ Rather than following a trapezoidal-like velocity profile,
+ NTO produces a smoother profile in which velocity increases and decreases gradually,
+ resembling a quintic-spline trajectory.
+\end_layout
+
+\begin_layout Standard
+NTO achieves the best horizontal position tracking performance among the three strategies,
+ with the actual trajectory nearly coinciding with the reference.
+ Relative to SSMP,
+ NTO reduces 
+\begin_inset Formula $\mathrm{RMSE}_{r}$
+\end_inset
+
+ by 83.87% and 
+\begin_inset Formula $\lvert\mathrm{FSE}_{r}\rvert$
+\end_inset
+
+ by 80.04%.
+ Compared with VLP,
+ the corresponding reductions are 43.30% and 54.40%,
+ respectively.
+\end_layout
+
+\begin_layout Standard
+Although yaw tracking remains close to the reference,
+ NTO exhibits the highest yaw RMSE,
+ while its absolute yaw FSE remains comparable to those of the other strategies.
+ One possible explanation for the increased yaw RMSE is the coupling between the rotational DoF in the robot dynamics.
+ This coupling arises from the inertia tensor and the gyroscopic term (
+\begin_inset Formula $\omega\times I\omega$
+\end_inset
+
+).
+ Consequently,
+ roll and pitch deviations,
+ which are permitted within 
+\begin_inset Formula $\pm10^{\circ}$
+\end_inset
+
+ by the constraints in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:bound_roll,eq:bound_pitch"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+,
+ may contribute to yaw tracking errors.
+ This is particularly relevant because the controller regulates the base orientation as a whole,
+ as described in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "eq:st_ctrl_tau"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Overall,
+ NTO provides the best horizontal position tracking performance while maintaining comparable final yaw angle accuracy.
+ The relative tracking error comparisons across all 100 trials are summarized in 
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "tab:Relative-Error-100"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide true
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+centering
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+foreach 
+\backslash
+i in {1,...,6} {%
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+scriptsize
+\backslash
+text{Trial 
+\backslash
+i}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+	
+\backslash
+resizebox{
+\backslash
+textwidth}{!}{%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/nto_100/r_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/nto_100/v_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/nto_100/qz_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+		
+\backslash
+includegraphics{../../Pictures/test/nto_100/wz_00
+\backslash
+i}%
+\end_layout
+
+\begin_layout Plain Layout
+	}
+\backslash
+
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Representative tracking results of NTO.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Tracking-nto-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+CONCLUSION
+\end_layout
+
+\begin_layout Standard
+This paper presented a NTO formulation for point-to-point motion planning of a quadruped robot using a trot gait on flat terrain.
+ The proposed formulation jointly optimizes the CoM trajectory and foothold locations subject to single-rigid-body dynamics,
+ friction-cone constraints,
+ and leg-workspace constraints.
+ The resulting trajectories are generated offline and tracked online using a control framework consisting of inverse-dynamics control for the swing legs and whole-body control,
+ formulated as a quadratic program,
+ for the stance legs.
+\end_layout
+
+\begin_layout Standard
+Three motion-planning strategies were evaluated:
+ SSMP with a heuristic footstep planner,
+ VLP using the Ruckig jerk-limited trajectory library,
+ and the proposed NTO approach.
+ All three strategies were implemented and evaluated in simulation using a custom-designed quadruped robot in NVIDIA Isaac Sim.
+\end_layout
+
+\begin_layout Standard
+The evaluation involved randomly sampled target states,
+ with horizontal positions sampled from 
+\begin_inset Formula $p^{x}_{d},p^{y}_{d}\sim\mathcal{U}(-1.5,1.5)\text{ m}$
+\end_inset
+
+ and yaw angles from 
+\begin_inset Formula $\theta^{z}_{d}\sim\mathcal{U}(-\pi,\pi)\text{ rad}$
+\end_inset
+
+.
+ Tracking performance was evaluated using horizontal position and yaw angle errors,
+ quantified by their respective root mean square errors and absolute final state errors.
+\end_layout
+
+\begin_layout Standard
+Across the evaluations,
+ NTO achieved the lowest horizontal position tracking errors.
+ Compared with SSMP,
+ NTO reduced horizontal position RMSE by approximately 83.87% and absolute final position error by 80.04%.
+ Compared with VLP,
+ the corresponding reductions were 43.30% and 54.40%,
+ respectively.
+\end_layout
+
+\begin_layout Standard
+Regarding yaw tracking,
+ NTO exhibited a higher RMSE than the other two strategies,
+ with a mean approximately twice that of SSMP.
+ One possible explanation is the coupling between the rotational DoF,
+ which allows roll and pitch deviations to contribute to yaw tracking errors.
+ Nevertheless,
+ the yaw RMSE and absolute final yaw error remained small for all three strategies,
+ below 
+\begin_inset Formula $0.6^{\circ}$
+\end_inset
+
+ and 
+\begin_inset Formula $0.015^{\circ}$
+\end_inset
+
+,
+ respectively.
+ These results indicate that NTO improves horizontal position tracking while maintaining comparable final yaw accuracy.
+\end_layout
+
+\begin_layout Standard
+Overall,
+ the results demonstrate that jointly optimizing the CoM trajectory and foothold locations improves point-to-point tracking performance compared with the two baseline strategies.
+ The proposed NTO approach therefore provides an effective motion-planning strategy for point-to-point quadruped locomotion on flat terrain.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+btprint "btPrintCited"
+bibfiles "../references"
+options "jomac"
+encoding "default"
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document
