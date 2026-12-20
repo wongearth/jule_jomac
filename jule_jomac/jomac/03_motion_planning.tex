@@ -1,139 +1,34 @@
 \section{MOTION PLANNING STRATEGIES}
 
-This section describes three motion planning strategies in detail:
-static-stability-margin-based planning (SSMP), velocity-limited planning
-(VLP), and nonlinear trajectory optimization (NTO). The first two
-strategies serve as baselines against which the tracking performance
-of the proposed NTO is evaluated using the root mean squared error
-(RMSE) and absolute final state error ($|\mathrm{FSE}|$). For a trial
-consisting of $N$ time steps, these error metrics are defined as
-follows:
-\begin{align}
-\mathrm{RMSE} & =\sqrt{\frac{1}{N}\sum^{N-1}_{k=0}e^{2}_{k}}\\
-\left|\mathrm{FSE}\right| & =\left|e_{N-1}\right|
-\end{align}
-where $e_{k}$ is the tracking error at time step $k$. For horizontal
-position, the error at time step $k$ is $e_{k}=\lVert p^{xy}_{d,k}-p^{xy}_{k}\rVert$.
-For yaw, the error is $e_{k}=\theta^{z}_{d,k}-\theta^{z}_{k}$.
+% This section describes three motion planning strategies in detail:
+% static-stability-margin-based planning (SSMP), velocity-limited planning
+% (VLP), and nonlinear trajectory optimization (NTFPO). The first two
+% strategies serve as baselines against which the tracking performance
+% of the proposed NTFPO is evaluated using the root mean squared error
+% (RMSE) and absolute final state error ($|\mathrm{FSE}|$). For a trial
+% consisting of $N$ time steps, these error metrics are defined as
+% follows:
+% \begin{align}
+% \mathrm{RMSE} & =\sqrt{\frac{1}{N}\sum^{N-1}_{k=0}e^{2}_{k}}\\
+% \left|\mathrm{FSE}\right| & =\left|e_{N-1}\right|
+% \end{align}
+% where $e_{k}$ is the tracking error at time step $k$. For horizontal
+% position, the error at time step $k$ is $e_{k}=\lVert p^{xy}_{d,k}-p^{xy}_{k}\rVert$.
+% For yaw, the error is $e_{k}=\theta^{z}_{d,k}-\theta^{z}_{k}$.
 
-\subsection{STATIC-STABILITY-MARGIN-BASED PLANNING}
+This section presents the proposed nonlinear trajectory and foot placement optimization (NTFPO) strategy in detail, followed by two baseline methods used for comparative evaluation: static-stability-margin-based planning (SSMP) and velocity-limited planning (VLP) . 
 
-Main-body motion planning generates a smooth and stable trajectory
-for the robot\textquoteright s CoM. In static walking, a common strategy
-is to place the horizontal projection of the CoM near the centroid
-of the support polygon. The static stability margin is defined as
-the shortest distance from the CoM projection to the boundary of the
-support polygon \cite{Garcia2002}.
+\subsection{NONLINEAR TRAJECTORY AND FOOT PLACEMENT OPTIMIZATION}
 
-During dynamic gaits, a continuous support polygon may not be available
-because the robot can briefly enter a flight phase or be supported
-by only two legs. In these cases, a virtual support polygon can be
-constructed from a weighted average of the foot locations. The desired
-horizontal position of the robot base is computed as
-\begin{equation}
-p^{xy}_{d}=\frac{\sum^{4}_{i=1}w_{i}(\phi)p^{xy}_{i}}{\sum^{4}_{i=1}w_{i}(\phi)}\label{eq:pd_ssm}
-\end{equation}
-where $w_{i}(\phi)$ is a phase-dependent weighting function and $\phi$
-is the time-normalized gait phase. The weights bias the desired CoM
-position toward feet that provide secure support. A high weight is
-assigned during the stance phase ($0\leq\phi<\phi_{\mathrm{switch}}$)
-and a low weight during the swing phase ($\phi_{\mathrm{switch}}\leq\phi\leq1$).
-For trot gait with equal stance and swing time, the value of $\phi_{\mathrm{switch}}$
-is 0.5.
+The objective of NTFPO is to find a dynamically feasible CoM trajectory and foothold sequence for point-to-point locomotion. The planner models the robot as a single rigid body, assuming that the leg dynamics are negligible compared to the base dynamics. Under this assumption, the optimized trajectory remains dynamically consistent with the robot's rigid-body dynamics and can be accurately tracked by the downstream control framework.
 
-Common weighting functions include a piecewise-linear trapezoidal
-waveform \cite{Gehring2013} (\figref{Weight-Trapezoidal}) and an
-edge-rounded variant constructed using error functions \cite{Bledt2018}
-(solid line in \figref{Weight-Edge-Rounded-Trapezoidal}). In this
-paper, the edge-rounded trapezoidal waveform is approximated using
-a quintic spline blend, shown as the dashed line in \figref{Weight-Edge-Rounded-Trapezoidal}.
-This approximation provides smooth derivative continuity during gait
-transitions.
-
-\begin{figure*}
-\centering{}\subfloat[Trapezoidal waveform.\label{fig:Weight-Trapezoidal}]{\includegraphics[width=6.5cm]{../Pictures/ThirdParty/weight_trapezoidal}}\subfloat[Edge-rounded trapezoidal waveform.\label{fig:Weight-Edge-Rounded-Trapezoidal}]{\includegraphics[width=6.5cm]{../Pictures/ThirdParty/weight_smooth_square}}\caption{Examples of weight functions.}
-\end{figure*}
-
-SSMP must be combined with a footstep planner because it does not
-determine foot placement locations. A widely used heuristic footstep
-planner combines the modified Raibert heuristic \cite{Bledt2018}
-with a push-recovery term based on the capture-point concept \cite{Pratt2006}:
-\begin{multline}
-p^{xy}_{i,d}=p^{xy}_{\mathrm{nom},i}\\
-+\underset{\text{modified Raibert heuristic}}{\underbrace{\frac{v^{xy}_{\mathrm{nom},i,d}T_{s}}{2}}}+\underset{\text{push-recovery}}{\underbrace{\sqrt{\frac{p^{z}}{g}}\left(v^{xy}_{\mathrm{nom},i}-v^{xy}_{\mathrm{nom},i,d}\right)}}\label{eq:heuristic_footstep_planner}
-\end{multline}
-where $p_{\mathrm{nom},i}$ is the nominal foot position of leg $i$,
-and $T_{s}$ is the stance period. The push-recovery term adjusts
-the foot placement to compensate for deviations between the desired
-and actual nominal point velocities caused by external disturbances.
-The desired and actual nominal point velocities are given by
-\begin{align}
-v_{\mathrm{nom},i,d} & =v_{d}+\omega\times p_{\mathrm{nom},i}\\
-v_{\mathrm{nom},i} & =v+\omega\times p_{\mathrm{nom},i}
-\end{align}
-
-
-\subsection{VELOCITY-LIMITED PLANNING}
-
-VLP is a simple strategy that does not explicitly consider the static
-stability margin. This is appropriate for dynamic gaits, in which
-a continuous support polygon may not always exist. The method assumes
-that, if the base velocity is sufficiently low relative to the gait
-frequency, the feet can keep pace with the base and maintain stability
-during locomotion.
-
-The velocity-limited trajectory is generated using the Ruckig library
-\cite{berscheid2021jerk}. It generates jerk-limited trajectories
-that satisfy the specified maximum jerk, acceleration, and velocity
-constraints listed in \tabref{Jerk-limited-trajectory-paramete}.
-
-The maximum linear velocity is derived from the Raibert heuristic
-term in \eqref{heuristic_footstep_planner}, $v_{\mathrm{max}}=2s/T_{s}$,
-to avoid foot collisions. The largest allowable step length is set
-to $s=0.099\text{ m}$, and the swing duration is set to $T_{s}=0.25\text{ s}$,
-resulting in a maximum linear velocity of $v_{max}\approx0.79\text{ m/s}$.
-This velocity limit prevents foot collisions only when the angular
-velocity is small, since the footstep planner in \eqref{heuristic_footstep_planner}
-also depends on other terms.
-
-\begin{table}
-\caption{Jerk-limited trajectory parameters of VLP}\label{tab:Jerk-limited-trajectory-paramete}
-
-\renewcommand{\hhtopn}{\hhtop{====}}
-\renewcommand{\hhmidn}{\hhmid{----}}
-\renewcommand{\hhbotn}{\hhbot{====}}
-\centering
-\begin{tabularx}{8cm}{||C|c|c|c||}
-\hhtopn
-Parameter & Symbol & Value & Unit\\
-\hhmidn
-Max. linear velocity & $v_{\mathrm{max}}$ & $0.79$ & $\mathrm{m/s}$\\
-\hhmidn 
-Max. angular velocity & $\omega_{\mathrm{max}}$ & $90$ & $\mathrm{^{\circ}/s}$\\
-\hhmidn 
-Max. linear acceleration & $a_{\mathrm{max}}$ & $3\times v_{\mathrm{max}}$ & $\mathrm{m/s^{2}}$\\
-\hhmidn 
-Max. angular acceleration & $\alpha_{\mathrm{max}}$ & $3\times\omega_{\mathrm{max}}$ & $\mathrm{^{\circ}/s^{2}}$\\
-\hhmidn 
-Max. linear jerk & $\dot{a}_{\mathrm{max}}$ & $10\times a_{\mathrm{max}}$ & $\mathrm{m/s^{3}}$\\
-\hhmidn 
-Max. angular jerk & $\dot{\alpha}_{\mathrm{max}}$ & $10\times\alpha_{\mathrm{max}}$ & $\mathrm{\mathrm{^{\circ}/s^{3}}}$\\
-\hhbotn
-\end{tabularx}
-\end{table}
-
-
-\subsection{NONLINEAR TRAJECTORY OPTIMIZATION}
-
-The objective of NTO is to find a dynamically feasible center-of-mass (CoM) trajectory and foothold sequence for point-to-point locomotion. The planner models the robot as a single rigid body, assuming that the leg dynamics are negligible compared to the base dynamics. Under this assumption, the optimized trajectory remains dynamically consistent with the robot's rigid-body dynamics and can be accurately tracked by the downstream control framework.
-
-To formulate the trajectory optimization as a finite-dimensional nonlinear program (NLP) via direct transcription, the continuous time horizon is discretized into $N$ equally spaced time steps with a fixed sampling interval $\Delta T$:
+Targeting short-distance point-to-point locomotion over a prescribed time horizon, we formulate the trajectory optimization problem as a finite-dimensional nonlinear program (NLP) using direct transcription, discretizing the continuous time horizon into $N$ equally spaced nodes with a fixed sampling interval $\Delta T$:
 \begin{align}
 N &= N_{\mathrm{pre}} + N_{\mathrm{gait}} \times N_{c} + N_{\mathrm{post}}
 \end{align}
 where $N_{c}$ is the total number of gait cycles, and $N_{\mathrm{gait}} = T_{\mathrm{gait}}/\Delta T$ represents the number of discrete time steps within a single gait period $T_{\mathrm{gait}}$. Both $N_{\mathrm{pre}}$ and $N_{\mathrm{post}}$ are set to $N_{\mathrm{gait}}/2$, establishing a four-legged stance resting buffer before and after the point-to-point motion to ensure smooth momentum transitions. Consequently, the terminal state constraints are enforced starting at index $N_{\mathrm{stop}} = N - N_{\mathrm{post}}$. For a trot gait discretized at $25\text{ steps/cycle}$, the resulting contact schedule is illustrated in \figref{Trot-gait-graph;}.
 
-\begin{figure}
+\begin{figure}[!htbp]
 \centering{}\includegraphics[width=6.5cm]{../Pictures/trot_gait}\caption{Trot gait diagram. Filled blocks indicate the stance phases of the
 left front (LF), right front (RF), left hind (LH), and right hind
 (RH) legs, respectively. Unfilled blocks indicate the swing phases.}\label{fig:Trot-gait-graph;}
@@ -198,24 +93,25 @@ f^{z}_{\mathrm{min}} & \leq & f^{z}_{i} & \leq & f^{z}_{\mathrm{max}}\label{eq:b
 \end{alignat}
 \end{subequations}
 
-The objective (\ref{eq:nto_cost}) penalizes the GRFs and their rate
-of change over the trajectory. Here, $p_{h,i}$ denotes the position
-of leg $i$\textquoteright s HFE joint, and $p_{f,i/h}=p_{f,i}-p_{h,i}$
-denotes the foothold position relative to that joint. \Eqref{rbd_model_p,rbd_model_w}
-gives the single rigid-body dynamics. The constraints in \eqref{bound_roll,bound_pitch}
-limit the robot\textquoteright s roll and pitch angles, while \eqref{bound_ph_z}
-prevents the knee from hitting the ground when the upper leg link
-approaches a vertical position. \Eqref{friction_cone} imposes the
-friction-cone constraint. \Eqref{p_ih_xy_tan_q} limits the foothold
-position relative to the hip to a cone with a half-angle of $\phi$,
-maintaining a favorable leg posture. Finally, \eqref{box_limit_x}
-constrains the foothold position relative to the hip within a bounding
-box in the yaw-aligned frame $\{C\}$, which is rotated only about
-the world z-axis and prevents leg collisions. More complex collision-prevention
-algorithms could allow a wider leg workspace, but their solve times
-are impractical for this application, so a simple box constraint is
-used. The constraints from \eqref{bound_ph_z} through \eqref{box_limit_y}
-apply only to stance legs; the GRFs for swing legs are set to zero.
+% The objective \eqref{nto_cost} penalizes the GRFs and their rate
+% of change over the trajectory. Here, $p_{h,i}$ denotes the position
+% of leg $i$\textquoteright s HFE joint, and $p_{f,i/h}=p_{f,i}-p_{h,i}$ denotes the foothold position relative to that joint. \Eqref{rbd_model_p,rbd_model_w}
+% gives the single rigid-body dynamics. The constraints in inequalities~\ref{eq:bound_roll} and \ref{eq:bound_pitch}
+% limit the robot\textquoteright s roll and pitch angles, which the constraint~\ref{eq:bound_ph_z} prevents the knee from hitting the ground when the upper leg link approaches a vertical position. \Eqref{friction_cone} imposes the friction-cone constraint. The constraint~\ref{eq:p_ih_xy_tan_q} limits the foothold position relative to the hip to a cone with a half-angle of $\phi$,
+% maintaining a favorable leg posture. Finally, \eqref{box_limit_x}
+% constrains the foothold position relative to the hip within a bounding
+% box in the yaw-aligned frame $\{C\}$, which is rotated only about
+% the world z-axis and prevents leg collisions. More complex collision-prevention
+% algorithms could allow a wider leg workspace, but their solve times
+% are impractical for this application, so a simple box constraint is
+% used. The constraints from \eqref{bound_ph_z} through \eqref{box_limit_y}
+% apply only to stance legs; the GRFs for swing legs are set to zero.
+
+The objective (\ref{eq:nto_cost}) penalizes the GRFs and their rate of change over the trajectory. Here, $p_{h,i}$ denotes the position of leg $i$\textquoteright s HFE joint, and $p_{f,i/h}=p_{f,i}-p_{h,i}$ denotes the foothold position relative to that joint. Constraints in (\ref{eq:rbd_model_p}) and (\ref{eq:rbd_model_w}) give the single rigid-body dynamics. 
+The bounds in (\ref{eq:bound_roll}) and (\ref{eq:bound_pitch}) limit the robot\textquoteright s roll and pitch angles, while constraint (\ref{eq:bound_ph_z}) prevents the knee from hitting the ground when the upper leg link approaches a vertical position. 
+The inequality~(\ref{eq:friction_cone}) imposes the friction-cone constraint. Constraint~(\ref{eq:p_ih_xy_tan_q}) limits the foothold position relative to the hip to a cone with a half-angle of $\phi$, maintaining a favorable leg posture. 
+Finally, the box constraints in (\ref{eq:box_limit_x}) and (\ref{eq:box_limit_y}) restrict the foothold position relative to the hip within a bounding box in the yaw-aligned frame $\{C\}$---which is rotated only about the world $z$-axis---to prevent leg collisions. 
+More complex collision-prevention algorithms could allow a wider leg workspace, but their solve times are impractical for this application; therefore, a simple box constraint is used.  Constraints (\ref{eq:bound_ph_z}) through (\ref{eq:box_limit_y}) apply only to stance legs, while the GRFs for swing legs are set to zero.
 
 The constraints that dictate point-to-point motion are set as follows:
 \begin{equation}
@@ -246,10 +142,10 @@ p^{xy}_{f,i,N_{c}} & =\left[\begin{array}{ccc}
 p^{z}_{f,i,n} & =0,\quad\forall n\in\left\{ 1,\ldots,N_{c}\right\} 
 \end{align}
 
-A summary of the optimization problem parameters is shown in \tabref{NTO-problem-parameters}.
+A summary of the optimization problem parameters is shown in \tabref{NTFPO-problem-parameters}.
 
 \begin{table*}
-\caption{NTO parameters}\label{tab:NTO-problem-parameters}
+\caption{NTFPO parameters}\label{tab:NTFPO-problem-parameters}
 
 \renewcommand{\hhtopn}{\hhtop{====}}
 \renewcommand{\hhmidn}{\hhmid{----}}
@@ -299,3 +195,76 @@ $\begin{array}{cc}
 \hhbotn
 \end{tabularx}
 \end{table*}
+
+
+Once the offline nonlinear trajectory optimization converges, only the kinematic and timing references are extracted and passed to the higher-bandwidth ($500\text{ Hz}$) online control framework described in Section~\ref{sec:WBC}. Specifically, the optimized center-of-mass (CoM) pose, velocity, and spatial acceleration trajectories---resampled from the $50\text{ Hz}$ optimization grid to $500\text{ Hz}$ via linear interpolation---are supplied to the stance-leg QP-based WBC, while the discrete foothold locations and phase-timing schedule guide the swing-leg inverse dynamics controller. Crucially, the ground reaction forces (GRFs) computed during the offline optimization are \emph{not} fed forward into the online controller. Instead, the WBC recalculates the optimal stance-leg GRFs in real time using immediate state and contact feedback. This decoupling is essential to maintain balance and tracking accuracy in the presence of local uncertainties---such as unmodeled leg inertia, minor contact timing mismatches, or external disturbances---that the offline global planner cannot foresee.
+
+\subsection{STATIC-STABILITY-MARGIN-BASED PLANNING} \label{sec:SSMP}
+
+In static-stability-margin-based planning (SSMP), locomotion alternates between stepping the feet toward the goal and shifting the robot's CoM to maintain balance. Because SSMP itself does not determine foothold locations, it is paired with a footstep planner. A widely used heuristic footstep planner combines the modified Raibert heuristic \cite{Bledt2018} with a capture-point-based push-recovery term \cite{Pratt2006}:
+\begin{multline}
+p^{xy}_{i,d}=p^{xy}_{\mathrm{nom},i}\\
++\underset{\text{modified Raibert heuristic}}{\underbrace{\frac{v^{xy}_{\mathrm{nom},i,d}T_{s}}{2}}}+\underset{\text{push-recovery}}{\underbrace{\sqrt{\frac{p^{z}}{g}}\left(v^{xy}_{\mathrm{nom},i}-v^{xy}_{\mathrm{nom},i,d}\right)}}\label{eq:heuristic_footstep_planner}
+\end{multline}
+where $p_{\mathrm{nom},i}$ is the nominal foot position of leg $i$, and $T_{s}$ is the stance period. The push-recovery term adjusts foot placement to compensate for deviations between the desired and actual nominal-point velocities caused by external disturbances, given by
+\begin{align}
+v_{\mathrm{nom},i,d} & =v_{d}+\omega\times p_{\mathrm{nom},i},\\
+v_{\mathrm{nom},i} & =v+\omega\times p_{\mathrm{nom},i}.
+\end{align}
+
+Given the active stance feet, the main-body motion planner computes a reference horizontal trajectory for the CoM. In static walking, the support polygon is the convex hull of the horizontal projections of all feet in contact with the ground, and the CoM projection is guided toward its centroid to maximize the static stability margin---defined as the shortest distance from the horizontal CoM projection to the boundary of the support polygon \cite{Garcia2002}.
+
+During dynamic gaits, a continuous multi-foot support polygon may not exist because the robot can briefly enter a flight phase or be supported by only two legs. In these cases, a virtual support polygon is constructed from the active and upcoming stance-foot locations, and the desired horizontal base position is computed as a weighted average of these foot positions:
+\begin{equation}
+p^{xy}_{d}=\frac{\sum^{4}_{i=1}w_{i}(\phi)p^{xy}_{i}}{\sum^{4}_{i=1}w_{i}(\phi)}\label{eq:pd_ssm}
+\end{equation}
+where $w_{i}(\phi)$ is a phase-dependent weighting function and $\phi$ is the time-normalized gait phase. The weights bias the desired CoM position toward feet providing secure support: a high weight is assigned during stance ($0\leq\phi<\phi_{\mathrm{switch}}$) and a low weight during swing ($\phi_{\mathrm{switch}}\leq\phi\leq1$). For a trot gait with equal stance and swing durations, $\phi_{\mathrm{switch}}=0.5$.
+
+Common weighting functions include a piecewise-linear trapezoidal waveform \cite{Gehring2013} (\figref{Weight-Trapezoidal}) and an edge-rounded variant constructed using error functions \cite{Bledt2018} (solid line in \figref{Weight-Edge-Rounded-Trapezoidal}). In this paper, the edge-rounded trapezoidal waveform is approximated with a quintic spline blend (dashed line in \figref{Weight-Edge-Rounded-Trapezoidal}), providing smooth derivative continuity during gait transitions.
+
+% \begin{figure*}
+% \centering{}\subfloat[Trapezoidal waveform.\label{fig:Weight-Trapezoidal}]{\includegraphics[width=6.5cm]{.././Pictures/weight_trapezoidal}}\subfloat[Edge-rounded trapezoidal waveform.\label{fig:Weight-Edge-Rounded-Trapezoidal}]{\includegraphics[width=6.5cm]{.././Pictures/weight_smooth_square}}\caption{Examples of weight functions.}
+% \end{figure*}
+
+\begin{figure}[!t]
+\centering
+\subfloat[Trapezoidal waveform.\label{fig:Weight-Trapezoidal}]{\includegraphics[width=0.8\columnwidth]{.././Pictures/weight_trapezoidal}}\par\smallskip
+\subfloat[Edge-rounded trapezoidal waveform.\label{fig:Weight-Edge-Rounded-Trapezoidal}]{\includegraphics[width=0.8\columnwidth]{.././Pictures/weight_smooth_square}}
+\caption{Examples of weight functions.}
+\end{figure}
+
+\subsection{VELOCITY-LIMITED PLANNING} \label{sec:VLP}
+
+Velocity-Limited Planning (VLP) is a heuristic-based strategy that guides the robot toward a target pose without explicitly enforcing a static stability margin, making it suitable for dynamic gaits in which a continuous support polygon may not exist. Instead, it assumes that if the base velocity remains sufficiently low relative to the gait frequency, the legs---controlled by the heuristic footstep planner in \eqref{heuristic_footstep_planner}---can keep pace with the base and maintain stability.
+
+To drive the base from its initial state to the desired goal position and yaw angle, the reference trajectory is generated using the Ruckig library \cite{berscheid2021jerk}. Ruckig computes jerk-limited point-to-point trajectories that satisfy the maximum velocity, acceleration, and jerk constraints listed in \tabref{Jerk-limited-trajectory-paramete}. By default, Ruckig produces time-optimal trajectories that reach the target in the minimum feasible duration; to enforce a prescribed completion time $T_{f}$ (provided $T_{f}$ is not shorter than this minimum feasible time), the trajectory duration is constrained to match $T_{f}$ while keeping all kinematic limits satisfied.
+
+The maximum linear velocity is derived from the Raibert heuristic term in \eqref{heuristic_footstep_planner} as $v_{\mathrm{max}}=2s/T_{s}$ to avoid foot collisions. With a maximum allowable step length of $s=0.099\text{ m}$ and a swing duration of $T_{s}=0.25\text{ s}$, this yields $v_{\mathrm{max}}\approx0.79\text{ m/s}$. Note that this velocity bound prevents foot collisions only when the angular velocity is small, since the footstep planner in \eqref{heuristic_footstep_planner} also depends on rotational and push-recovery terms.
+
+\begin{table}
+\caption{Jerk-limited trajectory parameters of VLP}\label{tab:Jerk-limited-trajectory-paramete}
+
+\renewcommand{\hhtopn}{\hhtop{====}}
+\renewcommand{\hhmidn}{\hhmid{----}}
+\renewcommand{\hhbotn}{\hhbot{====}}
+\centering
+\begin{tabularx}{8cm}{||C|c|c|c||}
+\hhtopn
+Parameter & Symbol & Value & Unit\\
+\hhmidn
+Max. linear velocity & $v_{\mathrm{max}}$ & $0.79$ & $\mathrm{m/s}$\\
+\hhmidn 
+Max. angular velocity & $\omega_{\mathrm{max}}$ & $90$ & $\mathrm{^{\circ}/s}$\\
+\hhmidn 
+Max. linear acceleration & $a_{\mathrm{max}}$ & $3\times v_{\mathrm{max}}$ & $\mathrm{m/s^{2}}$\\
+\hhmidn 
+Max. angular acceleration & $\alpha_{\mathrm{max}}$ & $3\times\omega_{\mathrm{max}}$ & $\mathrm{^{\circ}/s^{2}}$\\
+\hhmidn 
+Max. linear jerk & $\dot{a}_{\mathrm{max}}$ & $10\times a_{\mathrm{max}}$ & $\mathrm{m/s^{3}}$\\
+\hhmidn 
+Max. angular jerk & $\dot{\alpha}_{\mathrm{max}}$ & $10\times\alpha_{\mathrm{max}}$ & $\mathrm{\mathrm{^{\circ}/s^{3}}}$\\
+\hhbotn
+\end{tabularx}
+\end{table}
+
+

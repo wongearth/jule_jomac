@@ -1,0 +1,35 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{xurl}
+
+\AtBeginDocument{\let\figref\Figref}
+\AtBeginDocument{\let\tabref\Tabref}
+
+\DeclareMathOperator{\diag}{diag}
+
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\hhtop}[1]{\hhline{|t:#1:t|}}
+\newcommand{\hhmid}[1]{\hhline{||#1||}}
+\newcommand{\hhbot}[1]{\hhline{|b:#1:b|}}
+
+\newcommand{\hhtopn}{\hhtop{==}}
+\newcommand{\hhmidn}{\hhmid{--}}
+\newcommand{\hhbotn}{\hhbot{==}}
+
+\usepackage{pgffor}
+
+\newref{subsec}{%
+    name   = {section~},
+    names  = {sections~},
+    Name   = {Section~},
+    Names  = {Sections~},
+	refcmd = {\ref{#1}}
+}
+
+\ifdefined\showcaptionsetup
+ % Caption package is used. Advise subfig not to load it again.
+ \PassOptionsToPackage{caption=false}{subfig}
+\fi
+\usepackage{subfig}

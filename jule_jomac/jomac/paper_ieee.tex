@@ -1,0 +1,73 @@
+\documentclass{IEEEojcsys}
+
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage[latin9]{inputenc}
+\usepackage{color,array}
+\usepackage{refstyle}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+
+
+
+\jvol{00}
+\jnum{XX}
+\paper{1234567}
+\pubyear{2021}
+\receiveddate{XX September 2027}
+\accepteddate{XX October 2021}
+\publisheddate{XX November 2021}
+\currentdate{XX November 2021}
+\doiinfo{OJCSYS.2021.Doi Number}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setcounter{page}{1}
+
+\makeatletter
+\makeatother
+\input{setting_ieee.tex}
+
+\begin{document}
+\sptitle{Research}
+
+
+\title{Optimal Trajectory and Foot Placement Planning and Control of Quadruped Robots for Point-to-Point Motion with Prescribed Time}
+
+\editor{This paper was recommended by Associate Editor F. A. Author.}
+
+\author{P. SHINONAWANIK\affilmark{1}}
+
+\author{T. WONGRATANAPHISAN\affilmark{2}}
+
+
+\affil{Department of Mechanical Engineering, Graduate School, Chiang Mai University, Chiang Mai 50200, Thailand} 
+\affil{Department of Mechanical Engineering, Chiang Mai University, Chiang Mai 50200, Thailand} 
+
+\corresp{CORRESPONDING AUTHOR: T. Wongratanaphisan (e-mail: \href{mailto:theeraphong.wong@cmu.ac.th}{theeraphong.wong@cmu.ac.th})}
+\authornote{This work was supported by the  ....}
+
+\markboth{PREPARATION OF PAPERS FOR IEEE OPEN JOURNAL OF CONTROL SYSTEMS}{P. SHINONAWANIK {\itshape ET AL}.}
+
+\input{00_abstract.tex}
+
+\begin{IEEEkeywords}
+quadruped robot, nonlinear trajectory optimization, point-to-point locomotion, whole-body control, motion planning.
+\end{IEEEkeywords}
+
+\maketitle
+
+\input{01_introduction.tex}
+\input{02_robot_model.tex}
+\input{03_motion_planning.tex}
+\input{04_results.tex}
+\input{05_conclusions.tex}
+
+% \section*{ACKNOWLEDGMENT}
+% We  thank  A,  B,  and  C.  This  work  was  supported  in  part  by  a grant from XYZ.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references}
+
+\end{document}

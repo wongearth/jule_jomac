@@ -2,10 +2,7 @@
 
 \subsection{QUADRUPED ROBOT MODEL}\label{subsec:QUADRUPED-ROBOT-MODEL}
 
-The quadruped robot is modeled in NVIDIA Isaac Sim (v5.1.0) \cite{NVIDIA_Isaac_Sim}.
-The robot (\figref{Quadruped-Robot}) is a custom design inspired
-by the MIT Mini Cheetah platform \cite{Katz2019}. It consists of
-four identical legs, each with 3-DoF actuated by quasi-direct drive
+In this study, the quadruped robot (\figref{Quadruped-Robot}) is a custom design inspired by the MIT Mini Cheetah platform \cite{Katz2019}. It consists of four identical legs, each with 3-DoF actuated by quasi-direct drive
 actuators. The total robot mass is 11.272 kg, comprising a 5.104 kg
 base and four legs of 1.542 kg each. In each leg (\figref{Mechanical-Leg-1}),
 all three actuators are mounted near the hip, close to the base, resulting
@@ -18,15 +15,15 @@ joints have ranges of motion of $\pm90^{\circ}$, $\pm180^{\circ}$,
 and $\pm155^{\circ}$, respectively. The robot parameters are listed
 in \tabref{Quadruped-Robot-Params}.<<<???
 
-\begin{figure*}[!htp]
-\centering{}\includegraphics[width=12cm]{../Pictures/quad_robot_paper}\caption{Quadruped robot.}\label{fig:Quadruped-Robot}
+\begin{figure*}[!htbp]
+\centering{}\includegraphics[width=12cm]{.././Pictures/quad_robot_paper}\caption{Quadruped robot.}\label{fig:Quadruped-Robot}
 \end{figure*}
 
-\begin{figure}[!htp]
-\centering{}\includegraphics[width=7cm]{../Pictures/QuadRobot_Leg}\caption{Mechanical leg.}\label{fig:Mechanical-Leg-1}
+\begin{figure}[!htbp]
+\centering{}\includegraphics[width=7cm]{.././Pictures/QuadRobot_Leg}\caption{Mechanical leg.}\label{fig:Mechanical-Leg-1}
 \end{figure}
 
-\begin{table}
+\begin{table}[!htbp]
 \caption{Quadruped robot parameters}\label{tab:Quadruped-Robot-Params}
 \renewcommand{\hhtopn}{\hhtop{====}}
 \renewcommand{\hhmidn}{\hhmid{----}}
@@ -55,7 +52,6 @@ in \tabref{Quadruped-Robot-Params}.<<<???
 
 
 \subsection{MOTION CONTROL}\label{sec:Motion-Control}
-
 The motion control framework consists of two components: an inverse-dynamics swing-leg controller that tracks desired foot trajectories, and a quadratic-programming-based whole-body stance-leg controller that regulates base motion. The robot dynamics is approximated by the single rigid-body model
 expressed in inertial frame $\{I\}$:
 \begin{multline}
@@ -83,7 +79,7 @@ inertia matrix about the CoM, $g=[0;0;-9.81]\text{ m/s}^{2}$ is the
 gravitational acceleration vector, and $I_{3}\in\mathbb{R}^{3\times3}$
 is the identity matrix. The vector $p\in\mathbb{R}^{3}$ is the CoM
 linear position, $\omega\in\mathbb{R}^{3}$ is the angular velocity,
-$f_{i}\in\mathbb{R}^{3}$ is the GRF of leg $i$, $r_{i}\in\mathbb{R}^{3}$
+$f_{i}\in\mathbb{R}^{3}$ is the ground reaction force (GRF) of leg $i$, $r_{i}\in\mathbb{R}^{3}$
 is the vector from the robot CoM to contact point $i$, and $\left[\cdotp\times\right]$
 denotes the skew-symmetric matrix operator.
 
@@ -93,12 +89,14 @@ The motion generator receives the desired CoM pose $\mathcal{P}_{d}=[p_{d};\thet
 twist $\mathcal{V}_{d}=[v_{d};\omega_{d}]$, spatial acceleration
 $\mathcal{A}_{d}=[a_{d};\alpha_{d}]$, and foothold position $p_{f,i,d}\in\mathbb{R}^{3}$
 for leg $i\in\{1,\ldots,4\}$ from a nonlinear trajectory optimization
-planner, and resamples the desired CoM motion to the same sampling
-rate as the simulator (500 Hz) using linear interpolation.
+planner, 
+% and resamples the desired CoM motion to the same sampling rate as the simulator (500 Hz) using linear interpolation.
+and resamples the desired CoM motion using linear interpolation.
+
 
 \begin{figure*}
 \begin{centering}
-\includegraphics[width=16cm]{../Pictures/control_framework}
+\includegraphics[width=16cm]{.././Pictures/control_framework}
 \par\end{centering}
 \caption{Control architecture.}\label{fig:Control-Architecture}
 \end{figure*}
@@ -118,7 +116,7 @@ contact state of each foot.
 
 \begin{figure}
 \begin{centering}
-\includegraphics[width=6.5cm]{../Pictures/foot_traj}
+\includegraphics[width=0.65\columnwidth]{.././Pictures/foot_traj}
 \par\end{centering}
 \caption{Foot position trajectory.}\label{fig:Foot-position-trajectory}
 \end{figure}
@@ -145,7 +143,7 @@ represented in the robot base frame $\{B\}$ (\figref{Quadruped-Robot}),
 $q_{i}\in\mathbb{R}^{3}$ is joint angle vector, while $^{B}p_{i}\in\mathbb{R}^{3}$
 represents the foot position in Cartesian coordinates expressed in
 $\{B\}$, $(\cdot)_{d}$ denotes the desired state. The dynamic terms
-of the leg model can be computed using a rigid-body dynamics algorithm
+of the leg model are computed using a rigid-body dynamics algorithm
 \cite{Featherstone2008}.
 
 The leg must exhibit a fast dynamic response with low overshoot; therefore,
@@ -157,12 +155,9 @@ k_{p}=\omega^{2}_{n,d},k_{v}=2\zeta\omega_{n,d}\label{eq:kp_kv_id_control}
 \end{equation}
 
 
-\subsection{STANCE LEG CONTROL}
+\subsection{STANCE LEG CONTROL} \label{sec:WBC}
 
-Stance leg control employs WBC to compute optimal GRFs that regulate
-the robot base motion. The WBC formulates a quadratic optimization
-problem based on the single rigid-body model \cite{Gehring2013},
-which is solved using OSQP \cite{Stellato2020}.
+Stance leg control employs Whole Body Control (WBC) to compute optimal GRFs that regulate the robot base motion. The WBC formulates a quadratic optimization problem based on the single rigid-body model \cite{Gehring2013}, which is solved using OSQP \cite{Stellato2020}.
 
 The desired generalized wrench $\mathcal{F}_{d}=\left[f_{d};\tau_{d}\right]\in\mathbb{R}^{6}$
 is computed using inverse dynamics control to track the target base
@@ -197,7 +192,7 @@ and rate of force change, respectively. $f^{z}_{\mathrm{min}}$ and
 $f^{z}_{\mathrm{max}}$ are the minimum and maximum vertical forces,
 $\mu$ is the friction coefficient, and $\left(\cdot\right)^{x,y,z}$
 represents the $x$-, $y$-, $z$-component of a vector. The optimization
-parameters are shown in \tabref{WBC-parameters}.
+parameters are summarized in \tabref{WBC-parameters}.
 
 With the first term ($L_{x}$) in the cost function (\ref{eq:wbc_cost}),
 the WBC computes the optimal GRFs that best match the desired generalized
@@ -375,7 +370,7 @@ c_{i,k-1} & \text{otherwise}
 function of \eqref{contact-probability} evaluated with $f_{0}=12.5$
 N and $k_{c}=0.4$.
 
-\begin{figure}
-\centering{}\includegraphics[width=6.5cm]{../Pictures/ContactProbability}\caption{Contact probability function.}\label{fig:Contact-Probability-Function}
+\begin{figure}[!htbp]
+\centering{}\includegraphics[width=0.65\columnwidth]{.././Pictures/ContactProbability}\caption{Contact probability function.}\label{fig:Contact-Probability-Function}
 \end{figure}
 

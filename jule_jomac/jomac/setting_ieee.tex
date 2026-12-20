@@ -1,0 +1,72 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands (IEEE).
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{hhline}
+\usepackage{pgffor}
+
+\usepackage{xstring} % Used to convert === to --- and strip outer || automatically
+
+
+% 1. Load refstyle (this is what LyX loaded automatically in JoMaC!)
+\usepackage{refstyle}
+
+% 2. Configure IEEE formatting:
+%    - \figref{...} -> Fig. 1    | \Figref{...} -> Figure 1
+%    - \tabref{...} -> Table 1   | \Tabref{...} -> Table 1
+%    - \eqref{...}  -> (1)       | \Eqref{...}  -> Equation (1)
+\newref{fig}{%
+    name   = {Fig.~},
+    names  = {Figs.~},
+    Name   = {Fig~},
+    Names  = {Figs~},
+    refcmd = {\ref{#1}}
+}
+\newref{tab}{%
+    name   = {Table~},
+    names  = {Tables~},
+    Name   = {Table~},
+    Names  = {Tables~},
+    refcmd = {\ref{#1}}
+}
+\newref{eq}{%
+    name   = {},
+    names  = {},
+    Name   = {Equation~},
+    Names  = {Equations~},
+    refcmd = {(\ref{#1})}
+}
+\newref{subsec}{%
+    name   = {Section~},
+    names  = {Sections~},
+    Name   = {Section~},
+    Names  = {Sections~},
+    refcmd = {\ref{#1}}
+}
+
+
+
+
+% \AtBeginDocument{\let\figref\Figref}
+% \AtBeginDocument{\let\tabref\Tabref}
+
+% 4. Math operator
+\DeclareMathOperator{\diag}{diag}
+
+% 5. Single-line table rules (matching your JoMaC macros without double lines)
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\hhtop}[1]{\hhline{#1}}
+\newcommand{\hhmid}[1]{\hhline{#1}}
+\newcommand{\hhbot}[1]{\hhline{#1}}
+
+\newcommand{\hhtopn}{\hhtop{-}}
+\newcommand{\hhmidn}{\hhmid{-}}
+\newcommand{\hhbotn}{\hhbot{-}}
+
+\usepackage{colortbl}
+\AtBeginEnvironment{table}{\setlength{\doublerulesep}{0pt}\arrayrulecolor{black}}
+
+% 6. Subfigures (IEEE-safe)
+\PassOptionsToPackage{caption=false}{subfig}
+\usepackage{subfig}
