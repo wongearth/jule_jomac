@@ -9,11 +9,11 @@ all three actuators are mounted near the hip, close to the base, resulting
 in low distal-link inertia. Consequently, the swinging-leg dynamics
 have a relatively small influence on the overall robot dynamics, supporting
 the use of the single rigid-body approximation in the planning and
-control framework presented in this paper. ???>>>The hip abduction/adduction
+control framework presented in this paper. The hip abduction/adduction
 (HAA), hip flexion/extension (HFE), and knee flexion/extension (KFE)
 joints have ranges of motion of $\pm90^{\circ}$, $\pm180^{\circ}$,
 and $\pm155^{\circ}$, respectively. The robot parameters are listed
-in \tabref{Quadruped-Robot-Params}.<<<???
+in \tabref{Quadruped-Robot-Params}.
 
 \begin{figure*}[!htbp]
 \centering{}\includegraphics[width=12cm]{.././Pictures/quad_robot_paper}\caption{Quadruped robot.}\label{fig:Quadruped-Robot}
@@ -39,15 +39,20 @@ in \tabref{Quadruped-Robot-Params}.<<<???
 \multicolumn{2}{c}{Hip mass} & 0.617 & kg\\
 % \hhmidn
 \multicolumn{2}{c}{HAA to HFE offset} & 7.135 & cm\\
-\hhmidn
-\multirow{2}{*}{Upper link} & Mass & 0.808 & kg\\
-		%  \hhline{~|---||} & Length & 20.85 & cm\\
-		  & Length & 20.85 & cm\\
-		  \hhline{-|---||}
+\multicolumn{2}{c}{Upper link mass} & 0.808 & kg\\
+\multicolumn{2}{c}{Upper link length} & 20.85 & cm\\
+\multicolumn{2}{c}{Lower link mass} & 0.117 & kg\\
+\multicolumn{2}{c}{Lower link length} & 20.85 & cm\\
+
 % \hhmidn
-\multirow{2}{*}{Lower link} & Mass & 0.117 & kg\\
-		  & Length & 20.85 & cm\\
-		  \hhline{-|---||}
+% \multirow{2}{*}{Upper link} & Mass & 0.808 & kg\\
+% 		%  \hhline{~|---||} & Length & 20.85 & cm\\
+% 		  & Length & 20.85 & cm\\
+% 		  \hhline{-|---||}
+% % \hhmidn
+% \multirow{2}{*}{Lower link} & Mass & 0.117 & kg\\
+% 		  & Length & 20.85 & cm\\
+% 		  \hhline{-|---||}
 % \hhmidn
 \multicolumn{2}{c}{Foot diameter} & 4 & cm\\
 % \hhbotn
@@ -227,7 +232,7 @@ the joint torque commands are computed as follows:
 \renewcommand{\hhbotn}{\hhbot{===}}
 \centering
 % \begin{tabularx}{16cm}{||C|c|C||}
-\begin{tabularx}{16cm}{CcC}
+\begin{tabularx}{14cm}{CcC}
 \hhmidn
 % \hhtopn
 Parameter & Symbol & Value\\
@@ -240,8 +245,8 @@ Weight of $\lVert F-F_{\mathrm{prev}}\rVert^{2}$ & $R^{\mathrm{W}}_{d}$ & $\diag
 % \hhmidn
 Min/max vertical force & $f^{z}_{\mathrm{min}}/f^{z}_{\mathrm{max}}$ & %
 \begin{tabular}{ll}
-5 / 100 N & , for legs in stance phase\tabularnewline
-0 / 0 N & , for legs in swing phase\tabularnewline
+5 / 100 N & for legs in stance phase\tabularnewline
+0 / 0 N & for legs in swing phase\tabularnewline
 \end{tabular}\\
 % \hhmidn
 Friction coefficient & $\mu$ & 0.3\\

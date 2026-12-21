@@ -23,6 +23,7 @@ The offline nonlinear trajectory and foot placement optimization (NTFPO) problem
 %         }%
 %     }%
 % }%
+
 \begin{figure*}[!htp]
 \centering
 \foreach \i in {0,...,1} {%
@@ -34,9 +35,11 @@ The offline nonlinear trajectory and foot placement optimization (NTFPO) problem
             \else
                 \includegraphics{.././Pictures/test/snapshot_nto_01/\k.pdf}%
             \fi
+            \ifnum\j<4\hspace{8pt}\fi% <-- Horizontal space between columns
         }%
-    }\\%  <-- This breaks the line into two rows
+    }\ifnum\i<1\\[4pt]\fi% <-- Vertical space between the two rows
 }
+%
 \caption{Snapshots of the robot executing a sample point-to-point maneuver in NVIDIA Isaac Sim.}
 \label{fig:Snapshots-showing-the}
 \end{figure*}
