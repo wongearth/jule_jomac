@@ -29,24 +29,29 @@ in \tabref{Quadruped-Robot-Params}.<<<???
 \renewcommand{\hhmidn}{\hhmid{----}}
 \renewcommand{\hhbotn}{\hhbot{====}}
 \centering
-\begin{tabularx}{8cm}{||C|C|C|c||}
-\hhtopn
-\multicolumn{2}{||c|}{Parameter} & Value & Unit\\
+\begin{tabularx}{8cm}{CCCc}
 \hhmidn
-\multicolumn{2}{||c|}{Base mass} & 5.104 & kg\\
+% \hhtopn
+\multicolumn{2}{c}{Parameter} & Value & Unit\\
 \hhmidn
-\multicolumn{2}{||c|}{Hip mass} & 0.617 & kg\\
-\hhmidn
-\multicolumn{2}{||c|}{HAA to HFE offset} & 7.135 & cm\\
+\multicolumn{2}{c}{Base mass} & 5.104 & kg\\
+% \hhmidn
+\multicolumn{2}{c}{Hip mass} & 0.617 & kg\\
+% \hhmidn
+\multicolumn{2}{c}{HAA to HFE offset} & 7.135 & cm\\
 \hhmidn
 \multirow{2}{*}{Upper link} & Mass & 0.808 & kg\\
-		 \hhline{||~|---||} & Length & 20.85 & cm\\
-\hhmidn
+		%  \hhline{~|---||} & Length & 20.85 & cm\\
+		  & Length & 20.85 & cm\\
+		  \hhline{-|---||}
+% \hhmidn
 \multirow{2}{*}{Lower link} & Mass & 0.117 & kg\\
-		 \hhline{||~|---||} & Length & 20.85 & cm\\
+		  & Length & 20.85 & cm\\
+		  \hhline{-|---||}
+% \hhmidn
+\multicolumn{2}{c}{Foot diameter} & 4 & cm\\
+% \hhbotn
 \hhmidn
-\multicolumn{2}{||c|}{Foot diameter} & 4 & cm\\
-\hhbotn
 \end{tabularx}
 \end{table}
 
@@ -221,24 +226,27 @@ the joint torque commands are computed as follows:
 \renewcommand{\hhmidn}{\hhmid{---}}
 \renewcommand{\hhbotn}{\hhbot{===}}
 \centering
-\begin{tabularx}{16cm}{||C|c|C||}
-\hhtopn
+% \begin{tabularx}{16cm}{||C|c|C||}
+\begin{tabularx}{16cm}{CcC}
+\hhmidn
+% \hhtopn
 Parameter & Symbol & Value\\
 \hhmidn
 Weight of $\lVert\mathcal{F}_{d}-SF\rVert^{2}$ & $Q^{\mathrm{W}}$ & $\diag(1,1,10,1000,1000,10)$\\
-\hhmidn
+% \hhmidn
 Weight of $\lVert F\rVert^{2}$ & $R^{\mathrm{W}}_{u}$ & $\diag(10^{-5},\ldots)$\\
-\hhmidn
+% \hhmidn
 Weight of $\lVert F-F_{\mathrm{prev}}\rVert^{2}$ & $R^{\mathrm{W}}_{d}$ & $\diag(10^{-12},\ldots)$\\
-\hhmidn
+% \hhmidn
 Min/max vertical force & $f^{z}_{\mathrm{min}}/f^{z}_{\mathrm{max}}$ & %
 \begin{tabular}{ll}
 5 / 100 N & , for legs in stance phase\tabularnewline
 0 / 0 N & , for legs in swing phase\tabularnewline
 \end{tabular}\\
-\hhmidn
+% \hhmidn
 Friction coefficient & $\mu$ & 0.3\\
-\hhbotn
+\hhmidn
+% \hhbotn
 \end{tabularx}
 \end{table*}
 

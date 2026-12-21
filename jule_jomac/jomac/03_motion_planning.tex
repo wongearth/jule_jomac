@@ -151,28 +151,30 @@ A summary of the optimization problem parameters is shown in \tabref{NTFPO-probl
 \renewcommand{\hhmidn}{\hhmid{----}}
 \renewcommand{\hhbotn}{\hhbot{====}}
 \centering
-\begin{tabularx}{16cm}{||C|c|C|c||}
-\hhtopn
+% \begin{tabularx}{16cm}{||C|c|C|c||}
+\begin{tabularx}{16cm}{CcCc}
+% \hhtopn
+\hhmidn
 Parameter & Symbol & Value & Unit\\
 \hhmidn
 Solver sampling time & $\varDelta T$ & 0.02 & s\\
-\hhmidn
+% \hhmidn
 Gait period & $T_{\mathrm{gait}}$ & 0.5 & s\\
-\hhmidn
+% \hhmidn
 Weight of $\lVert F_{k}\rVert^{2}$ & $R^{\mathrm{N}}_{u}$ & $10^{-5}\times\varDelta T$ & \\
-\hhmidn
+% \hhmidn
 Weight of $\lVert F_{k}-F_{k+1}\rVert^{2}$ & $R^{\mathrm{N}}_{d}$ & $10^{-6}\times\varDelta T$ & \\
-\hhmidn
+% \hhmidn
 Min/max roll angle & $\theta^{x}_{\mathrm{min}}/\theta^{x}_{\mathrm{max}}$ & -10 / 10 & deg\\
-\hhmidn 
+% \hhmidn 
 Min/max pitch angle & $\theta^{y}_{\mathrm{min}}/\theta^{y}_{\mathrm{max}}$ & -10 / 10 & deg\\
-\hhmidn 
+% \hhmidn 
 Min/max vertical force & $f^{z}_{\mathrm{min}}/f^{z}_{\mathrm{max}}$ & 5 / 100 & N\\
-\hhmidn 
+% \hhmidn 
 Friction coefficient & $\mu$ & 0.3 & \\
-\hhmidn 
+% \hhmidn 
 Min/max HFE height & $p^{z}_{h,i,\mathrm{min}}/p^{z}_{h,i,\mathrm{max}}$ & 25 / 36 & cm\\
-\hhmidn 
+% \hhmidn 
 Foot to HFE angle limit & $\phi$ & 30 & deg\\
 \hhmidn
 \multirow{2}{*}{Min/max foothold limit} & $^{C}p^{x}_{f,i/h,min}$/$^{C}p^{x}_{f,i/h,max}$ & $\begin{alignedat}{2}-17.39 & / & 19.39 & \text{, if }i\in\{1,2\}\\
@@ -192,7 +194,8 @@ $\begin{array}{cc}
 \left[-19.39;\phantom{-}11.985;0\right] & \text{, if }i=3\\
 \left[-19.39;-11.985;0\right] & \text{, if }i=4
 \end{array}$ & cm\\
-\hhbotn
+\hhmidn
+% \hhbotn
 \end{tabularx}
 \end{table*}
 
@@ -248,22 +251,24 @@ The maximum linear velocity is derived from the Raibert heuristic term in \eqref
 \renewcommand{\hhmidn}{\hhmid{----}}
 \renewcommand{\hhbotn}{\hhbot{====}}
 \centering
-\begin{tabularx}{8cm}{||C|c|c|c||}
-\hhtopn
+\begin{tabularx}{8cm}{Cccc}
+% \hhtopn
+\hhmidn
 Parameter & Symbol & Value & Unit\\
 \hhmidn
 Max. linear velocity & $v_{\mathrm{max}}$ & $0.79$ & $\mathrm{m/s}$\\
-\hhmidn 
+% \hhmidn 
 Max. angular velocity & $\omega_{\mathrm{max}}$ & $90$ & $\mathrm{^{\circ}/s}$\\
-\hhmidn 
+% \hhmidn 
 Max. linear acceleration & $a_{\mathrm{max}}$ & $3\times v_{\mathrm{max}}$ & $\mathrm{m/s^{2}}$\\
-\hhmidn 
+% \hhmidn 
 Max. angular acceleration & $\alpha_{\mathrm{max}}$ & $3\times\omega_{\mathrm{max}}$ & $\mathrm{^{\circ}/s^{2}}$\\
-\hhmidn 
+% \hhmidn 
 Max. linear jerk & $\dot{a}_{\mathrm{max}}$ & $10\times a_{\mathrm{max}}$ & $\mathrm{m/s^{3}}$\\
-\hhmidn 
+% \hhmidn 
 Max. angular jerk & $\dot{\alpha}_{\mathrm{max}}$ & $10\times\alpha_{\mathrm{max}}$ & $\mathrm{\mathrm{^{\circ}/s^{3}}}$\\
-\hhbotn
+\hhmidn
+% \hhbotn
 \end{tabularx}
 \end{table}
 

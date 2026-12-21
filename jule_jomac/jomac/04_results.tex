@@ -43,9 +43,9 @@ The offline nonlinear trajectory and foot placement optimization (NTFPO) problem
 
 \begin{figure}[!htbp]
 \centering
-\subfloat[SSMP]{\includegraphics[width=0.8\columnwidth]{../Pictures/xy_trajectory_ssmp}}\par
-\subfloat[VLP]{\includegraphics[width=0.8\columnwidth]{../Pictures/xy_trajectory_vlp}}\par
-\subfloat[NTFPO]{\includegraphics[width=0.8\columnwidth]{../Pictures/xy_trajectory_nto}}
+\subfloat[SSMP]{\includegraphics[width=0.8\columnwidth]{.././Pictures/xy_trajectory_ssmp}}\par
+\subfloat[VLP]{\includegraphics[width=0.8\columnwidth]{.././Pictures/xy_trajectory_vlp}}\par
+\subfloat[NTFPO]{\includegraphics[width=0.8\columnwidth]{.././Pictures/xy_trajectory_nto}}
 \caption{Comparison of horizontal base trajectories and corresponding foothold locations for the three planning strategies on a sample maneuver ($\Delta x = 1.25\,\mathrm{m}$, $\Delta y = -1.1\,\mathrm{m}$, $\Delta \psi = 85^{\circ}$), prescribed time 2.0 seconds.}\label{fig:Horizontal-trajectory-of}
 \end{figure}
 
@@ -139,18 +139,19 @@ where $e_{k}$ is the tracking error at time step $k$. For horizontal position, t
 \renewcommand{\hhmidn}{\hhmid{----}}
 \renewcommand{\hhbotn}{\hhbot{====}}
 \centering
-\begin{tabularx}{16cm}{||C|C|C|C||}
-\hhtopn
+% \begin{tabularx}{16cm}{||C|C|C|C||}
+\begin{tabularx}{16cm}{CCCC}
+\hhmidn
 Metric & SSMP & VLP & NTFPO\\
 \hhmidn
 $\mathrm{RMSE_{r}}$ (m) & $0.0509\pm0.0189$ & $0.0608\pm0.0296$ & $0.0345\pm0.0263$\\
-\hhmidn
+% \hhmidn
 $\lvert\mathrm{FSE}_{r}\rvert$ (m) & $0.298\pm0.16$ & $0.132\pm0.0756$ & $0.0601\pm0.0728$\\
-\hhmidn
+% \hhmidn
 $\mathrm{RMSE_{\theta^{z}}}$ (deg) & $0.209\pm0.191$ & $0.383\pm0.318$ & $0.503\pm0.571$\\
-\hhmidn
+% \hhmidn
 $\lvert\mathrm{FSE}_{\theta^{z}}\rvert$ (deg) & $0.00902\pm0.00004$ & $0.014\pm0.000004$ & $0.014\pm0$\\
-\hhbotn
+\hhmidn
 \end{tabularx}
 \end{table*}
 
@@ -171,19 +172,21 @@ $\pm1$ standard deviation).}\label{fig:Tracking-error-results}
 \renewcommand{\hhmidn}{\hhmid{----}}
 \renewcommand{\hhbotn}{\hhbot{====}}
 \centering
-\begin{tabularx}{8cm}{||C|C|C|C||}
-\hhtopn
-\multirow{2}{*}{Metric} & \multicolumn{3}{c||}{Relative Error (\%)}\\
-\hhline{||~|---||} & VLP vs SSMP & NTFPO vs SSMP & NTFPO vs VLP\\
+% \begin{tabularx}{8cm}{||C|C|C|C||}
+\begin{tabularx}{8cm}{CCCC}
+\hhmidn
+\multirow{2}{*}{Metric} & \multicolumn{3}{c}{Relative Error (\%)}\\
+\hhline{||~|---} & VLP vs SSMP & NTFPO vs SSMP & NTFPO vs VLP\\
 \hhmidn
 $\mathrm{RMSE}_{r}$ & 19.50 & -32.25 & -43.30\\
-\hhmidn
+% \hhmidn
 $\lvert\mathrm{FSE}_{r}\rvert$ & -55.80 & -79.84 & -54.40\\
-\hhmidn
+% \hhmidn
 $\mathrm{RMSE_{\theta^{z}}}$ & 83.17 & 140.53 & 31.31\\
-\hhmidn
+% \hhmidn
 $\lvert\mathrm{FSE}_{\theta^{z}}\rvert$ & 55.18 & 55.32 & 0.09\\
-\hhbotn
+\hhmidn
+% \hhbotn
 \end{tabularx}
 \end{table}
 
