@@ -27,13 +27,13 @@ The offline nonlinear trajectory and foot placement optimization (NTFPO) problem
 \begin{figure*}[!htp]
 \centering
 \foreach \i in {0,...,1} {%
-    \resizebox{16cm}{!}{%
+    \resizebox{17cm}{!}{%
         \foreach \j in {0,...,4} {%
             \pgfmathtruncatemacro{\k}{\i*5+\j}%
             \ifnum\k<10
-                \includegraphics{.././Pictures/test/snapshot_nto_01/0\k.pdf}%
+                \includegraphics[width=0.8\columnwidth]{.././Pictures/test/snapshot_nto_01/0\k.pdf}%
             \else
-                \includegraphics{.././Pictures/test/snapshot_nto_01/\k.pdf}%
+                \includegraphics[width=0.4\columnwidth]{.././Pictures/test/snapshot_nto_01/\k.pdf}%
             \fi
             \ifnum\j<4\hspace{8pt}\fi% <-- Horizontal space between columns
         }%
@@ -94,26 +94,27 @@ For rotational motion, all three strategies closely track their respective yaw-a
 \foreach \i in {1,...,1}{%
 	\subfloat[SSMP.\label{fig:Tracking-ssm}]{%
 		\resizebox{0.9\textwidth}{!}{%
-			\includegraphics{.././Pictures/test/ssm_100/r_00\i}%
-			\includegraphics{.././Pictures/test/ssm_100/v_00\i}%
-			\includegraphics{.././Pictures/test/ssm_100/qz_00\i}%
-			\includegraphics{.././Pictures/test/ssm_100/wz_00\i}%
+			% \includegraphics{.././Pictures/test/ssm_100/r_00\i}%
+			\includegraphics{.././Pictures/test/ssm_100_r_095}%
+			\includegraphics{.././Pictures/test/ssm_100_v_095}%
+			\includegraphics{.././Pictures/test/ssm_100_qz_095}%
+			\includegraphics{.././Pictures/test/ssm_100_wz_095}%
 		}%
 	}\par\smallskip
 	\subfloat[VLP.\label{fig:Tracking-vel-limited}]{%
 		\resizebox{0.9\textwidth}{!}{%
-			\includegraphics{.././Pictures/test/vlp_100/r_00\i}%
-			\includegraphics{.././Pictures/test/vlp_100/v_00\i}%
-			\includegraphics{.././Pictures/test/vlp_100/qz_00\i}%
-			\includegraphics{.././Pictures/test/vlp_100/wz_00\i}%
+			\includegraphics{.././Pictures/test/vlp_100_r_095}%
+			\includegraphics{.././Pictures/test/vlp_100_v_095}%
+			\includegraphics{.././Pictures/test/vlp_100_qz_095}%
+			\includegraphics{.././Pictures/test/vlp_100_wz_095}%
 		}%
 	}\par\smallskip
 	\subfloat[NTFPO.\label{fig:Tracking-nto-1}]{%
 		\resizebox{0.9\textwidth}{!}{%
-			\includegraphics{.././Pictures/test/nto_100/r_00\i}%
-			\includegraphics{.././Pictures/test/nto_100/v_00\i}%
-			\includegraphics{.././Pictures/test/nto_100/qz_00\i}%
-			\includegraphics{.././Pictures/test/nto_100/wz_00\i}%
+			\includegraphics{.././Pictures/test/nto_100_r_095}%
+			\includegraphics{.././Pictures/test/nto_100_v_095}%
+			\includegraphics{.././Pictures/test/nto_100_qz_095}%
+			\includegraphics{.././Pictures/test/nto_100_wz_095}%
 		}%
 	}%
 }
