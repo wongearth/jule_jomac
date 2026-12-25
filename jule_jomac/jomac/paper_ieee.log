@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.11)  22 DEC 2026 17:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.11)  25 DEC 2026 16:38
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -402,26 +402,28 @@ Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/bigdelim.sty
+Package: bigdelim 2024/11/12 v2.9 Create big delimiters in tabular or array
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip60
+\multirow@cntb=\count317
+\multirow@dima=\skip61
+\bigstrutjot=\dimen185
 ))
-\c@theorem=\count317
-\c@lemma=\count318
+\c@theorem=\count318
+\c@lemma=\count319
  (./setting_ieee.tex (/usr/local/texlive/2026/texmf-dist/tex/latex/xurl/xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
-\TX@col@width=\dimen185
-\TX@old@table=\dimen186
-\TX@old@col=\dimen187
-\TX@target=\dimen188
-\TX@delta=\dimen189
-\TX@cols=\count319
+\TX@col@width=\dimen186
+\TX@old@table=\dimen187
+\TX@old@col=\dimen188
+\TX@target=\dimen189
+\TX@delta=\dimen190
+\TX@cols=\count320
 \TX@ftn=\toks28
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
-Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
-\multirow@colwidth=\skip60
-\multirow@cntb=\count320
-\multirow@dima=\skip61
-\bigstrutjot=\dimen190
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/hhline.sty
 Package: hhline 2020/01/04 v2.04 Table rule package (DPC)
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
@@ -543,24 +545,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./paper_ieee.aux)
 \openout1 = `paper_ieee.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
  (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count338
@@ -580,8 +582,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring ON on input line 31.
- (./paper_ieee.out) (./paper_ieee.out)
+Package hyperref Info: Link coloring ON on input line 32.
 \@outlinefile=\write3
 \openout3 = `paper_ieee.out'.
 
@@ -601,10 +602,31 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 6.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )) (./01_introduction.tex
-<ojcsys-logo.jpg, id=87, 43.362pt x 18.66975pt>
+
+LaTeX Warning: Citation `Zhong2019' on page 1 undefined on input line 18.
+
+
+LaTeX Warning: Citation `Semini2015' on page 1 undefined on input line 18.
+
+
+LaTeX Warning: Citation `Lee2020' on page 1 undefined on input line 18.
+
+
+LaTeX Warning: Citation `Hutter2017' on page 1 undefined on input line 18.
+
+
+LaTeX Warning: Citation `Nguyen2019' on page 1 undefined on input line 18.
+
+
+LaTeX Warning: Citation `Katz2019' on page 1 undefined on input line 18.
+
+
+LaTeX Warning: Citation `He2019' on page 1 undefined on input line 18.
+
+<ojcsys-logo.jpg, id=5, 43.362pt x 18.66975pt>
 File: ojcsys-logo.jpg Graphic file (type jpg)
 <use ojcsys-logo.jpg>
-Package pdftex.def Info: ojcsys-logo.jpg  used on input line 23.
+Package pdftex.def Info: ojcsys-logo.jpg  used on input line 20.
 (pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
 
 Overfull \vbox (22.81969pt too high) has occurred while \output is active []
@@ -615,59 +637,151 @@ Overfull \vbox (8.922pt too high) has occurred while \output is active []
  [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
- <./ojcsys-logo.jpg>]) (./02_robot_model.tex
+ <./ojcsys-logo.jpg>]
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\new@ifnextchar' on input line 1.
+LaTeX Warning: Citation `Rudin_2022' on page 2 undefined on input line 20.
 
-LaTeX Font Info:    Font shape `OT1/phv/b/it' in size <9> not available
-(Font)              Font shape `OT1/phv/b/sl' tried instead on input line 3.
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 14.
-<.././Pictures/quad_robot_paper.pdf, id=110, 729.09805pt x 238.21748pt>
-File: .././Pictures/quad_robot_paper.pdf Graphic file (type pdf)
-<use .././Pictures/quad_robot_paper.pdf>
-Package pdftex.def Info: .././Pictures/quad_robot_paper.pdf  used on input line 19.
-(pdftex.def)             Requested size: 341.43306pt x 111.55511pt.
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 20.
+
+LaTeX Warning: Citation `winkler2018towr' on page 2 undefined on input line 22.
+
+
+LaTeX Warning: Citation `rudin2022advanced' on page 2 undefined on input line 22.
+
+
+LaTeX Warning: Citation `Havoutis2013' on page 2 undefined on input line 24.
+
+
+LaTeX Warning: Citation `Laurenzi_2018' on page 2 undefined on input line 24.
+
+
+LaTeX Warning: Citation `Carlo2018' on page 2 undefined on input line 24.
+
+
+LaTeX Warning: Citation `Kim_2024' on page 2 undefined on input line 24.
+
+
+LaTeX Warning: Citation `Bledt2019' on page 2 undefined on input line 24.
+
+
+LaTeX Warning: Citation `Neunert2018' on page 2 undefined on input line 24.
+
+
+LaTeX Warning: Citation `Alvarez-Padilla_2025' on page 2 undefined on input line 24.
+
+
+LaTeX Warning: Citation `Cun_2025' on page 2 undefined on input line 24.
+
+
+LaTeX Warning: Citation `Mastalli_2020' on page 2 undefined on input line 26.
+
+
+LaTeX Warning: Citation `Winkler_2017' on page 2 undefined on input line 26.
+
+
+LaTeX Warning: Citation `winkler2018towr' on page 2 undefined on input line 26.
+
+
+LaTeX Warning: Citation `Mastalli2020Crocoddyl' on page 2 undefined on input line 26.
+
+
+LaTeX Warning: Citation `rudin2022advanced' on page 2 undefined on input line 26.
+
 LaTeX Font Info:    Font shape `OT1/phv/m/it' in size <6> not available
-(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 20.
+(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 29.
 
 Overfull \vbox (12.122pt too high) has occurred while \output is active []
 
 
 Overfull \vbox (12.74893pt too high) has occurred while \output is active []
 
- [2]
-<.././Pictures/QuadRobot_Leg.pdf, id=128, 228.855pt x 164.615pt>
+ [2]) (./02_robot_model.tex
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\new@ifnextchar' on input line 1.
+
+LaTeX Font Info:    Font shape `OT1/phv/b/it' in size <9> not available
+(Font)              Font shape `OT1/phv/b/sl' tried instead on input line 3.
+
+LaTeX Warning: Reference `fig:Quadruped-Robot' on page 3 undefined on input line 5.
+
+
+LaTeX Warning: Citation `Katz2019' on page 3 undefined on input line 5.
+
+
+LaTeX Warning: Reference `fig:Mechanical-Leg-1' on page 3 undefined on input line 7.
+
+
+LaTeX Warning: Reference `tab:Quadruped-Robot-Params' on page 3 undefined on input line 16.
+
+<.././Pictures/quad_robot_paper.pdf, id=25, 729.09805pt x 238.21748pt>
+File: .././Pictures/quad_robot_paper.pdf Graphic file (type pdf)
+<use .././Pictures/quad_robot_paper.pdf>
+Package pdftex.def Info: .././Pictures/quad_robot_paper.pdf  used on input line 19.
+(pdftex.def)             Requested size: 341.43306pt x 111.55511pt.
+<.././Pictures/QuadRobot_Leg.pdf, id=26, 228.855pt x 164.615pt>
 File: .././Pictures/QuadRobot_Leg.pdf Graphic file (type pdf)
 <use .././Pictures/QuadRobot_Leg.pdf>
 Package pdftex.def Info: .././Pictures/QuadRobot_Leg.pdf  used on input line 23.
 (pdftex.def)             Requested size: 199.16928pt x 143.26663pt.
-<.././Pictures/control_framework.pdf, id=129, 485.89528pt x 189.8292pt>
+<.././Pictures/control_framework.pdf, id=27, 485.89528pt x 189.8292pt>
 File: .././Pictures/control_framework.pdf Graphic file (type pdf)
 <use .././Pictures/control_framework.pdf>
 Package pdftex.def Info: .././Pictures/control_framework.pdf  used on input line 109.
 (pdftex.def)             Requested size: 455.24408pt x 177.86014pt.
-<.././Pictures/foot_traj.pdf, id=132, 179.67125pt x 137.51375pt>
+
+LaTeX Warning: Reference `fig:Foot-position-trajectory' on page 3 undefined on input line 117.
+
+
+LaTeX Warning: Citation `Biagiotti2008' on page 3 undefined on input line 119.
+
+<.././Pictures/foot_traj.pdf, id=28, 179.67125pt x 137.51375pt>
 File: .././Pictures/foot_traj.pdf Graphic file (type pdf)
 <use .././Pictures/foot_traj.pdf>
 Package pdftex.def Info: .././Pictures/foot_traj.pdf  used on input line 129.
 (pdftex.def)             Requested size: 159.8985pt x 122.38895pt.
-
-Underfull \hbox (badness 2478) in paragraph at lines 188--189
-[]\OT1/ptm/m/n/10.03749 The op-ti-miza-tion prob-lem is then for-mu-lated as a
- []
-
 File: ojcsys-logo.jpg Graphic file (type jpg)
 <use ojcsys-logo.jpg>
-Package pdftex.def Info: ojcsys-logo.jpg  used on input line 206.
+Package pdftex.def Info: ojcsys-logo.jpg  used on input line 141.
 (pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
 
 Overfull \vbox (12.31969pt too high) has occurred while \output is active []
 
  [3]
-Underfull \hbox (badness 1383) in paragraph at lines 285--288
-[]\OT1/ptm/m/n/10.03749 Using the co-or-di-nate frames de-fined in Fig. [][]1[][], the
+
+LaTeX Warning: Reference `fig:Quadruped-Robot' on page 4 undefined on input line 152.
+
+
+LaTeX Warning: Citation `Featherstone2008' on page 4 undefined on input line 157.
+
+
+LaTeX Warning: Citation `Gehring2013' on page 4 undefined on input line 170.
+
+
+LaTeX Warning: Citation `Stellato2020' on page 4 undefined on input line 170.
+
+
+LaTeX Warning: Reference `eq:kp_kv_id_control' on page 4 undefined on input line 185.
+
+
+Underfull \hbox (badness 2478) in paragraph at lines 188--189
+[]\OT1/ptm/m/n/10.03749 The op-ti-miza-tion prob-lem is then for-mu-lated as a
  []
+
+
+LaTeX Warning: Reference `tab:WBC-parameters' on page 4 undefined on input line 205.
+
+
+LaTeX Warning: Reference `eq:wbc_cost' on page 4 undefined on input line 207.
+
+
+LaTeX Warning: Reference `eq:wbc_bound_fz' on page 4 undefined on input line 212.
+
+
+LaTeX Warning: Reference `eq:wbc_bound_fx' on page 4 undefined on input line 213.
+
+
+LaTeX Warning: Reference `eq:wbc_bound_fy' on page 4 undefined on input line 213.
 
 
 Overfull \vbox (12.122pt too high) has occurred while \output is active []
@@ -676,192 +790,450 @@ Overfull \vbox (12.122pt too high) has occurred while \output is active []
 Overfull \vbox (12.74893pt too high) has occurred while \output is active []
 
  [4 <.././Pictures/quad_robot_paper.pdf> <.././Pictures/QuadRobot_Leg.pdf>]
+
+LaTeX Warning: Citation `Madgwick2011' on page 5 undefined on input line 274.
+
+
+LaTeX Warning: Citation `Bledt2018' on page 5 undefined on input line 277.
+
+
+LaTeX Warning: Citation `Bloesch2012' on page 5 undefined on input line 283.
+
+
+LaTeX Warning: Reference `fig:Quadruped-Robot' on page 5 undefined on input line 285.
+
+
+LaTeX Warning: Reference `eq:state-est-x3' on page 5 undefined on input line 296.
+
+
+LaTeX Warning: Reference `eq:state-est-y-2' on page 5 undefined on input line 315.
+
+
+LaTeX Warning: Reference `eq:state-est-x3' on page 5 undefined on input line 316.
+
+
+LaTeX Warning: Reference `eq:state-est-y-3' on page 5 undefined on input line 318.
+
 File: ojcsys-logo.jpg Graphic file (type jpg)
 <use ojcsys-logo.jpg>
-Package pdftex.def Info: ojcsys-logo.jpg  used on input line 357.
+Package pdftex.def Info: ojcsys-logo.jpg  used on input line 322.
 (pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
 
 Overfull \vbox (12.31969pt too high) has occurred while \output is active []
 
  [5 <.././Pictures/control_framework.pdf> <.././Pictures/foot_traj.pdf>]
-<.././Pictures/ContactProbability.pdf, id=271, 207.77625pt x 158.5925pt>
+
+LaTeX Warning: Citation `Camurri2017' on page 6 undefined on input line 351.
+
+
+LaTeX Warning: Reference `eq:f_to_tau' on page 6 undefined on input line 364.
+
+
+LaTeX Warning: Reference `fig:Contact-Probability-Function' on page 6 undefined on input line 382.
+
+
+LaTeX Warning: Reference `eq:contact-probability' on page 6 undefined on input line 383.
+
+<.././Pictures/ContactProbability.pdf, id=138, 207.77625pt x 158.5925pt>
 File: .././Pictures/ContactProbability.pdf Graphic file (type pdf)
 <use .././Pictures/ContactProbability.pdf>
 Package pdftex.def Info: .././Pictures/ContactProbability.pdf  used on input line 387.
 (pdftex.def)             Requested size: 159.8985pt x 122.05367pt.
 ) (./03_motion_planning.tex
-<../Pictures/trot_gait.pdf, id=273, 329.55121pt x 142.25145pt>
+Overfull \vbox (12.122pt too high) has occurred while \output is active []
+
+
+Overfull \vbox (12.74893pt too high) has occurred while \output is active []
+
+ [6 <.././Pictures/ContactProbability.pdf>]
+
+LaTeX Warning: Reference `fig:Trot-gait-graph;' on page 7 undefined on input line 29.
+
+<../Pictures/trot_gait.pdf, id=189, 329.55121pt x 142.25145pt>
 File: ../Pictures/trot_gait.pdf Graphic file (type pdf)
 <use ../Pictures/trot_gait.pdf>
 Package pdftex.def Info: ../Pictures/trot_gait.pdf  used on input line 32.
 (pdftex.def)             Requested size: 184.9429pt x 79.83174pt.
 
+LaTeX Warning: Reference `eq:nto_cost' on page 7 undefined on input line 110.
+
+
+LaTeX Warning: Reference `eq:rbd_model_p' on page 7 undefined on input line 110.
+
+
+LaTeX Warning: Reference `eq:rbd_model_w' on page 7 undefined on input line 110.
+
+
+LaTeX Warning: Reference `eq:bound_roll' on page 7 undefined on input line 111.
+
+
+LaTeX Warning: Reference `eq:bound_pitch' on page 7 undefined on input line 111.
+
+
+LaTeX Warning: Reference `eq:bound_ph_z' on page 7 undefined on input line 111.
+
+
+LaTeX Warning: Reference `eq:friction_cone' on page 7 undefined on input line 112.
+
+
+LaTeX Warning: Reference `eq:p_ih_xy_tan_q' on page 7 undefined on input line 112.
+
+
+LaTeX Warning: Reference `eq:box_limit_x' on page 7 undefined on input line 113.
+
+
+LaTeX Warning: Reference `eq:box_limit_y' on page 7 undefined on input line 113.
+
+
+LaTeX Warning: Reference `eq:bound_ph_z' on page 7 undefined on input line 114.
+
+
+LaTeX Warning: Reference `eq:box_limit_y' on page 7 undefined on input line 114.
+
+
+LaTeX Warning: Reference `tab:NTFPO-problem-parameters' on page 7 undefined on input line 145.
+
+./03_motion_planning.tex:255: Missing $ inserted.
+<inserted text> 
+                $
+l.255 \end{tabularx}
+                    
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+./03_motion_planning.tex:255: Misplaced \omit.
+\hhline #1->\omit 
+                  \@firstamptrue \@tempswafalse \global \setbox \@ne \HH@box...
+l.255 \end{tabularx}
+                    
+I expect to see \omit only after tab marks or the \cr of
+an alignment. Proceed, and I'll ignore this case.
+
+./03_motion_planning.tex:255: Extra alignment tab has been changed to \cr.
+<recently read> \endtemplate 
+                             
+l.255 \end{tabularx}
+                    
+You have given more \span or & marks than there were
+in the preamble to the \halign or \valign now in progress.
+So I'll assume that you meant to type \cr instead.
+
+./03_motion_planning.tex:255: Missing $ inserted.
+<inserted text> 
+                $
+l.255 \end{tabularx}
+                    
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+./03_motion_planning.tex:255: Misplaced \omit.
+\hhline #1->\omit 
+                  \@firstamptrue \@tempswafalse \global \setbox \@ne \HH@box...
+l.255 \end{tabularx}
+                    
+I expect to see \omit only after tab marks or the \cr of
+an alignment. Proceed, and I'll ignore this case.
+
+./03_motion_planning.tex:255: Extra alignment tab has been changed to \cr.
+<recently read> \endtemplate 
+                             
+l.255 \end{tabularx}
+                    
+You have given more \span or & marks than there were
+in the preamble to the \halign or \valign now in progress.
+So I'll assume that you meant to type \cr instead.
+
+
+Overfull \hbox (1.98865pt too wide) in paragraph at lines 255--255
+ []|$[][]$| 
+ []
+
+
+Overfull \hbox (9.18304pt too wide) in paragraph at lines 255--255
+ []|$[][]$| 
+ []
+
+
+Overfull \hbox (1.98865pt too wide) in paragraph at lines 255--255
+ []|$[][]$| 
+ []
+
+
+Overfull \hbox (1.98865pt too wide) in paragraph at lines 255--255
+ []|$[][]$| 
+ []
+
+./03_motion_planning.tex:255: Missing $ inserted.
+<inserted text> 
+                $
+l.255 \end{tabularx}
+                    
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (4.55807pt too wide) in paragraph at lines 255--255
+ []|$[] []\OML/cmm/m/it/9 i \OT1/cmr/m/n/9 = 
+ []
+
+
+Overfull \hbox (4.55807pt too wide) in paragraph at lines 255--255
+ []|$[] []\OML/cmm/m/it/9 i \OT1/cmr/m/n/9 = 
+ []
+
+
+Overfull \hbox (4.55807pt too wide) in paragraph at lines 255--255
+ []|$[] []\OML/cmm/m/it/9 i \OT1/cmr/m/n/9 = 
+ []
+
+./03_motion_planning.tex:255: Misplaced \omit.
+\hhline #1->\omit 
+                  \@firstamptrue \@tempswafalse \global \setbox \@ne \HH@box...
+l.255 \end{tabularx}
+                    
+I expect to see \omit only after tab marks or the \cr of
+an alignment. Proceed, and I'll ignore this case.
+
+
+Overfull \hbox (4.55807pt too wide) in paragraph at lines 255--255
+ []|$[] []\OML/cmm/m/it/9 i \OT1/cmr/m/n/9 = 
+ []
+
+./03_motion_planning.tex:255: Extra alignment tab has been changed to \cr.
+<recently read> \endtemplate 
+                             
+l.255 \end{tabularx}
+                    
+You have given more \span or & marks than there were
+in the preamble to the \halign or \valign now in progress.
+So I'll assume that you meant to type \cr instead.
+
+
+LaTeX Warning: Reference `sec:WBC' on page 7 undefined on input line 305.
+
+File: ojcsys-logo.jpg Graphic file (type jpg)
+<use ojcsys-logo.jpg>
+Package pdftex.def Info: ojcsys-logo.jpg  used on input line 307.
+(pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
+
+Overfull \vbox (12.31969pt too high) has occurred while \output is active []
+
+ [7 <../Pictures/trot_gait.pdf>]
+
+LaTeX Warning: Citation `Bledt2018' on page 8 undefined on input line 309.
+
+
+LaTeX Warning: Citation `Pratt2006' on page 8 undefined on input line 309.
+
+
+LaTeX Warning: Citation `Garcia2002' on page 8 undefined on input line 320.
+
+
+LaTeX Warning: Citation `Gehring2013' on page 8 undefined on input line 328.
+
+
+LaTeX Warning: Reference `fig:Weight-Trapezoidal' on page 8 undefined on input line 328.
+
+
+LaTeX Warning: Citation `Bledt2018' on page 8 undefined on input line 328.
+
+
+LaTeX Warning: Reference `fig:Weight-Edge-Rounded-Trapezoidal' on page 8 undefined on input line 328.
+
+
+LaTeX Warning: Reference `fig:Weight-Edge-Rounded-Trapezoidal' on page 8 undefined on input line 328.
+
+
 Overfull \vbox (12.122pt too high) has occurred while \output is active []
 
 
 Overfull \vbox (12.74893pt too high) has occurred while \output is active []
 
- [6 <.././Pictures/ContactProbability.pdf> <../Pictures/trot_gait.pdf>]
-<.././Pictures/weight_trapezoidal.pdf, id=358, 481.8pt x 361.35pt>
+ [8]
+<.././Pictures/weight_trapezoidal.pdf, id=236, 481.8pt x 361.35pt>
 File: .././Pictures/weight_trapezoidal.pdf Graphic file (type pdf)
 <use .././Pictures/weight_trapezoidal.pdf>
-Package pdftex.def Info: .././Pictures/weight_trapezoidal.pdf  used on input line 234.
+Package pdftex.def Info: .././Pictures/weight_trapezoidal.pdf  used on input line 336.
 (pdftex.def)             Requested size: 196.80075pt x 147.59756pt.
-<.././Pictures/weight_smooth_square.pdf, id=359, 481.8pt x 361.35pt>
+<.././Pictures/weight_smooth_square.pdf, id=237, 481.8pt x 361.35pt>
 File: .././Pictures/weight_smooth_square.pdf Graphic file (type pdf)
 <use .././Pictures/weight_smooth_square.pdf>
-Package pdftex.def Info: .././Pictures/weight_smooth_square.pdf  used on input line 235.
+Package pdftex.def Info: .././Pictures/weight_smooth_square.pdf  used on input line 337.
 (pdftex.def)             Requested size: 196.80075pt x 147.59756pt.
-File: ojcsys-logo.jpg Graphic file (type jpg)
-<use ojcsys-logo.jpg>
-Package pdftex.def Info: ojcsys-logo.jpg  used on input line 242.
-(pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
 
-Overfull \vbox (12.31969pt too high) has occurred while \output is active []
 
- [7]) (./04_results.tex
+LaTeX Warning: Reference `eq:heuristic_footstep_planner' on page 9 undefined on input line 343.
+
+
+LaTeX Warning: Citation `berscheid2021jerk' on page 9 undefined on input line 345.
+
+
+LaTeX Warning: Reference `tab:Jerk-limited-trajectory-paramete' on page 9 undefined on input line 345.
+
+
+LaTeX Warning: Reference `eq:heuristic_footstep_planner' on page 9 undefined on input line 347.
+
+
+LaTeX Warning: Reference `eq:heuristic_footstep_planner' on page 9 undefined on input line 347.
+
+) (./04_results.tex
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\uppercase' on input line 3.
+
+
+LaTeX Warning: Citation `NVIDIA_Isaac_Sim' on page 9 undefined on input line 4.
 
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-Overfull \vbox (12.122pt too high) has occurred while \output is active []
-
-
-Overfull \vbox (12.74893pt too high) has occurred while \output is active []
-
- [8 <.././Pictures/weight_trapezoidal.pdf> <.././Pictures/weight_smooth_square.pdf
-
-pdfTeX warning: pdflatex (file .././Pictures/weight_smooth_square.pdf): PDF inclusion: multiple pdfs with page group included in a single page
->]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\uppercase' on input line 8.
 
-<.././Pictures/test/snapshot_nto_01/00.pdf, id=397, 159.4758pt x 142.3719pt>
+
+LaTeX Warning: Reference `fig:Snapshots-showing-the' on page 9 undefined on input line 10.
+
+
+LaTeX Warning: Reference `fig:Horizontal-trajectory-of' on page 9 undefined on input line 10.
+
+File: ojcsys-logo.jpg Graphic file (type jpg)
+<use ojcsys-logo.jpg>
+Package pdftex.def Info: ojcsys-logo.jpg  used on input line 26.
+(pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
+
+Overfull \vbox (12.31969pt too high) has occurred while \output is active []
+
+ [9 <.././Pictures/weight_trapezoidal.pdf> <.././Pictures/weight_smooth_square.pdf
+
+pdfTeX warning: pdflatex (file .././Pictures/weight_smooth_square.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+>]
+<.././Pictures/test/snapshot_nto_01/00.pdf, id=254, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/00.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/00.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/00.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/01.pdf, id=398, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/01.pdf, id=255, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/01.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/01.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/01.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/02.pdf, id=399, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/02.pdf, id=256, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/02.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/02.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/02.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/03.pdf, id=400, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/03.pdf, id=257, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/03.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/03.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/03.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/04.pdf, id=401, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/04.pdf, id=258, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/04.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/04.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/04.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/05.pdf, id=402, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/05.pdf, id=259, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/05.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/05.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/05.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/06.pdf, id=403, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/06.pdf, id=260, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/06.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/06.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/06.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/07.pdf, id=404, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/07.pdf, id=261, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/07.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/07.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/07.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/08.pdf, id=405, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/08.pdf, id=262, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/08.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/08.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/08.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/test/snapshot_nto_01/09.pdf, id=406, 159.4758pt x 142.3719pt>
+<.././Pictures/test/snapshot_nto_01/09.pdf, id=263, 159.4758pt x 142.3719pt>
 File: .././Pictures/test/snapshot_nto_01/09.pdf Graphic file (type pdf)
 <use .././Pictures/test/snapshot_nto_01/09.pdf>
 Package pdftex.def Info: .././Pictures/test/snapshot_nto_01/09.pdf  used on input line 41.
 (pdftex.def)             Requested size: 196.80075pt x 175.70076pt.
-<.././Pictures/xy_trajectory_ssmp.pdf, id=407, 204.765pt x 161.60374pt>
+<.././Pictures/xy_trajectory_ssmp.pdf, id=264, 204.765pt x 161.60374pt>
 File: .././Pictures/xy_trajectory_ssmp.pdf Graphic file (type pdf)
 <use .././Pictures/xy_trajectory_ssmp.pdf>
 Package pdftex.def Info: .././Pictures/xy_trajectory_ssmp.pdf  used on input line 49.
 (pdftex.def)             Requested size: 196.80075pt x 155.3277pt.
-<.././Pictures/xy_trajectory_vlp.pdf, id=408, 204.765pt x 161.60374pt>
+<.././Pictures/xy_trajectory_vlp.pdf, id=265, 204.765pt x 161.60374pt>
 File: .././Pictures/xy_trajectory_vlp.pdf Graphic file (type pdf)
 <use .././Pictures/xy_trajectory_vlp.pdf>
 Package pdftex.def Info: .././Pictures/xy_trajectory_vlp.pdf  used on input line 50.
 (pdftex.def)             Requested size: 196.80075pt x 155.3277pt.
-<.././Pictures/xy_trajectory_nto.pdf, id=409, 204.765pt x 161.60374pt>
+<.././Pictures/xy_trajectory_nto.pdf, id=266, 204.765pt x 161.60374pt>
 File: .././Pictures/xy_trajectory_nto.pdf Graphic file (type pdf)
 <use .././Pictures/xy_trajectory_nto.pdf>
 Package pdftex.def Info: .././Pictures/xy_trajectory_nto.pdf  used on input line 51.
 (pdftex.def)             Requested size: 196.80075pt x 155.3277pt.
-<.././Pictures/test/ssm_100_r_095.pdf, id=411, 206.7725pt x 160.6pt>
+
+
+LaTeX Warning: Reference `fig:Tracking-comparison' on page 10 undefined on input line 55.
+
+<.././Pictures/test/ssm_100_r_095.pdf, id=267, 206.7725pt x 160.6pt>
 File: .././Pictures/test/ssm_100_r_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/ssm_100_r_095.pdf>
 Package pdftex.def Info: .././Pictures/test/ssm_100_r_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 160.5996pt.
-<.././Pictures/test/ssm_100_v_095.pdf, id=412, 206.7725pt x 160.6pt>
+<.././Pictures/test/ssm_100_v_095.pdf, id=268, 206.7725pt x 160.6pt>
 File: .././Pictures/test/ssm_100_v_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/ssm_100_v_095.pdf>
 Package pdftex.def Info: .././Pictures/test/ssm_100_v_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 160.5996pt.
-<.././Pictures/test/ssm_100_qz_095.pdf, id=413, 206.7725pt x 161.60374pt>
+<.././Pictures/test/ssm_100_qz_095.pdf, id=269, 206.7725pt x 161.60374pt>
 File: .././Pictures/test/ssm_100_qz_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/ssm_100_qz_095.pdf>
 Package pdftex.def Info: .././Pictures/test/ssm_100_qz_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 161.60335pt.
-<.././Pictures/test/ssm_100_wz_095.pdf, id=414, 206.7725pt x 160.6pt>
+<.././Pictures/test/ssm_100_wz_095.pdf, id=270, 206.7725pt x 160.6pt>
 File: .././Pictures/test/ssm_100_wz_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/ssm_100_wz_095.pdf>
 Package pdftex.def Info: .././Pictures/test/ssm_100_wz_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 160.5996pt.
-<.././Pictures/test/vlp_100_r_095.pdf, id=415, 206.7725pt x 161.60374pt>
+<.././Pictures/test/vlp_100_r_095.pdf, id=271, 206.7725pt x 161.60374pt>
 File: .././Pictures/test/vlp_100_r_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/vlp_100_r_095.pdf>
 Package pdftex.def Info: .././Pictures/test/vlp_100_r_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 161.60335pt.
-<.././Pictures/test/vlp_100_v_095.pdf, id=416, 206.7725pt x 160.6pt>
+<.././Pictures/test/vlp_100_v_095.pdf, id=272, 206.7725pt x 160.6pt>
 File: .././Pictures/test/vlp_100_v_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/vlp_100_v_095.pdf>
 Package pdftex.def Info: .././Pictures/test/vlp_100_v_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 160.5996pt.
-<.././Pictures/test/vlp_100_qz_095.pdf, id=417, 206.7725pt x 161.60374pt>
+<.././Pictures/test/vlp_100_qz_095.pdf, id=273, 206.7725pt x 161.60374pt>
 File: .././Pictures/test/vlp_100_qz_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/vlp_100_qz_095.pdf>
 Package pdftex.def Info: .././Pictures/test/vlp_100_qz_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 161.60335pt.
-<.././Pictures/test/vlp_100_wz_095.pdf, id=418, 206.7725pt x 160.6pt>
+<.././Pictures/test/vlp_100_wz_095.pdf, id=274, 206.7725pt x 160.6pt>
 File: .././Pictures/test/vlp_100_wz_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/vlp_100_wz_095.pdf>
 Package pdftex.def Info: .././Pictures/test/vlp_100_wz_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 160.5996pt.
-<.././Pictures/test/nto_100_r_095.pdf, id=419, 206.7725pt x 160.6pt>
+<.././Pictures/test/nto_100_r_095.pdf, id=275, 206.7725pt x 160.6pt>
 File: .././Pictures/test/nto_100_r_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/nto_100_r_095.pdf>
 Package pdftex.def Info: .././Pictures/test/nto_100_r_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 160.5996pt.
-<.././Pictures/test/nto_100_v_095.pdf, id=420, 206.7725pt x 161.60374pt>
+<.././Pictures/test/nto_100_v_095.pdf, id=276, 206.7725pt x 161.60374pt>
 File: .././Pictures/test/nto_100_v_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/nto_100_v_095.pdf>
 Package pdftex.def Info: .././Pictures/test/nto_100_v_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 161.60335pt.
-<.././Pictures/test/nto_100_qz_095.pdf, id=421, 206.7725pt x 161.60374pt>
+<.././Pictures/test/nto_100_qz_095.pdf, id=277, 206.7725pt x 161.60374pt>
 File: .././Pictures/test/nto_100_qz_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/nto_100_qz_095.pdf>
 Package pdftex.def Info: .././Pictures/test/nto_100_qz_095.pdf  used on input line 120.
 (pdftex.def)             Requested size: 206.77199pt x 161.60335pt.
-<.././Pictures/test/nto_100_wz_095.pdf, id=422, 206.7725pt x 161.60374pt>
+<.././Pictures/test/nto_100_wz_095.pdf, id=278, 206.7725pt x 161.60374pt>
 File: .././Pictures/test/nto_100_wz_095.pdf Graphic file (type pdf)
 <use .././Pictures/test/nto_100_wz_095.pdf>
 Package pdftex.def Info: .././Pictures/test/nto_100_wz_095.pdf  used on input line 120.
@@ -870,30 +1242,50 @@ Package pdftex.def Info: .././Pictures/test/nto_100_wz_095.pdf  used on input li
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\uppercase' on input line 125.
 
-<../Pictures/rmse_fse_r_100.pdf, id=423, 1011.78pt x 614.295pt>
+<../Pictures/rmse_fse_r_100.pdf, id=279, 1011.78pt x 614.295pt>
 File: ../Pictures/rmse_fse_r_100.pdf Graphic file (type pdf)
 <use ../Pictures/rmse_fse_r_100.pdf>
 Package pdftex.def Info: ../Pictures/rmse_fse_r_100.pdf  used on input line 164.
 (pdftex.def)             Requested size: 196.80075pt x 119.4824pt.
-<../Pictures/rmse_fse_qz_100.pdf, id=424, 1011.78pt x 614.295pt>
+<../Pictures/rmse_fse_qz_100.pdf, id=280, 1011.78pt x 614.295pt>
 File: ../Pictures/rmse_fse_qz_100.pdf Graphic file (type pdf)
 <use ../Pictures/rmse_fse_qz_100.pdf>
 Package pdftex.def Info: ../Pictures/rmse_fse_qz_100.pdf  used on input line 167.
 (pdftex.def)             Requested size: 196.80075pt x 119.4824pt.
-File: ojcsys-logo.jpg Graphic file (type jpg)
-<use ojcsys-logo.jpg>
-Package pdftex.def Info: ojcsys-logo.jpg  used on input line 205.
-(pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
 
-Overfull \vbox (12.31969pt too high) has occurred while \output is active []
+LaTeX Warning: Reference `tab:Tracking-error-results' on page 10 undefined on input line 197.
 
- [9]) (./05_conclusions.tex
+
+LaTeX Warning: Reference `fig:Tracking-error-results' on page 10 undefined on input line 197.
+
+
+LaTeX Warning: Reference `tab:Relative-Error-100' on page 10 undefined on input line 197.
+
+
+LaTeX Warning: Reference `tab:Tracking-error-results' on page 10 undefined on input line 202.
+
+
+LaTeX Warning: Reference `fig:Tracking-error-results' on page 10 undefined on input line 202.
+
+
+LaTeX Warning: Reference `tab:Relative-Error-100' on page 10 undefined on input line 202.
+
+
+LaTeX Warning: Reference `eq:bound_roll' on page 10 undefined on input line 206.
+
+
+LaTeX Warning: Reference `eq:bound_pitch' on page 10 undefined on input line 206.
+
+
+LaTeX Warning: Reference `eq:st_ctrl_tau' on page 10 undefined on input line 206.
+
+) (./05_conclusions.tex
 Overfull \vbox (12.122pt too high) has occurred while \output is active []
 
 
 Overfull \vbox (12.74893pt too high) has occurred while \output is active []
 
- [10 <.././Pictures/test/snapshot_nto_01/00.pdf> <.././Pictures/test/snapshot_nto_01/01.pdf> <.././Pictures/test/snapshot_nto_01/02.pdf> <.././Pictures/test/snapshot_nto_01/03.pdf> <.././Pictures/test/snapshot_nto_01/04.pdf> <.././Pictures/test/snapshot_nto_01/05.pdf> <.././Pictures/test/snapshot_nto_01/06.pdf> <.././Pictures/test/snapshot_nto_01/07.pdf> <.././Pictures/test/snapshot_nto_01/08.pdf> <.././Pictures/test/snapshot_nto_01/09.pdf>]) (./paper_ieee.bbl
+ [10]) (./paper_ieee.bbl
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 33.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
@@ -903,51 +1295,62 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ** the default language instead.
 File: ojcsys-logo.jpg Graphic file (type jpg)
 <use ojcsys-logo.jpg>
-Package pdftex.def Info: ojcsys-logo.jpg  used on input line 62.
+Package pdftex.def Info: ojcsys-logo.jpg  used on input line 40.
 (pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
 
 Overfull \vbox (12.31969pt too high) has occurred while \output is active []
 
- [11 <.././Pictures/xy_trajectory_ssmp.pdf> <.././Pictures/xy_trajectory_vlp.pdf> <.././Pictures/xy_trajectory_nto.pdf>]
+ [11 <.././Pictures/test/snapshot_nto_01/00.pdf> <.././Pictures/test/snapshot_nto_01/01.pdf> <.././Pictures/test/snapshot_nto_01/02.pdf> <.././Pictures/test/snapshot_nto_01/03.pdf> <.././Pictures/test/snapshot_nto_01/04.pdf> <.././Pictures/test/snapshot_nto_01/05.pdf> <.././Pictures/test/snapshot_nto_01/06.pdf> <.././Pictures/test/snapshot_nto_01/07.pdf> <.././Pictures/test/snapshot_nto_01/08.pdf> <.././Pictures/test/snapshot_nto_01/09.pdf>]
 Overfull \vbox (12.122pt too high) has occurred while \output is active []
 
 
 Overfull \vbox (12.74893pt too high) has occurred while \output is active []
 
- [12 <.././Pictures/test/ssm_100_r_095.pdf> <.././Pictures/test/ssm_100_v_095.pdf> <.././Pictures/test/ssm_100_qz_095.pdf> <.././Pictures/test/ssm_100_wz_095.pdf> <.././Pictures/test/vlp_100_r_095.pdf> <.././Pictures/test/vlp_100_v_095.pdf> <.././Pictures/test/vlp_100_qz_095.pdf> <.././Pictures/test/vlp_100_wz_095.pdf> <.././Pictures/test/nto_100_r_095.pdf> <.././Pictures/test/nto_100_v_095.pdf> <.././Pictures/test/nto_100_qz_095.pdf> <.././Pictures/test/nto_100_wz_095.pdf> <../Pictures/rmse_fse_r_100.pdf> <../Pictures/rmse_fse_qz_100.pdf
-
-pdfTeX warning: pdflatex (file ../Pictures/rmse_fse_qz_100.pdf): PDF inclusion: multiple pdfs with page group included in a single page
->])
+ [12 <.././Pictures/xy_trajectory_ssmp.pdf> <.././Pictures/xy_trajectory_vlp.pdf> <.././Pictures/xy_trajectory_nto.pdf>])
 File: ojcsys-logo.jpg Graphic file (type jpg)
 <use ojcsys-logo.jpg>
-Package pdftex.def Info: ojcsys-logo.jpg  used on input line 73.
+Package pdftex.def Info: ojcsys-logo.jpg  used on input line 75.
 (pdftex.def)             Requested size: 43.36188pt x 18.6697pt.
 
 Overfull \vbox (12.31969pt too high) has occurred while \output is active []
 
- [13
+ [13 <.././Pictures/test/ssm_100_r_095.pdf> <.././Pictures/test/ssm_100_v_095.pdf> <.././Pictures/test/ssm_100_qz_095.pdf> <.././Pictures/test/ssm_100_wz_095.pdf> <.././Pictures/test/vlp_100_r_095.pdf> <.././Pictures/test/vlp_100_v_095.pdf> <.././Pictures/test/vlp_100_qz_095.pdf> <.././Pictures/test/vlp_100_wz_095.pdf> <.././Pictures/test/nto_100_r_095.pdf> <.././Pictures/test/nto_100_v_095.pdf> <.././Pictures/test/nto_100_qz_095.pdf> <.././Pictures/test/nto_100_wz_095.pdf> <../Pictures/rmse_fse_r_100.pdf> <../Pictures/rmse_fse_qz_100.pdf
 
-] (./paper_ieee.aux)
+pdfTeX warning: pdflatex (file ../Pictures/rmse_fse_qz_100.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+>] (./paper_ieee.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-Package rerunfilecheck Info: File `paper_ieee.out' has not changed.
-(rerunfilecheck)             Checksum: E2CDC26BC364022256EBD650DBFDE4F2;3649.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `paper_ieee.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `paper_ieee.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  E2CDC26BC364022256EBD650DBFDE4F2;3649.
  ) 
 Here is how much of TeX's memory you used:
- 18946 strings out of 467525
- 334375 string characters out of 5418981
- 735932 words of memory out of 5000000
- 47420 multiletter control sequences out of 15000+600000
- 688268 words of font info for 154 fonts, out of 8000000 for 9000
+ 18972 strings out of 467525
+ 335028 string characters out of 5418981
+ 750124 words of memory out of 5000000
+ 47433 multiletter control sequences out of 15000+600000
+ 690482 words of font info for 156 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,25n,79p,2171b,595s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvbo8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper_ieee.pdf (13 pages, 5563624 bytes).
+ 75i,25n,79p,2439b,597s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvbo8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on paper_ieee.pdf (13 pages, 5582778 bytes).
 PDF statistics:
- 893 PDF objects out of 1000 (max. 8388607)
- 680 compressed objects within 7 object streams
- 130 named destinations out of 1000 (max. 500000)
- 333 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 779 PDF objects out of 1000 (max. 8388607)
+ 563 compressed objects within 6 object streams
+ 142 named destinations out of 1000 (max. 500000)
+ 181 words of extra memory for PDF output out of 10000 (max. 10000000)
 

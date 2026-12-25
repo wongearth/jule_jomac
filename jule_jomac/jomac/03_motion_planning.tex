@@ -28,7 +28,7 @@ N &= N_{\mathrm{pre}} + N_{\mathrm{gait}} \times N_{c} + N_{\mathrm{post}}
 \end{align}
 where $N_{c}$ is the total number of gait cycles, and $N_{\mathrm{gait}} = T_{\mathrm{gait}}/\Delta T$ represents the number of discrete time steps within a single gait period $T_{\mathrm{gait}}$. Both $N_{\mathrm{pre}}$ and $N_{\mathrm{post}}$ are set to $N_{\mathrm{gait}}/2$, establishing a four-legged stance resting buffer before and after the point-to-point motion to ensure smooth momentum transitions. Consequently, the terminal state constraints are enforced starting at index $N_{\mathrm{stop}} = N - N_{\mathrm{post}}$. For a trot gait discretized at $25\text{ steps/cycle}$, the resulting contact schedule is illustrated in \figref{Trot-gait-graph;}.
 
-\begin{figure}[!htbp]
+\begin{figure}[!tbp]
 \centering{}\includegraphics[width=6.5cm]{../Pictures/trot_gait}\caption{Trot gait diagram. Filled blocks indicate the stance phases of the
 left front (LF), right front (RF), left hind (LH), and right hind
 (RH) legs, respectively. Unfilled blocks indicate the swing phases.}\label{fig:Trot-gait-graph;}
@@ -144,61 +144,163 @@ p^{z}_{f,i,n} & =0,\quad\forall n\in\left\{ 1,\ldots,N_{c}\right\}
 
 A summary of the optimization problem parameters is shown in \tabref{NTFPO-problem-parameters}.
 
+% \begin{table*}
+% \caption{NTFPO parameters}\label{tab:NTFPO-problem-parameters}
+
+% \renewcommand{\hhtopn}{\hhtop{====}}
+% \renewcommand{\hhmidn}{\hhmid{----}}
+% \renewcommand{\hhbotn}{\hhbot{====}}
+% \centering
+% % \begin{tabularx}{16cm}{||C|c|C|c||}
+% \begin{tabularx}{16cm}{CcCc}
+% % \hhtopn
+% \hhmidn
+% Parameter & Symbol & Value & Unit\\
+% \hhmidn
+% Solver sampling time & $\varDelta T$ & 0.02 & s\\
+% % \hhmidn
+% Gait period & $T_{\mathrm{gait}}$ & 0.5 & s\\
+% % \hhmidn
+% Weight of $\lVert F_{k}\rVert^{2}$ & $R^{\mathrm{N}}_{u}$ & $10^{-5}\times\varDelta T$ & \\
+% % \hhmidn
+% Weight of $\lVert F_{k}-F_{k+1}\rVert^{2}$ & $R^{\mathrm{N}}_{d}$ & $10^{-6}\times\varDelta T$ & \\
+% % \hhmidn
+% Min/max roll angle & $\theta^{x}_{\mathrm{min}}/\theta^{x}_{\mathrm{max}}$ & -10 / 10 & deg\\
+% % \hhmidn 
+% Min/max pitch angle & $\theta^{y}_{\mathrm{min}}/\theta^{y}_{\mathrm{max}}$ & -10 / 10 & deg\\
+% % \hhmidn 
+% Min/max vertical force & $f^{z}_{\mathrm{min}}/f^{z}_{\mathrm{max}}$ & 5 / 100 & N\\
+% % \hhmidn 
+% Friction coefficient & $\mu$ & 0.3 & \\
+% % \hhmidn 
+% Min/max HFE height & $p^{z}_{h,i,\mathrm{min}}/p^{z}_{h,i,\mathrm{max}}$ & 25 / 36 & cm\\
+% % \hhmidn 
+% Foot to HFE angle limit & $\phi$ & 30 & deg\\
+% \hhmidn
+% \multirow{2}{*}{Min/max foothold limit} & $^{C}p^{x}_{f,i/h,min}$/$^{C}p^{x}_{f,i/h,max}$ & $\begin{alignedat}{2}-17.39 & / & 19.39 & \text{, if }i\in\{1,2\}\\
+% -19.39 & / & -17.39 & \text{, if }i\in\{3,4\}
+% \end{alignedat}
+% $ & cm\\
+% \cline{2-4}
+%  & $^{C}p^{y}_{f,i/h,min}$/$^{C}p^{y}_{f,i/h,max}$ & $\begin{alignedat}{2}-9.985 & / & 19.39 & \text{, if }i\in\{1,3\}\\
+% -19.39 & / & 9.985 & \text{, if }i\in\{2,4\}
+% \end{alignedat}
+% $ & cm\\
+% \hhmidn
+% Nominal foothold & $^{C}p_{nom,i}$ &%
+% $\begin{array}{cc}
+% \left[\phantom{-}19.39;\phantom{-}11.985;0\right] & \text{, if }i=1\\
+% \left[\phantom{-}19.39;-11.985;0\right] & \text{, if }i=2\\
+% \left[-19.39;\phantom{-}11.985;0\right] & \text{, if }i=3\\
+% \left[-19.39;-11.985;0\right] & \text{, if }i=4
+% \end{array}$ & cm\\
+% \hhmidn
+% % \hhbotn
+% \end{tabularx}
+% \end{table*}
+
 \begin{table*}
 \caption{NTFPO parameters}\label{tab:NTFPO-problem-parameters}
 
-\renewcommand{\hhtopn}{\hhtop{====}}
-\renewcommand{\hhmidn}{\hhmid{----}}
-\renewcommand{\hhbotn}{\hhbot{====}}
+\renewcommand{\hhtopn}{\hhtop{======}}
+\renewcommand{\hhmidn}{\hhmid{------}}
+\renewcommand{\hhbotn}{\hhbot{======}}
 \centering
-% \begin{tabularx}{16cm}{||C|c|C|c||}
-\begin{tabularx}{16cm}{CcCc}
+% \begin{tabularx}{16cm}{CcCc}
+\begin{tabularx}{16cm}{ >{\centering\arraybackslash}X @{} c @{}>{\centering\arraybackslash}X @{} c @{} >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+
 % \hhtopn
 \hhmidn
-Parameter & Symbol & Value & Unit\\
+\multicolumn{2}{c}{Parameter} & \multicolumn{2}{c}{Symbol}  & Value & Unit\\
 \hhmidn
-Solver sampling time & $\varDelta T$ & 0.02 & s\\
+Solver sampling time & & $\varDelta T$ & & 0.02 & s\\
 % \hhmidn
-Gait period & $T_{\mathrm{gait}}$ & 0.5 & s\\
+Gait period & &  $T_{\mathrm{gait}}$ & & 0.5 & s\\
 % \hhmidn
-Weight of $\lVert F_{k}\rVert^{2}$ & $R^{\mathrm{N}}_{u}$ & $10^{-5}\times\varDelta T$ & \\
+Weight of $\lVert F_{k}\rVert^{2}$ & & $R^{\mathrm{N}}_{u}$ & & $10^{-5}\times\varDelta T$ & \\
 % \hhmidn
-Weight of $\lVert F_{k}-F_{k+1}\rVert^{2}$ & $R^{\mathrm{N}}_{d}$ & $10^{-6}\times\varDelta T$ & \\
+Weight of $\lVert F_{k}-F_{k+1}\rVert^{2}$ & & $R^{\mathrm{N}}_{d}$ & & $10^{-6}\times\varDelta T$ & \\
 % \hhmidn
-Min/max roll angle & $\theta^{x}_{\mathrm{min}}/\theta^{x}_{\mathrm{max}}$ & -10 / 10 & deg\\
+Min/max roll angle & & $\theta^{x}_{\mathrm{min}}/\theta^{x}_{\mathrm{max}}$ & & -10 / 10 & deg\\
 % \hhmidn 
-Min/max pitch angle & $\theta^{y}_{\mathrm{min}}/\theta^{y}_{\mathrm{max}}$ & -10 / 10 & deg\\
+Min/max pitch angle & & $\theta^{y}_{\mathrm{min}}/\theta^{y}_{\mathrm{max}}$ & & -10 / 10 & deg\\
 % \hhmidn 
-Min/max vertical force & $f^{z}_{\mathrm{min}}/f^{z}_{\mathrm{max}}$ & 5 / 100 & N\\
+Min/max vertical force & & $f^{z}_{\mathrm{min}}/f^{z}_{\mathrm{max}}$ & & 5 / 100 & N\\
 % \hhmidn 
-Friction coefficient & $\mu$ & 0.3 & \\
+Friction coefficient & & $\mu$ & & 0.3 & \\
 % \hhmidn 
-Min/max HFE height & $p^{z}_{h,i,\mathrm{min}}/p^{z}_{h,i,\mathrm{max}}$ & 25 / 36 & cm\\
+Min/max HFE height & & $p^{z}_{h,i,\mathrm{min}}/p^{z}_{h,i,\mathrm{max}}$ & & 25 / 36 & cm\\
 % \hhmidn 
-Foot to HFE angle limit & $\phi$ & 30 & deg\\
-\hhmidn
-\multirow{2}{*}{Min/max foothold limit} & $^{C}p^{x}_{f,i/h,min}$/$^{C}p^{x}_{f,i/h,max}$ & $\begin{alignedat}{2}-17.39 & / & 19.39 & \text{, if }i\in\{1,2\}\\
--19.39 & / & -17.39 & \text{, if }i\in\{3,4\}
-\end{alignedat}
-$ & cm\\
-\cline{2-4}
- & $^{C}p^{y}_{f,i/h,min}$/$^{C}p^{y}_{f,i/h,max}$ & $\begin{alignedat}{2}-9.985 & / & 19.39 & \text{, if }i\in\{1,3\}\\
--19.39 & / & 9.985 & \text{, if }i\in\{2,4\}
-\end{alignedat}
-$ & cm\\
-\hhmidn
-Nominal foothold & $^{C}p_{nom,i}$ &%
-$\begin{array}{cc}
-\left[\phantom{-}19.39;\phantom{-}11.985;0\right] & \text{, if }i=1\\
-\left[\phantom{-}19.39;-11.985;0\right] & \text{, if }i=2\\
-\left[-19.39;\phantom{-}11.985;0\right] & \text{, if }i=3\\
-\left[-19.39;-11.985;0\right] & \text{, if }i=4
-\end{array}$ & cm\\
-\hhmidn
-% \hhbotn
+Foot to HFE angle limit & & $\phi$ & & 30 & deg\\
+
+        \multirow{4}{*}{Min/max foothold limit} 
+            & \multirow{4}{*}{$\left\{\rule{0pt}{2.2\normalbaselineskip}\right.$} 
+            & \multirow{2}{*}{$^{C}p^{x}_{f,i/h,min}$/$^{C}p^{x}_{f,i/h,max}$} 
+            & \multirow{2}{*}{$\left\{\rule{0pt}{1.1\normalbaselineskip}\right.$} 
+            & $\begin{alignedat}{2}-17.39 & / & 19.39 & \text{, if }i\in\{1,2\} \end{alignedat} $ & cm. \\ 
+            & & & & $\begin{alignedat}{2}-19.39 & / & -17.39 & \text{, if }i\in\{3,4\} \end{alignedat} $ & cm.\\ 
+            & & \multirow{2}{*}{$^{C}p^{y}_{f,i/h,min}$/$^{C}p^{y}_{f,i/h,max}$} 
+            & \multirow{2}{*}{$\left\{\rule{0pt}{1.1\normalbaselineskip}\right.$} 
+            & $\begin{alignedat}{2}-9.985 & / & 19.39 & \text{, if }i\in\{1,3\} \end{alignedat}$ & cm. \\ 
+            & & & & $\begin{alignedat}{2}-19.39 & / & 9.985 & \text{, if }i\in\{2,4\} \end{alignedat}$ & cm.\\
+        \multirow{4}{*}{Nominal foothold} & 
+        & \multirow{4}{*}{$^{C}p_{nom,i}$} 
+        & \multirow{4}{*}{$\left\{\rule{0pt}{2.2\normalbaselineskip}\right.$}
+        & $\left[\phantom{-}19.39;\phantom{-}11.985;0\right] \text{, if }i=1 & \multirow{4}{*}{cm.}\\
+        &&&&& $\left[\phantom{-}19.39;-11.985;0\right]  \text{, if }i=2$\\
+        &&&&& $\left[-19.39;\phantom{-}11.985;0\right] \text{, if }i=3$\\
+        &&&&& $\left[-19.39;-11.985;0\right]  \text{, if }i=4 $ 
+        \hhmidn
+    % \hhbotn
 \end{tabularx}
 \end{table*}
 
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Example 4$\times$4 Table with Nested Left Braces}
+    \label{tab:merged_brace_nested_nopkg}
+    \footnotesize
+    \begin{tabularx}{\columnwidth}{|>{\centering\arraybackslash}X @{} c @{} | >{\centering\arraybackslash}X @{} c @{} | >{\centering\arraybackslash}X | >{\centering\arraybackslash}X|}
+        \hline
+        \multicolumn{2}{|c|}{\textbf{Col 1}} & \multicolumn{2}{c|}{\textbf{Col 2}} & \textbf{Col 3} & \textbf{Col 4} \\
+        \hline
+        \multirow{4}{*}{Row 1--4} 
+            & \multirow{4}{*}{$\left\{\rule{0pt}{2.2\normalbaselineskip}\right.$} 
+            & \multirow{2}{*}{Row 1--2} 
+            & \multirow{2}{*}{$\left\{\rule{0pt}{1.1\normalbaselineskip}\right.$} 
+            & Row 1 & \multirow{2}{*}{Row 1--2} \\ \cline{5-5}
+            & & & & Row 2 & \\ \cline{3-6}
+            & & \multirow{2}{*}{Row 3--4} 
+            & \multirow{2}{*}{$\left\{\rule{0pt}{1.1\normalbaselineskip}\right.$} 
+            & Row 3 & \multirow{2}{*}{Row 3--4} \\ \cline{5-5}
+            & & & & Row 4 & \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Example 4$\times$4 Table (Brace on Row 1--2 Only)}
+    \label{tab:merged_brace_partial_nopkg}
+    \footnotesize
+    \begin{tabularx}{\columnwidth}{|>{\centering\arraybackslash}X @{} c @{} | >{\centering\arraybackslash}X @{} c @{} | >{\centering\arraybackslash}X | >{\centering\arraybackslash}X|}
+        \hline
+        \multicolumn{2}{|c|}{\textbf{Col 1}} & \multicolumn{2}{c|}{\textbf{Col 2}} & \textbf{Col 3} & \textbf{Col 4} \\
+        \hline
+        \multirow{4}{*}{Row 1--4} 
+            & \multirow{4}{*}{$\left\{\rule{0pt}{2.2\normalbaselineskip}\right.$} 
+            & \multirow{2}{*}{Row 1--2} 
+            & \multirow{2}{*}{$\left\{\rule{0pt}{1.1\normalbaselineskip}\right.$} 
+            & Row 1 & \multirow{2}{*}{Row 1--2} \\ \cline{5-5}
+            & & & & Row 2 & \\ \cline{3-6}
+            & & \multicolumn{2}{c|}{\multirow{2}{*}{Row 3--4}} & Row 3 & \multirow{2}{*}{Row 3--4} \\ \cline{5-5}
+            & & \multicolumn{2}{c|}{}                          & Row 4 & \\
+        \hline
+    \end{tabularx}
+\end{table}
 
 Once the offline nonlinear trajectory optimization converges, only the kinematic and timing references are extracted and passed to the higher-bandwidth ($500\text{ Hz}$) online control framework described in Section~\ref{sec:WBC}. Specifically, the optimized center-of-mass (CoM) pose, velocity, and spatial acceleration trajectories---resampled from the $50\text{ Hz}$ optimization grid to $500\text{ Hz}$ via linear interpolation---are supplied to the stance-leg QP-based WBC, while the discrete foothold locations and phase-timing schedule guide the swing-leg inverse dynamics controller. Crucially, the ground reaction forces (GRFs) computed during the offline optimization are \emph{not} fed forward into the online controller. Instead, the WBC recalculates the optimal stance-leg GRFs in real time using immediate state and contact feedback. This decoupling is essential to maintain balance and tracking accuracy in the presence of local uncertainties---such as unmodeled leg inertia, minor contact timing mismatches, or external disturbances---that the offline global planner cannot foresee.
 
