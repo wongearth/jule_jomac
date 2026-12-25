@@ -31,7 +31,7 @@ The offline nonlinear trajectory and foot placement optimization (NTFPO) problem
         \foreach \j in {0,...,4} {%
             \pgfmathtruncatemacro{\k}{\i*5+\j}%
             \ifnum\k<10
-                \includegraphics[width=0.8\columnwidth]{.././Pictures/test/snapshot_nto_01/0\k.pdf}%
+                \includegraphics[width=0.4\columnwidth]{.././Pictures/test/snapshot_nto_01/0\k.pdf}%
             \else
                 \includegraphics[width=0.4\columnwidth]{.././Pictures/test/snapshot_nto_01/\k.pdf}%
             \fi
@@ -39,8 +39,22 @@ The offline nonlinear trajectory and foot placement optimization (NTFPO) problem
         }%
     }\ifnum\i<1\\[4pt]\fi% <-- Vertical space between the two rows
 }
+% \foreach \i in {0,...,1} {%
+%     \resizebox{17cm}{!}{%
+%         \foreach \j in {0,...,4} {%
+%             \pgfmathtruncatemacro{\k}{\i*5+\j+1}%
+%             \ifnum\k<10\relax
+%                 \includegraphics[width=0.4\columnwidth]{.././Pictures/test/snapshot_nto_03/0\k.pdf}%
+%             \else
+%                 \includegraphics[width=0.4\columnwidth]{.././Pictures/test/snapshot_nto_03/\k.pdf}%
+%             \fi
+%             \ifnum\j<4\hspace{8pt}\fi
+%         }%
+%     }\ifnum\i<1\\[4pt]\fi
+% }
+
 %
-\caption{Snapshots of the robot executing a sample point-to-point maneuver in NVIDIA Isaac Sim.}
+\caption{Snapshots of the robot executing a sample point-to-point maneuver ($\Delta x = 1.496\,\mathrm{m}$, $\Delta y = -1.137\,\mathrm{m}$, $\Delta \psi = 83.35^{\circ}$, $T_\text{target}=2.5 \text{ s.}$), in NVIDIA Isaac Sim.}
 \label{fig:Snapshots-showing-the}
 \end{figure*}
 
@@ -49,8 +63,43 @@ The offline nonlinear trajectory and foot placement optimization (NTFPO) problem
 \subfloat[SSMP]{\includegraphics[width=0.8\columnwidth]{.././Pictures/xy_trajectory_ssmp}}\par
 \subfloat[VLP]{\includegraphics[width=0.8\columnwidth]{.././Pictures/xy_trajectory_vlp}}\par
 \subfloat[NTFPO]{\includegraphics[width=0.8\columnwidth]{.././Pictures/xy_trajectory_nto}}
-\caption{Comparison of horizontal base trajectories and corresponding foothold locations for the three planning strategies on a sample maneuver ($\Delta x = 1.25\,\mathrm{m}$, $\Delta y = -1.1\,\mathrm{m}$, $\Delta \psi = 85^{\circ}$), prescribed time 2.0 seconds.}\label{fig:Horizontal-trajectory-of}
+\caption{Comparison of horizontal base trajectories and corresponding foothold locations for the three planning strategies on a sample maneuver ($\Delta x = 1.496\,\mathrm{m}$, $\Delta y = -1.137\,\mathrm{m}$, $\Delta \psi = 83.35^{\circ}$, $T_\text{target}=2.5 \text{ s.}$)}\label{fig:Horizontal-trajectory-of}
 \end{figure}
+
+
+\begin{figure*}[!t]
+\centering
+\foreach \i in {1,...,1}{%
+	\subfloat[SSMP.\label{fig:Tracking-ssm}]{%
+		\resizebox{0.9\textwidth}{!}{%
+			% \includegraphics{.././Pictures/test/ssm_100/r_00\i}%
+			\includegraphics{.././Pictures/test/ssm_100_r_095}%
+			\includegraphics{.././Pictures/test/ssm_100_v_095}%
+			\includegraphics{.././Pictures/test/ssm_100_qz_095}%
+			\includegraphics{.././Pictures/test/ssm_100_wz_095}%
+		}%
+	}\par\smallskip
+	\subfloat[VLP.\label{fig:Tracking-vel-limited}]{%
+		\resizebox{0.9\textwidth}{!}{%
+			\includegraphics{.././Pictures/test/vlp_100_r_095}%
+			\includegraphics{.././Pictures/test/vlp_100_v_095}%
+			\includegraphics{.././Pictures/test/vlp_100_qz_095}%
+			\includegraphics{.././Pictures/test/vlp_100_wz_095}%
+		}%
+	}\par\smallskip
+	\subfloat[NTFPO.\label{fig:Tracking-nto-1}]{%
+		\resizebox{0.9\textwidth}{!}{%
+			\includegraphics{.././Pictures/test/nto_100_r_095}%
+			\includegraphics{.././Pictures/test/nto_100_v_095}%
+			\includegraphics{.././Pictures/test/nto_100_qz_095}%
+			\includegraphics{.././Pictures/test/nto_100_wz_095}%
+		}%
+	}%
+}
+\caption{Tracking results for the three planning strategies on a  sampled trial maneuver ($\Delta x = 1.496\,\mathrm{m}$, $\Delta y = -1.137\,\mathrm{m}$, $\Delta \psi = 83.35^{\circ}$, $T_\text{target}=2.5 \text{ s.}$)}
+\label{fig:Tracking-comparison}
+\end{figure*}
+
 
 \figref{Tracking-comparison} compares the distance, linear velocity, yaw angle, and yaw-rate tracking profiles for SSMP, VLP, and NTFPO over a sample $2\text{ s}$ maneuver. For horizontal translation, SSMP generates a step-like distance reference that the WBC cannot follow abruptly, resulting in oscillatory velocity tracking, a substantial residual velocity ($\approx 0.6\text{ m/s}$), and a pronounced endpoint undershoot relative to the $1.32\text{ m}$ target. VLP smooths the command with a jerk-limited ramp and trapezoidal velocity profile; however, the actual response lags initially before exhibiting significant velocity overshoot (peaking near $1.35\text{ m/s}$) and slight endpoint overshoot ($\approx 1.45\text{ m}$) at $t = 2\text{ s}$. In contrast, NTFPO produces a dynamically feasible S-curve distance profile with a smooth, bell-shaped velocity command ($\approx 1.2\text{ m/s}$ peak), enabling the robot to closely track both position and velocity throughout the maneuver and settle accurately on the target with near-zero terminal velocity.
 
@@ -88,39 +137,6 @@ For rotational motion, all three strategies closely track their respective yaw-a
 % \label{fig:Tracking-comparison}
 % \end{figure*}
 
-
-\begin{figure*}[!t]
-\centering
-\foreach \i in {1,...,1}{%
-	\subfloat[SSMP.\label{fig:Tracking-ssm}]{%
-		\resizebox{0.9\textwidth}{!}{%
-			% \includegraphics{.././Pictures/test/ssm_100/r_00\i}%
-			\includegraphics{.././Pictures/test/ssm_100_r_095}%
-			\includegraphics{.././Pictures/test/ssm_100_v_095}%
-			\includegraphics{.././Pictures/test/ssm_100_qz_095}%
-			\includegraphics{.././Pictures/test/ssm_100_wz_095}%
-		}%
-	}\par\smallskip
-	\subfloat[VLP.\label{fig:Tracking-vel-limited}]{%
-		\resizebox{0.9\textwidth}{!}{%
-			\includegraphics{.././Pictures/test/vlp_100_r_095}%
-			\includegraphics{.././Pictures/test/vlp_100_v_095}%
-			\includegraphics{.././Pictures/test/vlp_100_qz_095}%
-			\includegraphics{.././Pictures/test/vlp_100_wz_095}%
-		}%
-	}\par\smallskip
-	\subfloat[NTFPO.\label{fig:Tracking-nto-1}]{%
-		\resizebox{0.9\textwidth}{!}{%
-			\includegraphics{.././Pictures/test/nto_100_r_095}%
-			\includegraphics{.././Pictures/test/nto_100_v_095}%
-			\includegraphics{.././Pictures/test/nto_100_qz_095}%
-			\includegraphics{.././Pictures/test/nto_100_wz_095}%
-		}%
-	}%
-}
-\caption{Tracking results for the three planning strategies on a randomly sampled trial maneuver.}
-\label{fig:Tracking-comparison}
-\end{figure*}
 
 \subsection{\uppercase{Experimental Protocol and Data Collection}}
 A total of 100 target states are randomly sampled for evaluation. The target horizontal position components are drawn independently from uniform distributions, $p^{x}_{d}, p^{y}_{d} \sim \mathcal{U}(-1.5, 1.5)\text{ m}$, while the target yaw angle is sampled from $\theta^{z}_{d} \sim \mathcal{U}(-\pi, \pi)\text{ rad}$. For each target, the prescribed completion time ($t_{f}$) is determined from the VLP completion time ($t^{\mathrm{VLP}}_{f}$) by rounding up to the next integer multiple of the gait period:
