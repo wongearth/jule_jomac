@@ -1,4 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands (IEEE).
+\usepackage[T1]{fontenc} % optional
+\usepackage[cmintegrals]{newtxmath}
+\usepackage{bm} % optional
 \usepackage{amsmath,amssymb}
 \usepackage{xurl}
 \usepackage{tabularx}
@@ -63,6 +66,10 @@
 \newcommand{\hhtopn}{\hhtop{-}}
 \newcommand{\hhmidn}{\hhmid{-}}
 \newcommand{\hhbotn}{\hhbot{-}}
+
+\renewcommand{\thesubsectiondis}{\Alph{subsection}}
+\renewcommand{\thesubsection}{\thesection-\Alph{subsection}}
+
 
 \usepackage{colortbl}
 \AtBeginEnvironment{table}{\setlength{\doublerulesep}{0pt}\arrayrulecolor{black}}

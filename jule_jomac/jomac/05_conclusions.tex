@@ -1,46 +1,7 @@
-% \section{CONCLUSION}
+\section{CONCLUSION} \label{sec:conclusion}
 
-% This paper presented an nonlinear trajectory and foot placement (NTFPO) formulation for short-range, point-to-point motion planning of a quadruped robot with a prescribed completion time on flat terrain using a trot gait. Because the travel distances are limited to only a few body lengths ($p_{d}^{x}, p_{d}^{y} \sim U(-1.5, 1.5)~\text{m}$), the locomotion is governed by transient acceleration and deceleration phases rather than steady-state cruising, requiring tight coordination between body momentum and foot placement. To address this, the proposed formulation jointly optimizes the CoM trajectory and foothold locations subject to single rigid-body dynamics, friction-cone constraints, and leg-workspace constraints. The resulting trajectories are generated offline and tracked online using a control framework consisting of inverse-dynamics control for the swing legs and quadratic-programming-based whole-body control for the stance legs.
+This paper addressed the problem of short-range, point-to-point locomotion with a prescribed completion time (P2P-T) for quadruped robots on flat terrain. Unlike conventional velocity-tracking paradigms designed for indefinite steady-state cruising, P2P-T maneuvers span only a few body lengths and require the robot to accelerate from rest, coordinate translation with large heading changes, and decelerate to a controlled stop at an exact target pose within a fixed deadline. Because underactuated legged systems must maintain feasible contact forces and kinematic configurations throughout these transient phases, decoupled heuristic or purely kinematic planners struggle to simultaneously ensure smooth pacing and terminal precision.
 
-% Three motion-planning strategies were evaluated: SSMP with a heuristic
-% footstep planner, VLP using the Ruckig jerk-limited trajectory library,
-% and the proposed NTFPO approach. All three strategies were implemented
-% and evaluated in simulation using a custom-designed quadruped robot
-% in NVIDIA Isaac Sim.
+To solve this problem, we proposed an offline-to-online hierarchical framework centered on nonlinear trajectory and foot placement optimization (NTFPO). By computing the entire finite-horizon motion offline prior to execution, NTFPO eliminates real-time solver bottlenecks and jointly optimizes the center-of-mass (CoM) trajectory and discrete foothold sequence subject to single rigid-body dynamics, friction-cone limits, and leg-workspace constraints. This produces dynamically consistent, non-uniform stepping patterns and smooth S-curve motion profiles tailored directly to the target pose and deadline. The resulting references are executed online via inverse-dynamics control for the swing legs and quadratic-programming-based whole-body control (QP-WBC) for the stance legs, enabling real-time recalculation of ground reaction forces to maintain stability under local tracking errors.
 
-% The evaluation involved randomly sampled target states, with horizontal
-% positions sampled from $p^{x}_{d},p^{y}_{d}\sim\mathcal{U}(-1.5,1.5)\text{ m}$
-% and yaw angles from $\theta^{z}_{d}\sim\mathcal{U}(-\pi,\pi)\text{ rad}$.
-% Tracking performance was evaluated using horizontal position and yaw
-% angle errors, quantified by their respective root mean square errors
-% and absolute final state errors.
-
-% Across the evaluations, NTFPO achieved the lowest horizontal position
-% tracking errors. Compared with SSMP, NTFPO reduced horizontal position
-% RMSE by approximately 32.25\% and absolute final position error by
-% 79.84\%. Compared with VLP, the corresponding reductions were 43.30\%
-% and 54.40\%, respectively.
-
-% Regarding yaw tracking, NTFPO exhibited a higher RMSE than the other
-% two strategies, with a mean approximately twice that of SSMP. One
-% possible explanation is the coupling between the rotational DoF, which
-% allows roll and pitch deviations to contribute to yaw tracking errors.
-% Nevertheless, the yaw RMSE and absolute FSE remained small for all
-% three strategies, below $0.51^{\circ}$ and $0.015^{\circ}$, respectively.
-% These results indicate that NTFPO improves horizontal position tracking
-% while maintaining comparable yaw accuracy.
-
-% Overall, the results demonstrate that jointly optimizing the CoM trajectory
-% and foothold locations improves point-to-point tracking performance
-% compared with the two baseline strategies. The proposed NTFPO approach
-% therefore provides an effective motion-planning strategy for point-to-point
-% quadruped locomotion on flat terrain.
-
-
-\section{CONCLUSION}
-
-This paper presented a nonlinear trajectory and foot placement optimization (NTFPO) formulation for short-range, point-to-point motion planning of a quadruped robot with a prescribed completion time on flat terrain using a trot gait. Because the travel distances span only a few body lengths, the locomotion is governed by transient acceleration and deceleration phases rather than steady-state cruising, requiring tight coordination between body momentum and foot placement. To address this, the proposed formulation jointly optimizes the CoM trajectory and foothold locations subject to single rigid-body dynamics, friction-cone constraints, and leg-workspace constraints. The resulting trajectories are generated offline and tracked online using inverse-dynamics control for the swing legs and quadratic-programming-based whole-body control for the stance legs.
-
-The proposed NTFPO approach was evaluated in NVIDIA Isaac Sim using a custom-designed quadruped robot and compared against two baselines: SSMP with a heuristic footstep planner and VLP using the Ruckig jerk-limited trajectory library. Over randomly sampled target states with horizontal positions $p^{x}_{d}, p^{y}_{d} \sim \mathcal{U}(-1.5, 1.5)\text{ m}$ and yaw angles $\theta^{z}_{d} \sim \mathcal{U}(-\pi, \pi)\text{ rad}$, tracking performance was quantified using root mean square errors (RMSE) and absolute final state errors (FSE) for both horizontal position and yaw angle.
-
-Across all evaluations, NTFPO achieved the lowest horizontal position tracking errors---reducing horizontal position RMSE by approximately $32.25\%$ and absolute FSE by $79.84\%$ relative to SSMP, and by $43.30\%$ and $54.40\%$, respectively, relative to VLP. Although NTFPO exhibited a higher yaw RMSE (with a mean approximately twice that of SSMP), potentially due to rotational-axis coupling allowing roll and pitch deviations to affect yaw tracking, both yaw RMSE and absolute FSE remained very small across all three strategies (below $0.51^{\circ}$ and $0.015^{\circ}$, respectively). Overall, these results demonstrate that jointly optimizing the CoM trajectory and foothold locations substantially improves horizontal position tracking while preserving comparable yaw accuracy, making NTFPO an effective planning strategy for short-range, point-to-point quadruped locomotion on flat terrain.
+The framework was validated in NVIDIA Isaac Sim on a custom-designed quadruped robot across 100 randomized target states ($p^{x}_{d}, p^{y}_{d} \sim \mathcal{U}(-1.5, 1.5)\,\mathrm{m}$ and $\theta^{z}_{d} \sim \mathcal{U}(-\pi, \pi)\,\mathrm{rad}$), benchmarked against static-stability-margin-based planning (SSMP) and velocity-limited planning (VLP). Across all evaluations, NTFPO achieved the lowest horizontal position errors---reducing $\mathrm{RMSE}_{r}$ by $32.25\%$ and $\lvert\mathrm{FSE}_{r}\rvert$ by $79.84\%$ relative to SSMP, and by $43.30\%$ and $54.40\%$, respectively, relative to VLP. Although NTFPO exhibited a higher transient yaw RMSE (likely due to rotational-axis coupling allowing permitted roll and pitch deviations to affect yaw tracking), both yaw RMSE and $\lvert\mathrm{FSE}_{\theta^{z}}\rvert$ remained negligible across all three strategies. Overall, these results confirm that jointly optimizing CoM motion and foot placement over the full prescribed horizon overcomes the tracking and settling limitations of decoupled baselines, delivering accurate, agile P2P-T quadruped locomotion on flat terrain.

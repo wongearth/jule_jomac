@@ -30,7 +30,7 @@ C.~Semini, V.~Barasuol, T.~Boaventura, M.~Frigerio, M.~Focchi, D.~G. Caldwell, a
 J.~Lee, J.~Hwangbo, L.~Wellhausen, V.~Koltun, and M.~Hutter, ``Learning quadrupedal locomotion over challenging terrain,'' vol.~5, no.~47, oct 2020.
 
 \bibitem{Hutter2017}
-M.~Hutter, C.~Gehring, A.~Lauber, F.~Günther, C.~D. Bellicoso, V.~Tsounis, P.~Fankhauser, R.~Diethelm, S.~Bachmann, M.~Blösch, H.~Kolvenbach, M.~Bjelonic, L.~Isler, and K.~Meyer, ``\BIBforeignlanguage{en}{Anymal - toward legged robots for harsh environments},'' 2017.
+M.~Hutter, C.~Gehring, A.~Lauber, F.~G{\"u}nther, C.~D. Bellicoso, V.~Tsounis, P.~Fankhauser, R.~Diethelm, S.~Bachmann, M.~Bl{\"o}sch, H.~Kolvenbach, M.~Bjelonic, L.~Isler, and K.~Meyer, ``\BIBforeignlanguage{en}{Anymal - toward legged robots for harsh environments},'' 2017.
 
 \bibitem{Nguyen2019}
 Q.~Nguyen, M.~J. Powell, B.~Katz, J.~D. Carlo, and S.~Kim, ``Optimized jumping on the {MIT} cheetah 3 robot,'' in \emph{2019 International Conference on Robotics and Automation ({ICRA})}.\hskip 1em plus 0.5em minus 0.4em\relax {IEEE}, may 2019.
@@ -42,9 +42,7 @@ B.~Katz, J.~D. Carlo, and S.~Kim, ``Mini cheetah: A platform for pushing the lim
 J.~He, J.~Shao, G.~Sun, and X.~Shao, ``Survey of quadruped robots coping strategies in complex situations,'' \emph{Electronics}, vol.~8, no.~12, p. 1414, nov 2019.
 
 \bibitem{Rudin_2022}
-\BIBentryALTinterwordspacing
-N.~Rudin, D.~Hoeller, P.~Reist, and M.~Hutter, ``Learning to walk in minutes using massively parallel deep reinforcement learning,'' in \emph{Proceedings of the 5th Conference on Robot Learning}, ser. Proceedings of Machine Learning Research, A.~Faust, D.~Hsu, and G.~Neumann, Eds., vol. 164.\hskip 1em plus 0.5em minus 0.4em\relax PMLR, 08--11 Nov 2022, pp. 91--100. [Online]. Available: \url{https://proceedings.mlr.press/v164/rudin22a.html}
-\BIBentrySTDinterwordspacing
+N.~Rudin, D.~Hoeller, P.~Reist, and M.~Hutter, ``Learning to walk in minutes using massively parallel deep reinforcement learning,'' in \emph{Proceedings of the 5th Conference on Robot Learning}, ser. Proceedings of Machine Learning Research, A.~Faust, D.~Hsu, and G.~Neumann, Eds., vol. 164.\hskip 1em plus 0.5em minus 0.4em\relax PMLR, 08--11 Nov 2022, pp. 91--100.
 
 \bibitem{winkler2018towr}
 A.~W. Winkler, C.~D. Bellicoso, M.~Hutter, and J.~Buchli, ``Gait and trajectory optimization for legged systems through phase-based end-effector parameterization,'' \emph{IEEE Robotics and Automation Letters}, vol.~3, no.~3, pp. 1560--1567, 2018.

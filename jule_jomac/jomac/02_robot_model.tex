@@ -1,22 +1,24 @@
-\section{QUADRUPED ROBOT MODEL AND CONTROL ARCHITECTURE\vspace{10pt}}
+\section{QUADRUPED ROBOT MODEL AND CONTROL ARCHITECTURE} \label{sec:modeling}
 
 \subsection{QUADRUPED ROBOT MODEL}\label{subsec:QUADRUPED-ROBOT-MODEL}
 
-In this study, the quadruped robot (\figref{Quadruped-Robot}) is a custom design inspired by the MIT Mini Cheetah platform \cite{Katz2019}. It consists of four identical legs, each with 3-DoF actuated by quasi-direct drive
-actuators. The total robot mass is 11.272 kg, comprising a 5.104 kg
-base and four legs of 1.542 kg each. In each leg (\figref{Mechanical-Leg-1}),
-all three actuators are mounted near the hip, close to the base, resulting
-in low distal-link inertia. Consequently, the swinging-leg dynamics
-have a relatively small influence on the overall robot dynamics, supporting
-the use of the single rigid-body approximation in the planning and
-control framework presented in this paper. The hip abduction/adduction
-(HAA), hip flexion/extension (HFE), and knee flexion/extension (KFE)
-joints have ranges of motion of $\pm90^{\circ}$, $\pm180^{\circ}$,
-and $\pm155^{\circ}$, respectively. The robot parameters are listed
-in \tabref{Quadruped-Robot-Params}.
+% In this study, the quadruped robot (\figref{Quadruped-Robot}) is a custom design inspired by the MIT Mini Cheetah platform \cite{Katz2019}. It consists of four identical legs, each with 3-DoF actuated by quasi-direct drive
+% actuators. The total robot mass is 11.272 kg, comprising a 5.104 kg
+% base and four legs of 1.542 kg each. In each leg (\figref{Mechanical-Leg-1}),
+% all three actuators are mounted near the hip, close to the base, resulting
+% in low distal-link inertia. Consequently, the swinging-leg dynamics
+% have a relatively small influence on the overall robot dynamics, supporting
+% the use of the single rigid-body approximation in the planning and
+% control framework presented in this paper. The hip abduction/adduction
+% (HAA), hip flexion/extension (HFE), and knee flexion/extension (KFE)
+% joints have ranges of motion of $\pm90^{\circ}$, $\pm180^{\circ}$,
+% and $\pm155^{\circ}$, respectively. The robot parameters are listed
+% in \tabref{Quadruped-Robot-Params}.
+In this study, the quadruped robot (\figref{Quadruped-Robot}) is a custom design inspired by the MIT Mini Cheetah platform \cite{Katz2019}. It consists of four identical legs, each with 3-DoF actuated by quasi-direct drive actuators: hip abduction/adduction (HAA), hip flexion/extension (HFE), and knee flexion/extension (KFE). In each leg (\figref{Mechanical-Leg-1}), all three actuators are mounted near the hip, close to the base, resulting in low distal-link inertia. Consequently, the swinging-leg dynamics have a relatively small influence on the overall robot dynamics, supporting the use of the single rigid-body approximation in the planning and control framework presented in this paper. The specific robot parameters and joint ranges of motion are listed in \tabref{Quadruped-Robot-Params}.
+
 
 \begin{figure*}[!htbp]
-\centering{}\includegraphics[width=12cm]{.././Pictures/quad_robot_paper}\caption{Quadruped robot.}\label{fig:Quadruped-Robot}
+\centering{}\includegraphics[width=12cm]{.././Pictures/quad_robot_paper_new}\caption{Quadruped robot.}\label{fig:Quadruped-Robot}
 \end{figure*}
 
 \begin{figure}[!htbp]
@@ -34,6 +36,9 @@ in \tabref{Quadruped-Robot-Params}.
 % \hhtopn
 \multicolumn{2}{c}{Parameter} & Value & Unit\\
 \hhmidn
+\multicolumn{2}{c}{Total mass} & 11.272  & kg\\
+
+
 \multicolumn{2}{c}{Base mass} & 5.104 & kg\\
 % \hhmidn
 \multicolumn{2}{c}{Hip mass} & 0.617 & kg\\
@@ -44,17 +49,10 @@ in \tabref{Quadruped-Robot-Params}.
 \multicolumn{2}{c}{Lower link mass} & 0.117 & kg\\
 \multicolumn{2}{c}{Lower link length} & 20.85 & cm\\
 
-% \hhmidn
-% \multirow{2}{*}{Upper link} & Mass & 0.808 & kg\\
-% 		%  \hhline{~|---||} & Length & 20.85 & cm\\
-% 		  & Length & 20.85 & cm\\
-% 		  \hhline{-|---||}
-% % \hhmidn
-% \multirow{2}{*}{Lower link} & Mass & 0.117 & kg\\
-% 		  & Length & 20.85 & cm\\
-% 		  \hhline{-|---||}
-% \hhmidn
 \multicolumn{2}{c}{Foot diameter} & 4 & cm\\
+\multicolumn{2}{c}{HAA range} & $\pm 90$ & degrees\\
+\multicolumn{2}{c}{HFE range} & $\pm 180$ & degrees\\
+\multicolumn{2}{c}{KFE range} & $\pm 155$ & degrees\\
 % \hhbotn
 \hhmidn
 \end{tabularx}
@@ -63,17 +61,17 @@ in \tabref{Quadruped-Robot-Params}.
 
 \subsection{MOTION CONTROL}\label{sec:Motion-Control}
 The motion control framework consists of two components: an inverse-dynamics swing-leg controller that tracks desired foot trajectories, and a quadratic-programming-based whole-body stance-leg controller that regulates base motion. The robot dynamics is approximated by the single rigid-body model
-expressed in inertial frame $\{I\}$:
+expressed in inertial frame $\{0\}$:
 \begin{multline}
 \underset{\mathcal{M}}{\underbrace{\left[\begin{array}{cc}
 mI_{3} & 0\\
-0 & I
+0 & \mathbf{I}
 \end{array}\right]}}\underset{\mathcal{A}}{\underbrace{\left[\begin{array}{c}
 \ddot{p}\\
 \dot{\omega}
 \end{array}\right]}}+\underset{C}{\underbrace{\left[\begin{array}{c}
 -mg\\
-\omega\times\left(I\omega\right)
+\omega\times\left(\mathbf{I}\omega\right)
 \end{array}\right]}}\\
 =\underset{S}{\underbrace{\left[\begin{array}{ccc}
 I_{3} & \cdots & I_{3}\\
@@ -84,7 +82,7 @@ f_{1}\\
 f_{4}
 \end{array}\right]}}
 \end{multline}
-where $m$ is the robot mass, $I\in\mathbb{R}^{3\times3}$ is the
+where $m$ is the robot mass, $\mathbf{I}\in\mathbb{R}^{3\times3}$ is the
 inertia matrix about the CoM, $g=[0;0;-9.81]\text{ m/s}^{2}$ is the
 gravitational acceleration vector, and $I_{3}\in\mathbb{R}^{3\times3}$
 is the identity matrix. The vector $p\in\mathbb{R}^{3}$ is the CoM
@@ -119,7 +117,7 @@ chosen because, among the trajectories considered, it produces the
 lowest peak velocity (Table 2.2 in \cite{Biagiotti2008}). These desired
 motion trajectories serve as the target states for the swing/stance
 leg controllers, which compute the corresponding joint torque commands
-$T_{d}=[\tau_{1,d};\ldots;\tau_{4,d}]$, where $\tau_{i,d}\in\mathbb{R}^{3}$
+$T_{d}=[\tau_{1,d},\ldots,\tau_{4,d}]$, where $\tau_{i,d}\in\mathbb{R}^{3}$
 is the vector of joint torque commands for leg $i$. The control framework
 also includes a state estimator for the base states and the binary
 contact state of each foot.
@@ -165,7 +163,7 @@ k_{p}=\omega^{2}_{n,d},k_{v}=2\zeta\omega_{n,d}\label{eq:kp_kv_id_control}
 \end{equation}
 
 
-\subsection{STANCE LEG CONTROL} \label{sec:WBC}
+\subsection{STANCE LEG CONTROL} \label{subsec:WBC}
 
 Stance leg control employs Whole Body Control (WBC) to compute optimal GRFs that regulate the robot base motion. The WBC formulates a quadratic optimization problem based on the single rigid-body model \cite{Gehring2013}, which is solved using OSQP \cite{Stellato2020}.
 
@@ -176,14 +174,14 @@ motion:
 \mathcal{F}_{d}=\mathcal{M}\left(\mathcal{A}_{d}+k^{b}_{v}\left(\mathcal{V}_{d}-\mathcal{V}\right)\right.\\
 \left.+k^{b}_{p}\left[\begin{array}{c}
 p_{d}-p\\
-\log(\left.^{I}R_{B,d}\right.\left.^{I}R_{B}\right.^{T})
+\log(\left.^{0}R_{B,d}\right.\left.^{0}R_{B}\right.^{T})
 \end{array}\right]\right)+C\label{eq:st_ctrl_tau}
 \end{multline}
-where $\left.^{I}R_{B}\right.\in\mathbb{R}^{3\times3}$ is the rotation
+where $\left.^{0}R_{B}\right.\in\mathbb{R}^{3\times3}$ is the rotation
 matrix transforming vectors from the base frame $\{B\}$ to the inertial
-frame $\{I\}$, the controller gains $k^{b}_{p}$ and $k^{b}_{v}$
+frame $\{0\}$, the controller gains $k^{b}_{p}$ and $k^{b}_{v}$
 are calculated similarly to \eqref{kp_kv_id_control} with desired
-natural frequency of $4\pi$ and damping ration of $1$.
+natural frequency of $4\pi$ and damping ratio of $1$.
 
 The optimization problem is then formulated as a quadratic program:
 \begin{equation}
@@ -216,12 +214,12 @@ limit the horizontal contact force within the friction pyramid.
 Finally, the optimized GRFs are mapped to individual joint torques
 using the leg dynamics
 \begin{equation}
-M_{i}\ddot{q}_{i}+C_{i}\dot{q}_{i}+G_{i}=\tau_{i,d}+J^{T}_{i}\left.^{I}R^{T}_{B}\right.f_{i}
+M_{i}\ddot{q}_{i}+C_{i}\dot{q}_{i}+G_{i}=\tau_{i,d}+J^{T}_{i}\left.^{0}R^{T}_{B}\right.f_{i}
 \end{equation}
 assuming that joint accelerations during stance are negligible ($\ddot{q}_{i}\approx0$),
 the joint torque commands are computed as follows:
 \begin{equation}
-\tau_{i,d}=C_{i}\dot{q}_{i}+G_{i}-J^{T}_{i}\left.^{I}R^{T}_{B}\right.f_{i}\label{eq:f_to_tau}
+\tau_{i,d}=C_{i}\dot{q}_{i}+G_{i}-J^{T}_{i}\left.^{0}R^{T}_{B}\right.f_{i}\label{eq:f_to_tau}
 \end{equation}
 
 \begin{table*}
@@ -287,12 +285,12 @@ the continuous-time process dynamics for the translation estimator
 are modeled as
 \begin{align}
 \dot{p}_{b} & =v_{b}\\
-\dot{v}_{b} & =a_{b}=\left.^{I}R_{B}\right.\left.^{B}a_{m}\right.+g\\
+\dot{v}_{b} & =a_{b}=\left.^{0}R_{B}\right.\left.^{B}a_{m}\right.+g\\
 \dot{p}_{i} & =v_{i}=0\label{eq:state-est-x3}
 \end{align}
 where $p_{b}$, $v_{b}$, and $a_{b}\in\mathbb{R}^{3}$ denote the
 position, velocity, and acceleration of the robot base in the inertial
-frame $\{I\}$, respectively. $\left.^{B}a_{m}\right.\in\mathbb{R}^{3}$
+frame $\{0\}$, respectively. $\left.^{B}a_{m}\right.\in\mathbb{R}^{3}$
 is the accelerometer measurement in the base frame $\{B\}$. \Eqref{state-est-x3}
 encodes the assumption that stance feet remain stationary, i.e., they
 do not slip.
@@ -305,12 +303,15 @@ p^{z}_{b} & =-p^{z}_{i/b}\label{eq:state-est-y-3}
 \end{align}
 where $p_{i/b}\in\mathbb{R}^{3}$ is the position of foot $i$ relative
 to the base, and $v_{i/b}$ is the velocity of foot $i$ relative
-to the base. Both are expressed in the inertial frame and computed
-by leg inverse position and velocity kinematics as
+to the base. 
+%
+Both are expressed in the inertial frame $\{0\}$ and computed by leg forward position and velocity kinematics as
 \begin{align}
-p_{i/b} & =\left.^{I}R_{B}\right.\mathrm{IK}(q_{i})\\
-v_{i/b} & =\omega\times p_{i/b}+\left.^{I}R_{B}\right.J_{i}\dot{q}_{i}
+p_{i/b} &= {}^{0}R_{B}\,\mathrm{FK}(q_{i}),\\
+v_{i/b} &= \omega \times p_{i/b} + {}^{0}R_{B}\,J_{i}\dot{q}_{i},
 \end{align}
+where $\mathrm{FK}(q_{i})\in\mathbb{R}^{3}$ is the leg forward kinematics function mapping the joint angles $q_{i}$ to the foot position relative to the base frame $\{B\}$, $J_{i}\in\mathbb{R}^{3\times 3}$ is the corresponding leg Jacobian matrix expressed in $\{B\}$, and ${}^{0}R_{B}\in\mathrm{SO}(3)$ is the rotation matrix transforming vectors from $\{B\}$ to $\{0\}$.
+
 
 \Eqref{state-est-y-2} follows directly from the non-slip contact
 assumption in \eqref{state-est-x3}: since a stance foot is stationary
@@ -365,7 +366,7 @@ in \eqref{f_to_tau} to solve for $f_{i}$ and projecting onto the
 world z-axis:
 \begin{equation}
 \hat{f}^{z}_{i}=\left[\begin{array}{ccc}
-0 & 0 & -1\end{array}\right]\left.^{I}R_{B}\right.J^{-T}_{i}(\tau_{i}-C_{i}\dot{q}_{i}-G_{i})
+0 & 0 & -1\end{array}\right]\left.^{0}R_{B}\right.J^{-T}_{i}(\tau_{i}-C_{i}\dot{q}_{i}-G_{i})
 \end{equation}
 
 To improve robustness, a hysteresis threshold of $\delta_{h}=0.2$
